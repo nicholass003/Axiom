@@ -21,13 +21,13 @@ class ClientboundAttributeLayerSyncCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : ClientboundAttributeLayerSyncPacket{
         $pk = new ClientboundAttributeLayerSyncPacket();
-        $typeId = VarInt::readUnsignedInt($in);
+        $typeId = AttributeLayerSyncType::tryFrom(VarInt::readUnsignedInt($in));
         $pk->payload = match($typeId){
             AttributeLayerSyncType::UPDATE_LAYERS => $codec->read(AttributeUpdateLayers::class, $in),
             AttributeLayerSyncType::UPDATE_LAYER_SETTINGS => $codec->read(AttributeUpdateLayerSettings::class, $in),
             AttributeLayerSyncType::UPDATE_ENVIRONMENT => $codec->read(AttributesUpdateEnvironment::class, $in),
             AttributeLayerSyncType::REMOVE_ENVIRONMENT => $codec->read(AttributesRemoveEnvironment::class, $in),
-            default => throw new \RuntimeException("Unknown ClientboundAttributeLayerSync type: $typeId"),
+            default => throw new \RuntimeException("Unknown ClientboundAttributeLayerSync type: {$typeId->value}"),
         };
         return $pk;
     }

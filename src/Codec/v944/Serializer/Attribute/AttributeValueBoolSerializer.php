@@ -9,10 +9,8 @@ use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\AttributeValueBool;
-use Nicholass003\Axiom\Enum\AttributeValueType;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
-use pmmp\encoding\LE;
 
 class AttributeValueBoolSerializer implements SerializerInterface{
 	use StatelessForkable;
