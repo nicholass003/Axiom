@@ -18,8 +18,8 @@ class MovementEffectCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : MovementEffectPacket{
         $pk = new MovementEffectPacket();
         $pk->actorRuntimeId = CodecHelper::readActorRuntimeId($in);
-        $pk->effectType = VarInt::readSignedInt($in);
-        $pk->duration = VarInt::readSignedInt($in);
+        $pk->effectType = VarInt::readUnsignedInt($in);
+        $pk->duration = VarInt::readUnsignedInt($in);
         $pk->tick = VarInt::readUnsignedLong($in);
         return $pk;
     }
@@ -27,8 +27,8 @@ class MovementEffectCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof MovementEffectPacket);
         CodecHelper::writeActorRuntimeId($out, $pk->actorRuntimeId);
-        VarInt::writeSignedInt($out, $pk->effectType);
-        VarInt::writeSignedInt($out, $pk->duration);
+        VarInt::writeUnsignedInt($out, $pk->effectType);
+        VarInt::writeUnsignedInt($out, $pk->duration);
         VarInt::writeUnsignedLong($out, $pk->tick);
     }
 }

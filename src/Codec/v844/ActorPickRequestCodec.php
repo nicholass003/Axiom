@@ -12,12 +12,13 @@ use Nicholass003\Axiom\Packet\Packet;
 use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
+use pmmp\encoding\LE;
 
 class ActorPickRequestCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : ActorPickRequestPacket{
         $pk = new ActorPickRequestPacket();
-        $pk->actorUniqueId = CodecHelper::readActorUniqueId($in);
+        $pk->actorUniqueId = LE::readSignedLong($in);
         $pk->hotbarSlot = Byte::readUnsigned($in);
         $pk->addUserData = CodecHelper::readBool($in);
         return $pk;
@@ -25,7 +26,7 @@ class ActorPickRequestCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ActorPickRequestPacket);
-        CodecHelper::writeActorUniqueId($out, $pk->actorUniqueId);
+        LE::writeSignedLong($out, $pk->actorUniqueId);
         Byte::writeUnsigned($out, $pk->hotbarSlot);
         CodecHelper::writeBool($out, $pk->addUserData);
     }
