@@ -11,7 +11,6 @@ use Nicholass003\Axiom\Data\Type\Inventory\InventoryTransactionChangedSlotsHack;
 use Nicholass003\Axiom\Data\Type\Inventory\TransactionData;
 use Nicholass003\Axiom\Packet\InventoryTransactionPacket;
 use Nicholass003\Axiom\Packet\Packet;
-use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
@@ -25,12 +24,7 @@ class InventoryTransactionCodec implements Codec{
         $pk->hasLegacySetSlots = CodecHelper::readBool($in);
         if($pk->hasLegacySetSlots){
             if($pk->requestId !== 0){
-                $pk->requestChangedSlots = CodecHelper::readList($in, function(ByteBufferReader $in) : InventoryTransactionChangedSlotsHack{
-                    return new InventoryTransactionChangedSlotsHack(
-                        Byte::readUnsigned($in),
-                        CodecHelper::readList($in, fn($in) => Byte::readUnsigned($in))
-                    );
-                });
+                $pk->requestChangedSlots = CodecHelper::readList($in, fn($i) => $codec->read(InventoryTransactionChangedSlotsHack::class, $i));
             }
         }
 
@@ -44,10 +38,7 @@ class InventoryTransactionCodec implements Codec{
         VarInt::writeSignedInt($out, $pk->requestId);
         if($pk->requestId !== 0){
             CodecHelper::writeBool($out, true);
-            CodecHelper::writeList($out, $pk->requestChangedSlots, function(ByteBufferWriter $out, InventoryTransactionChangedSlotsHack $changed) : void{
-                Byte::writeUnsigned($out, $changed->containerId);
-                CodecHelper::writeList($out, $changed->changedSlotIndexes, fn($out, $index) => Byte::writeUnsigned($out, $index));
-            });
+            CodecHelper::writeList($out, $pk->requestChangedSlots, fn($o, $v) => $codec->write(InventoryTransactionChangedSlotsHack::class, $o, $v));
         }else{
             CodecHelper::writeBool($out, false);
         }
