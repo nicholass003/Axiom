@@ -27,7 +27,7 @@ class NetworkInventoryActionSerializer implements SerializerInterface{
 		}
 
 		$windowId = CodecHelper::readDoubleOptional($in, Byte::readSigned(...));
-		$sourceFlags = CodecHelper::readDoubleOptional($in, VarInt::readUnsignedInt(...));
+		$sourceFlags = CodecHelper::readDoubleOptional($in, VarInt::readUnsignedInt(...)) ?? 0;
 
 		return new NetworkInventoryAction(
 			$sourceType,
@@ -47,8 +47,18 @@ class NetworkInventoryActionSerializer implements SerializerInterface{
 		}
 		VarInt::writeUnsignedInt($out, $data->sourceType->value);
 
-		CodecHelper::writeDoubleOptional($out, $data->windowId, Byte::writeSigned(...));
-		CodecHelper::writeDoubleOptional($out, $data->sourceFlags, VarInt::writeUnsignedInt(...));
+		$needsWindowId = $data->sourceType === InventoryActionSourceType::CONTAINER || $data->sourceType === InventoryActionSourceType::TODO;
+		if($needsWindowId && $data->windowId === null){
+			throw new \InvalidArgumentException("Window ID required for source type " . $data->sourceType->name);
+		}
+
+		CodecHelper::writeDoubleOptional($out, $needsWindowId ? $data->windowId : null, Byte::writeSigned(...));
+		CodecHelper::writeDoubleOptional(
+			$out,
+			$data->sourceType === InventoryActionSourceType::WORLD ? $data->sourceFlags : null,
+			VarInt::writeUnsignedInt(...)
+		);
+
 		VarInt::writeUnsignedInt($out, $data->inventorySlot);
 		$codec->write(ItemStackWrapper::class, $out, $data->oldItem);
 		$codec->write(ItemStackWrapper::class, $out, $data->newItem);

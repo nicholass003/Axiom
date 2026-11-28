@@ -9,8 +9,8 @@ use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Inventory\NetworkInventoryAction;
-use Nicholass003\Axiom\Data\Type\ItemStackWrapper;
 use Nicholass003\Axiom\Data\Type\Inventory\UseItemTransactionData;
+use Nicholass003\Axiom\Data\Type\ItemStackWrapper;
 use Nicholass003\Axiom\Enum\HandSlot;
 use Nicholass003\Axiom\Enum\PredictedResult;
 use Nicholass003\Axiom\Enum\TriggerType;
@@ -32,7 +32,7 @@ class UseItemTransactionDataSerializer implements SerializerInterface{
 			throw new \RuntimeException("Invalid trigger type $triggerRaw");
 		}
 		$blockPosition = CodecHelper::readSignedBlockPosition($in);
-		$face = VarInt::readSignedInt($in);
+		$face = Byte::readUnsigned($in);
 		$hotbarSlot = VarInt::readSignedInt($in);
 		$itemInHand = $codec->read(ItemStackWrapper::class, $in);
 		$playerPosition = CodecHelper::readVec3($in);
@@ -69,7 +69,7 @@ class UseItemTransactionDataSerializer implements SerializerInterface{
 		VarInt::writeUnsignedInt($out, $data->actionType);
 		VarInt::writeUnsignedInt($out, $data->triggerType->value);
 		CodecHelper::writeSignedBlockPosition($out, $data->blockPosition);
-		VarInt::writeSignedInt($out, $data->face);
+		Byte::writeUnsigned($out, $data->face);
 		VarInt::writeSignedInt($out, $data->hotbarSlot);
 		$codec->write(ItemStackWrapper::class, $out, $data->itemInHand);
 		CodecHelper::writeVec3($out, $data->playerPosition);
