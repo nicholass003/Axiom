@@ -6,6 +6,7 @@ namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
 use Nicholass003\Axiom\Enum\AnimateAction;
+use Nicholass003\Axiom\Enum\HandSlot;
 
 class AnimatePacket implements Packet{
 
@@ -20,4 +21,6 @@ class AnimatePacket implements Packet{
     public ?float $rowingTime = null;
     /** @since v898 */
     public ?string $swingSource = null;
+    /** @since v2225 */
+    public HandSlot $hand = HandSlot::MAINHAND;
 }

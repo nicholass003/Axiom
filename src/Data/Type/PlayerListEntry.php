@@ -25,7 +25,9 @@ class PlayerListEntry{
         public readonly ?bool $isSubClient = null,
         public readonly ?int $color = null,
         public readonly ?bool $skinVerified = null,
-        PlayerListType $type = PlayerListType::REMOVE
+        PlayerListType $type = PlayerListType::REMOVE,
+        /** @since v2225 (before v2225 the PlayFab id lives in SkinData::$playFabId) */
+        public readonly ?string $playFabId = null
     ){
         $this->type = $type;
     }

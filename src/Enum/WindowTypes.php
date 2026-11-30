@@ -45,6 +45,8 @@ enum WindowTypes : int{
     case CHEST_BOAT = 34;
     case DECORATED_POT = 35;
     case CRAFTER = 36;
+    /** @since v2225 */
+    case RESERVED_CONTAINER_TYPE = 38;
 
     public static function safe(int $value) : self{
         return self::tryFrom($value) ?? self::NONE;

@@ -9,6 +9,7 @@ use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\EntityDiagnosticTimingInfo;
+use Nicholass003\Axiom\Data\Type\Vec3;
 use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
@@ -35,7 +36,7 @@ class EntityDiagnosticTimingInfoSerializer implements SerializerInterface{
 		CodecHelper::writeString($out, $data->entity);
 		LE::writeUnsignedLong($out, $data->timeInNS);
 		Byte::writeUnsigned($out, $data->percentOfTotal);
-		CodecHelper::writeVec3($out, $data->position);
-		CodecHelper::writeString($out, $data->dimension);
+		CodecHelper::writeVec3($out, $data->position ?? Vec3::zero());
+		CodecHelper::writeString($out, $data->dimension ?? '');
 	}
 }

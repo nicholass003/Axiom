@@ -42,10 +42,12 @@ class ServerboundDiagnosticsPacket implements Packet{
      */
     public array $systemDiagnostics = [];
     /**
+     * Nullable since v2225 (optional list on the wire). Codecs of older versions expect a list.
+     *
      * @since v2168
-     * @var list<SystemCategory>
+     * @var list<SystemCategory>|null
      */
-    public array $systemCategories = [];
+    public ?array $systemCategories = [];
     /**
      * @since v1001
      * @var list<WhiskerScopeDataSummary>

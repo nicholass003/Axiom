@@ -27,4 +27,11 @@ class LevelChunkPacket implements Packet{
 	public bool $cacheEnabled = false;
 
 	public string $payload;
+
+	/**
+	 * Whether the server biome data overrides the client biome data.
+	 *
+	 * @since v2225
+	 */
+	public bool $clientBiomeUpdate = false;
 }

@@ -6,6 +6,7 @@ namespace Nicholass003\Axiom\Data\Type\Inventory;
 
 use Nicholass003\Axiom\Data\Type\ItemStackWrapper;
 use Nicholass003\Axiom\Data\Type\Vec3;
+use Nicholass003\Axiom\Enum\HandSlot;
 
 final class ReleaseItemTransactionData implements TransactionData{
 
@@ -17,6 +18,8 @@ final class ReleaseItemTransactionData implements TransactionData{
         public readonly int $actionType,
         public readonly int $hotbarSlot,
         public readonly ItemStackWrapper $itemInHand,
-        public readonly Vec3 $headPosition
+        public readonly Vec3 $headPosition,
+        /** @since v2225 */
+        public readonly HandSlot $hand = HandSlot::MAINHAND
     ){}
 }

@@ -108,4 +108,6 @@ enum ParticleIds : int{
     case GREEN_FLAME = 98;
     case PAUSE_MOB_GROWTH = 99;
     case RESET_MOB_GROWTH = 100;
+    /** @since v2225 (ids 101-104 are not defined in this enum yet) */
+    case ICE_BALL_BREAK = 105;
 }

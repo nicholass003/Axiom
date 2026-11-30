@@ -20,6 +20,8 @@ class LevelSettingsData{
     public readonly int $serverEditorConnectionPolicy;
     /** @since v1001 */
     public readonly bool $allowAnonymousBlockDropsInEditorWorlds;
+    /** @since v2225 */
+    public readonly int $editorLevelMigrationVersion;
 
     /**
      * @param array<string, mixed> $gameRules
@@ -78,8 +80,10 @@ class LevelSettingsData{
         string $scenarioIdentifier = '',
         string $ownerIdentifier = '',
         int $serverEditorConnectionPolicy = 0,
-        bool $allowAnonymousBlockDropsInEditorWorlds = false
+        bool $allowAnonymousBlockDropsInEditorWorlds = false,
+        int $editorLevelMigrationVersion = 0
     ){
+        $this->editorLevelMigrationVersion = $editorLevelMigrationVersion;
         $this->serverIdentifier = $serverIdentifier;
         $this->worldIdentifier = $worldIdentifier;
         $this->scenarioIdentifier = $scenarioIdentifier;

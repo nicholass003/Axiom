@@ -35,6 +35,7 @@ enum EntityIds : string{
 	case COW = "minecraft:cow";
 	case CREAKING = "minecraft:creaking";
 	case CREEPER = "minecraft:creeper";
+	case CUSHION = "minecraft:cushion";
 	case DOLPHIN = "minecraft:dolphin";
 	case DONKEY = "minecraft:donkey";
 	case DRAGON_FIREBALL = "minecraft:dragon_fireball";
@@ -56,6 +57,7 @@ enum EntityIds : string{
 	case FISHING_HOOK = "minecraft:fishing_hook";
 	case FOX = "minecraft:fox";
 	case FROG = "minecraft:frog";
+	case FROSTBITE = "minecraft:frostbite";
 	case GHAST = "minecraft:ghast";
 	case GLOW_SQUID = "minecraft:glow_squid";
 	case GOAT = "minecraft:goat";
@@ -65,6 +67,7 @@ enum EntityIds : string{
 	case HOPPER_MINECART = "minecraft:hopper_minecart";
 	case HORSE = "minecraft:horse";
 	case HUSK = "minecraft:husk";
+	case ICE_BALL = "minecraft:ice_ball";
 	case ICE_BOMB = "minecraft:ice_bomb";
 	case IRON_GOLEM = "minecraft:iron_golem";
 	case ITEM = "minecraft:item";

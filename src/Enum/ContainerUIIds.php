@@ -49,6 +49,14 @@ enum ContainerUIIds : int{
     case RECIPE_FOOD_CONTAINER = 64;
     case RECIPE_BLOCKS_CONTAINER = 65;
     case RECIPE_FURNACE_ITEMS_CONTAINER = 66;
+    /** @since v2225 */
+    case RESERVED_CONTAINER_A = 67;
+    /** @since v2225 */
+    case RESERVED_CONTAINER_B = 68;
+    /** @since v2225 */
+    case RESERVED_CONTAINER_C = 69;
+    /** @since v2225 */
+    case RESERVED_CONTAINER_D = 70;
 
     public static function safe(int $value) : self{
         return self::tryFrom($value) ?? self::NONE;

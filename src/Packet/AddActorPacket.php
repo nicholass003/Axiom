@@ -8,6 +8,7 @@ use Nicholass003\Axiom\Data\PacketRecipient;
 use Nicholass003\Axiom\Data\Type\Attribute;
 use Nicholass003\Axiom\Data\Type\EntityLink;
 use Nicholass003\Axiom\Data\Type\MetadataEntry;
+use Nicholass003\Axiom\Data\Type\PassengerOfBlockData;
 use Nicholass003\Axiom\Data\Type\PropertySyncData;
 use Nicholass003\Axiom\Data\Type\Vec3;
 
@@ -36,4 +37,7 @@ class AddActorPacket implements Packet{
 
     /** @var EntityLink[] */
     public array $links = [];
+
+    /** @since v2225 */
+    public ?PassengerOfBlockData $passengerBlockData = null;
 }

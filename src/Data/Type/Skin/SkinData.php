@@ -36,4 +36,34 @@ class SkinData{
         public readonly bool $isOverride,
         public readonly bool $isVerified
     ){}
+
+    /**
+     * Since v2225 the PlayFab id is no longer part of the skin on the wire (it moved to PlayerListEntry).
+     * This helper lets codecs carry it across versions.
+     */
+    public function withPlayFabId(string $playFabId) : self{
+        return new self(
+            $this->skinId,
+            $playFabId,
+            $this->resourcePatch,
+            $this->skinImage,
+            $this->animations,
+            $this->capeImage,
+            $this->geometryData,
+            $this->geometryDataEngineVersion,
+            $this->animationData,
+            $this->capeId,
+            $this->fullSkinId,
+            $this->armSize,
+            $this->skinColor,
+            $this->personaPieces,
+            $this->pieceTintColors,
+            $this->isPremium,
+            $this->isPersona,
+            $this->isPersonaCapeOnClassic,
+            $this->isPrimaryUser,
+            $this->isOverride,
+            $this->isVerified
+        );
+    }
 }

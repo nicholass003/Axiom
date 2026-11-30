@@ -246,6 +246,7 @@ use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\DropStackReq
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\GrindstoneStackRequestActionSerializer;
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\ItemStackRequestSlotInfoSerializer;
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\LabTableCombineStackRequestActionSerializer;
+use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\ItemStackRequestSerializer;
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\LoomStackRequestActionSerializer;
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\MineBlockStackRequestActionSerializer;
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\PlaceStackRequestActionSerializer;
@@ -459,6 +460,7 @@ use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\DropStackRequestAction;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\GrindstoneStackRequestAction;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\ItemStackRequestSlotInfo;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\LabTableCombineStackRequestAction;
+use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\ItemStackRequest;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\LoomStackRequestAction;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\MineBlockStackRequestAction;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\PlaceStackRequestAction;
@@ -831,6 +833,7 @@ class Protocol844 implements ProtocolInterface{
         $codec->register(LabTableCombineStackRequestAction::class, new LabTableCombineStackRequestActionSerializer());
         $codec->register(LevelSettingsData::class, new LevelSettingsDataSerializer());
         $codec->register(LoomStackRequestAction::class, new LoomStackRequestActionSerializer());
+        $codec->register(ItemStackRequest::class, new ItemStackRequestSerializer());
         $codec->register(MapDecoration::class, new MapDecorationSerializer());
         $codec->register(MapImage::class, new MapImageSerializer());
         $codec->register(MapInfoRequestPacketClientPixel::class, new MapInfoRequestPacketClientPixelSerializer());

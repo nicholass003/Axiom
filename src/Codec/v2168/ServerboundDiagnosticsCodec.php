@@ -57,7 +57,7 @@ class ServerboundDiagnosticsCodec implements Codec{
         CodecHelper::writeList($out, $pk->memoryCategoryValues, fn($out, $v) => $codec->write(MemoryCategoryCounter::class, $out, $v));
         CodecHelper::writeList($out, $pk->entityDiagnostics, fn($out, $v) => $codec->write(EntityDiagnosticTimingInfo::class, $out, $v));
         CodecHelper::writeList($out, $pk->systemDiagnostics, fn($out, $v) => $codec->write(SystemDiagnosticTimingInfo::class, $out, $v));
-        CodecHelper::writeList($out, $pk->systemCategories, fn($out, $v) => $codec->write(SystemCategory::class, $out, $v));
+        CodecHelper::writeList($out, $pk->systemCategories ?? [], fn($out, $v) => $codec->write(SystemCategory::class, $out, $v));
         CodecHelper::writeList($out, $pk->whiskerScopes, fn($out, $v) => $codec->write(WhiskerScopeDataSummary::class, $out, $v));
     }
 }
