@@ -11,10 +11,4 @@ class Vec3{
         public readonly float $y,
         public readonly float $z
     ){}
-
-    public function equals(self $other) : bool{
-        return $this->x === $other->x && $this->y === $other->y && $this->z === $other->z;
-    }
-
-    public static function zero() : self{ return new self(0.0, 0.0, 0.0); }
 }

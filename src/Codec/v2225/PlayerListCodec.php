@@ -49,7 +49,7 @@ class PlayerListCodec implements Codec{
                 $buildPlatform = LE::readSignedInt($in);
                 // The PlayFab id no longer travels inside the skin: carry it in the skin as well so the data can be
                 // translated to older protocols.
-                $skin = $codec->read(SkinData::class, $in)->withPlayFabId($playFabId);
+                $skin = $codec->get(SkinData::class)->read($in, $codec, $playFabId);
                 $isTeacher = CodecHelper::readBool($in);
                 $isHost = CodecHelper::readBool($in);
                 $isSubClient = CodecHelper::readBool($in);

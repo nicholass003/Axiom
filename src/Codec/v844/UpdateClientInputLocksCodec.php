@@ -26,6 +26,6 @@ class UpdateClientInputLocksCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof UpdateClientInputLocksPacket);
         VarInt::writeUnsignedInt($out, $pk->flags);
-        CodecHelper::writeVec3($out, $pk->position ?? Vec3::zero());
+        CodecHelper::writeVec3($out, $pk->position ?? new Vec3(0.0, 0.0, 0.0));
     }
 }

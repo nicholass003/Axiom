@@ -17,11 +17,4 @@ final class StringArrayPackSetting extends PackSetting{
         parent::__construct($name);
         $this->value = $value;
     }
-
-    /**
-     * @return list<string>
-     */
-    public function getValue() : array{
-        return $this->value;
-    }
 }

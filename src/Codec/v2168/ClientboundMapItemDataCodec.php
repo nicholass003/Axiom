@@ -55,7 +55,7 @@ class ClientboundMapItemDataCodec implements Codec{
         $flags = ($pk->parentMapIds !== null ? MapDataFlag::MAP_CREATION->value : 0)
             | ($pk->trackedEntities !== null || $pk->decorations !== null ? MapDataFlag::DECORATION_UPDATE->value : 0)
             | ($pk->colors !== null ? MapDataFlag::TEXTURE_UPDATE->value : 0);
-        $pk->type = MapDataFlags::fromInt($flags);
+        $pk->type = new MapDataFlags($flags);
 
         return $pk;
     }

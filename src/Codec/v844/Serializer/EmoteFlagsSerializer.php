@@ -16,11 +16,11 @@ class EmoteFlagsSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : EmoteFlags{
-        return EmoteFlags::fromInt(Byte::readUnsigned($in));
+        return new EmoteFlags(Byte::readUnsigned($in));
 	}
 
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof EmoteFlags);
-        Byte::writeUnsigned($out, $data->toInt());
+        Byte::writeUnsigned($out, $data->flags);
 	}
 }

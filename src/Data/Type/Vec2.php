@@ -10,10 +10,4 @@ class Vec2{
         public readonly float $x,
         public readonly float $y
     ){}
-
-    public function equals(self $other) : bool{
-        return $this->x === $other->x && $this->y === $other->y;
-    }
-
-    public static function zero() : self{ return new self(0.0, 0.0); }
 }

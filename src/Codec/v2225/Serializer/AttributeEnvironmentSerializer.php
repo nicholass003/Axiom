@@ -66,15 +66,17 @@ class AttributeEnvironmentSerializer implements SerializerInterface{
 		$payload = $data->payload ?? $this->toPayload($data);
 
 		CodecHelper::writeString($out, $data->name);
-		VarInt::writeUnsignedInt($out, $payload->getType()->value);
 
 		if($payload instanceof AttributeEnvironmentConstant){
+			VarInt::writeUnsignedInt($out, AttributeEnvironmentPayloadType::CONSTANT->value);
 			$this->writeValue($out, $payload->attribute, $codec);
 		}elseif($payload instanceof AttributeEnvironmentTransition){
+			VarInt::writeUnsignedInt($out, AttributeEnvironmentPayloadType::TRANSITION->value);
 			$this->writeValue($out, $payload->fromAttribute, $codec);
 			$this->writeValue($out, $payload->toAttribute, $codec);
 			$this->writeTransitionSettings($out, $payload->settings);
 		}elseif($payload instanceof AttributeEnvironmentNoiseTransition){
+			VarInt::writeUnsignedInt($out, AttributeEnvironmentPayloadType::NOISE_TRANSITION->value);
 			$this->writeValue($out, $payload->fromAttribute, $codec);
 			$this->writeValue($out, $payload->toAttribute, $codec);
 			$this->writeNoiseTransitionSettings($out, $payload->settings, $codec);

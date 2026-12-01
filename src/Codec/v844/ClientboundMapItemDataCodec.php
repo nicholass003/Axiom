@@ -11,6 +11,7 @@ use Nicholass003\Axiom\Data\Type\Map\MapDataFlags;
 use Nicholass003\Axiom\Data\Type\Map\MapDecoration;
 use Nicholass003\Axiom\Data\Type\Map\MapImage;
 use Nicholass003\Axiom\Data\Type\Map\MapTrackedObject;
+use Nicholass003\Axiom\Enum\MapDataFlag;
 use Nicholass003\Axiom\Packet\ClientboundMapItemDataPacket;
 use Nicholass003\Axiom\Packet\Packet;
 use pmmp\encoding\Byte;
@@ -23,25 +24,29 @@ class ClientboundMapItemDataCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : ClientboundMapItemDataPacket{
         $pk = new ClientboundMapItemDataPacket();
         $pk->mapId = CodecHelper::readActorUniqueId($in);
-        $pk->type = MapDataFlags::fromInt(VarInt::readUnsignedInt($in));
+        $pk->type = new MapDataFlags(VarInt::readUnsignedInt($in));
         $pk->dimensionId = Byte::readUnsigned($in);
         $pk->isLocked = CodecHelper::readBool($in);
         $pk->origin = CodecHelper::readSignedBlockPosition($in);
 
-        if($pk->type->hasMapCreation()){
+        $hasMapCreation = ($pk->type->flags & MapDataFlag::MAP_CREATION->value) !== 0;
+        $hasDecorationUpdate = ($pk->type->flags & MapDataFlag::DECORATION_UPDATE->value) !== 0;
+        $hasTextureUpdate = ($pk->type->flags & MapDataFlag::TEXTURE_UPDATE->value) !== 0;
+
+        if($hasMapCreation){
             $pk->parentMapIds = CodecHelper::readList($in, fn($i) => CodecHelper::readActorUniqueId($i));
         }
 
-        if($pk->type->requiresScale()){
+        if($hasMapCreation || $hasDecorationUpdate || $hasTextureUpdate){
             $pk->scale = Byte::readUnsigned($in);
         }
 
-        if($pk->type->hasDecorationUpdate()){
+        if($hasDecorationUpdate){
             $pk->trackedEntities = CodecHelper::readList($in, fn($i) => $codec->read(MapTrackedObject::class, $i));
             $pk->decorations = CodecHelper::readList($in, fn($i) => $codec->read(MapDecoration::class, $i));
         }
 
-        if($pk->type->hasTextureUpdate()){
+        if($hasTextureUpdate){
             $width = VarInt::readSignedInt($in);
             $height = VarInt::readSignedInt($in);
             $pk->xOffset = VarInt::readSignedInt($in);
@@ -60,26 +65,30 @@ class ClientboundMapItemDataCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ClientboundMapItemDataPacket);
         CodecHelper::writeActorUniqueId($out, $pk->mapId);
-        VarInt::writeUnsignedInt($out, $pk->type->toInt());
+        VarInt::writeUnsignedInt($out, $pk->type->flags);
         Byte::writeUnsigned($out, $pk->dimensionId);
         CodecHelper::writeBool($out, $pk->isLocked);
         CodecHelper::writeSignedBlockPosition($out, $pk->origin);
 
-        if($pk->type->hasMapCreation()){
+        $hasMapCreation = ($pk->type->flags & MapDataFlag::MAP_CREATION->value) !== 0;
+        $hasDecorationUpdate = ($pk->type->flags & MapDataFlag::DECORATION_UPDATE->value) !== 0;
+        $hasTextureUpdate = ($pk->type->flags & MapDataFlag::TEXTURE_UPDATE->value) !== 0;
+
+        if($hasMapCreation){
             CodecHelper::writeList($out, $pk->parentMapIds ?? [], fn($out, $v) => CodecHelper::writeActorUniqueId($out, $v));
         }
 
-        if($pk->type->requiresScale()){
+        if($hasMapCreation || $hasDecorationUpdate || $hasTextureUpdate){
             // newer protocols may omit the scale
             Byte::writeUnsigned($out, $pk->scale ?? 0);
         }
 
-        if($pk->type->hasDecorationUpdate()){
+        if($hasDecorationUpdate){
             CodecHelper::writeList($out, $pk->trackedEntities ?? [], fn($out, $v) => $codec->write(MapTrackedObject::class, $out, $v));
             CodecHelper::writeList($out, $pk->decorations ?? [], fn($out, $v) => $codec->write(MapDecoration::class, $out, $v));
         }
 
-        if($pk->type->hasTextureUpdate()){
+        if($hasTextureUpdate){
             $image = $pk->colors ?? throw new \InvalidArgumentException("Image required");
             VarInt::writeSignedInt($out, $image->width);
             VarInt::writeSignedInt($out, $image->height);

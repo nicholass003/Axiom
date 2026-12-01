@@ -24,7 +24,8 @@ use pmmp\encoding\VarInt;
 class SkinDataSerializer implements SerializerInterface{
 	use StatelessForkable;
 
-	public function read(ByteBufferReader $in, CodecType $codec) : SkinData{
+	/** @param string $playFabId not part of the skin since v2225, the caller passes it when the packet carries it */
+	public function read(ByteBufferReader $in, CodecType $codec, string $playFabId = '') : SkinData{
 		$skinId = CodecHelper::readString($in);
 		$resourcePatch = CodecHelper::readString($in);
 		$skinImage = $codec->read(SkinImage::class, $in);
@@ -87,7 +88,7 @@ class SkinDataSerializer implements SerializerInterface{
 
 		return new SkinData(
 			skinId: $skinId,
-			playFabId: '', // not part of the skin since v2225 (see PlayerListEntry::$playFabId)
+			playFabId: $playFabId,
 			resourcePatch: $resourcePatch,
 			skinImage: $skinImage,
 			animations: $animations,

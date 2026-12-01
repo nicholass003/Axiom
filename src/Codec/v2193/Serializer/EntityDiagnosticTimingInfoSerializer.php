@@ -36,7 +36,7 @@ class EntityDiagnosticTimingInfoSerializer implements SerializerInterface{
 		CodecHelper::writeString($out, $data->entity);
 		LE::writeUnsignedLong($out, $data->timeInNS);
 		Byte::writeUnsigned($out, $data->percentOfTotal);
-		CodecHelper::writeVec3($out, $data->position ?? Vec3::zero());
+		CodecHelper::writeVec3($out, $data->position ?? new Vec3(0.0, 0.0, 0.0));
 		CodecHelper::writeString($out, $data->dimension ?? '');
 	}
 }

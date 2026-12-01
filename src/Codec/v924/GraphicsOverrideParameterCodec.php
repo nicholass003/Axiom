@@ -49,7 +49,7 @@ class GraphicsOverrideParameterCodec implements Codec{
         }
 
         LE::writeFloat($out, $pk->unknownFloat ?? 0.0);
-        CodecHelper::writeVec3($out, $pk->unknownVec3 ?? Vec3::zero());
+        CodecHelper::writeVec3($out, $pk->unknownVec3 ?? new Vec3(0.0, 0.0, 0.0));
         CodecHelper::writeString($out, $pk->biomeIdentifier);
         Byte::writeUnsigned($out, $pk->parameterType->value);
         CodecHelper::writeBool($out, $pk->reset);
