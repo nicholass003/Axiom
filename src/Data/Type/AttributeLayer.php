@@ -10,6 +10,8 @@ class AttributeLayer{
         public readonly string $name,
         public readonly int $dimension,
         public readonly AttributeLayerSettings $settings,
-        public readonly array $attributes
-    ){}
+        public readonly array $attributes,
+        /** @since v1001 until v2225 */
+        public readonly ?string $noiseName = null
+        ){}
 }

@@ -23,7 +23,7 @@ class ItemStackResponseSlotInfoSerializer implements SerializerInterface{
 		$count = Byte::readUnsigned($in);
 		$itemStackId = CodecHelper::readDoubleOptional($in, fn($in) => VarInt::readSignedInt($in));
 		$customName = CodecHelper::readString($in);
-		$filteredCustomName = CodecHelper::readOptional($in, CodecHelper::readString(...));
+		$filteredCustomName = CodecHelper::readString($in);
 		$durabilityCorrection = VarInt::readSignedInt($in);
 
 		return new ItemStackResponseSlotInfo(
@@ -45,7 +45,7 @@ class ItemStackResponseSlotInfoSerializer implements SerializerInterface{
 		Byte::writeUnsigned($out, $data->count);
 		CodecHelper::writeDoubleOptional($out, $data->itemStackId, static fn($out, $v) => VarInt::writeSignedInt($out, $v));
 		CodecHelper::writeString($out, $data->customName);
-		CodecHelper::writeOptional($out, $data->filteredCustomName, CodecHelper::writeString(...));
+		CodecHelper::writeString($out, $data->filteredCustomName ?? "");
 		VarInt::writeSignedInt($out, $data->durabilityCorrection);
 	}
 }

@@ -9,7 +9,7 @@ class BiomeNoiseGradientSurfaceData{
 
     /**
      * @param list<int>   $nonReplaceableBlocks
-     * @param list<int>   $gradientBlocks
+     * @param list<int|BiomeNoiseBlockSpecifier> $gradientBlocks block ids before v1001
      * @param list<float> $amplitudes
      */
     public function __construct(

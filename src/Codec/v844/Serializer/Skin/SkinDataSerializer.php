@@ -99,7 +99,7 @@ class SkinDataSerializer implements SerializerInterface{
 		CodecHelper::writeString($out, $data->capeId);
 		CodecHelper::writeString($out, $data->fullSkinId);
 		CodecHelper::writeString($out, $data->armSize);
-		CodecHelper::writeString($out, $data->skinColor->toHex());
+		CodecHelper::writeString($out, $data->skinColor?->toSkinString() ?? "#0");
 
 		LE::writeUnsignedInt($out, count($data->personaPieces));
 		foreach($data->personaPieces as $piece){

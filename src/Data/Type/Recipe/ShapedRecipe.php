@@ -22,7 +22,7 @@ final class ShapedRecipe extends RecipeWithTypeId{
         public readonly string $blockName,
         public readonly int $priority,
         public readonly bool $symmetric,
-        public readonly RecipeUnlockingRequirement $unlockingRequirement,
+        public readonly ?RecipeUnlockingRequirement $unlockingRequirement,
         public readonly int $recipeNetId
     ){
         parent::__construct($typeId);

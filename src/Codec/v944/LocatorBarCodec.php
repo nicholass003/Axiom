@@ -17,7 +17,7 @@ class LocatorBarCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : LocatorBarPacket{
         $pk = new LocatorBarPacket();
-        $pk->waypoints = CodecHelper::readList($in, $codec->read(LocatorBarWaypointPayload::class, $in));
+        $pk->waypoints = CodecHelper::readList($in, fn($i) => $codec->read(LocatorBarWaypointPayload::class, $i));
         return $pk;
     }
 

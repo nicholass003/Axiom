@@ -15,20 +15,25 @@ final class Color{
 		);
 	}
 
+	/**
+	 * The original string is retained in {@see $source}; text that is not a 1-8 digit hex number has the value 0.
+	 */
 	public static function fromHex(string $hex) : self{
-		$hex = ltrim($hex, '#');
-		if(strlen($hex) === 6){
-			$hex = 'FF' . $hex;
+		$digits = ltrim($hex, '#');
+		if(strlen($digits) === 6){
+			$digits = 'FF' . $digits;
 		}
-		$argb = hexdec($hex);
-		return self::fromARGB($argb);
+		$argb = preg_match('/^[0-9a-fA-F]{1,8}$/', $digits) === 1 ? (int) hexdec($digits) : 0;
+		$color = self::fromARGB($argb);
+		return new self($color->a, $color->r, $color->g, $color->b, $hex);
 	}
 
 	public function __construct(
 		public readonly int $a,
 		public readonly int $r,
 		public readonly int $g,
-		public readonly int $b
+		public readonly int $b,
+		public readonly ?string $source = null
 	){}
 
 	public function toARGB() : int{
@@ -37,6 +42,13 @@ final class Color{
 
 	public function toHex() : string{
 		return strtoupper(sprintf('%02X%02X%02X%02X', $this->a, $this->r, $this->g, $this->b));
+	}
+
+	/**
+	 * Text form used by string-encoded skin colours: the original string when there is one, otherwise #aarrggbb.
+	 */
+	public function toSkinString() : string{
+		return $this->source ?? '#' . strtolower($this->toHex());
 	}
 
 	public function __toString() : string{

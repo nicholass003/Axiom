@@ -10,6 +10,7 @@ use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Inventory\NetworkInventoryAction;
 use Nicholass003\Axiom\Data\Type\Inventory\UseItemTransactionData;
+use Nicholass003\Axiom\Data\Type\ItemStack;
 use Nicholass003\Axiom\Data\Type\ItemStackWrapper;
 use Nicholass003\Axiom\Enum\HandSlot;
 use Nicholass003\Axiom\Enum\PredictedResult;
@@ -35,7 +36,7 @@ class UseItemTransactionDataSerializer implements SerializerInterface{
 		$face = Byte::readSigned($in);
 		$hotbarSlot = VarInt::readSignedInt($in);
 		$hand = HandSlot::fromPacket(Byte::readUnsigned($in));
-		$itemInHand = CodecHelper::readOptional($in, fn() => $codec->read(ItemStackWrapper::class, $in));
+		$itemInHand = $codec->read(ItemStackWrapper::class, $in);
 		$playerPosition = CodecHelper::readVec3($in);
 		$clickPosition = CodecHelper::readVec3($in);
 		$blockRuntimeId = VarInt::readUnsignedInt($in);
@@ -73,7 +74,7 @@ class UseItemTransactionDataSerializer implements SerializerInterface{
 		Byte::writeSigned($out, $data->face);
 		VarInt::writeSignedInt($out, $data->hotbarSlot);
 		Byte::writeUnsigned($out, $data->hand->toPacket());
-		CodecHelper::writeOptional($out, $data->itemInHand, fn(ByteBufferWriter $out, ItemStackWrapper $v) => $codec->write(ItemStackWrapper::class, $out, $v));
+		$codec->write(ItemStackWrapper::class, $out, $data->itemInHand ?? new ItemStackWrapper(0, new ItemStack(0, 0, 0, 0, '')));
 		CodecHelper::writeVec3($out, $data->playerPosition);
 		CodecHelper::writeVec3($out, $data->clickPosition);
 		VarInt::writeUnsignedInt($out, $data->blockRuntimeId);

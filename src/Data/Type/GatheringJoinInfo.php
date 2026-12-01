@@ -7,23 +7,23 @@ namespace Nicholass003\Axiom\Data\Type;
 class GatheringJoinInfo{
 
     /** @since v975 */
-	public readonly string $targetId;
+	public readonly ?string $targetId;
     /** @since v975 */
-	public readonly string $scenarioId;
+	public readonly ?string $scenarioId;
     /** @since v975 */
-	public readonly string $serverId;
+	public readonly ?string $serverId;
     /** @since v924 */
 	public readonly string $storeId;
 
     public function __construct(
 		public readonly string $experienceId,
 		public readonly string $experienceName,
-		public readonly string $experienceWorldId,
-		public readonly string $experienceWorldName,
+		public readonly ?string $experienceWorldId,
+		public readonly ?string $experienceWorldName,
 		public readonly string $creatorId,
-		string $targetId = '',
-		string $scenarioId = '',
-		string $serverId = '',
+		?string $targetId = null,
+		?string $scenarioId = null,
+		?string $serverId = null,
 		string $storeId = ''
     ){
 		$this->targetId = $targetId;

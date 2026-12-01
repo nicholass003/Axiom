@@ -17,13 +17,13 @@ class EducationSettingsAgentCapabilitiesSerializer implements SerializerInterfac
 
 	public function read(ByteBufferReader $in, CodecType $codec) : EducationSettingsAgentCapabilities{
 		return new EducationSettingsAgentCapabilities(
-			canModifyBlocks: CodecHelper::readBool($in)
+			canModifyBlocks: CodecHelper::readOptional($in, CodecHelper::readBool(...))
 		);
 	}
 
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof EducationSettingsAgentCapabilities);
 
-		CodecHelper::writeBool($out, $data->canModifyBlocks ?? false);
+		CodecHelper::writeOptional($out, $data->canModifyBlocks, CodecHelper::writeBool(...));
 	}
 }

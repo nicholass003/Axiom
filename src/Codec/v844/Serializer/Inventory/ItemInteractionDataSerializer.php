@@ -9,7 +9,7 @@ use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Inventory\InventoryTransactionChangedSlotsHack;
-use Nicholass003\Axiom\Data\Type\Inventory\TransactionData;
+use Nicholass003\Axiom\Data\Type\Inventory\UseItemTransactionData;
 use Nicholass003\Axiom\Data\Type\ItemInteractionData;
 use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
@@ -30,7 +30,7 @@ class ItemInteractionDataSerializer implements SerializerInterface{
 				);
 			});
 		}
-		$transactionData = $codec->read(TransactionData::class, $in);
+		$transactionData = $codec->read(UseItemTransactionData::class, $in);
 		return new ItemInteractionData($requestId, $changedSlots, $transactionData);
 	}
 
@@ -44,6 +44,6 @@ class ItemInteractionDataSerializer implements SerializerInterface{
 				CodecHelper::writeList($out, $changed->changedSlotIndexes, fn($out, $index) => Byte::writeUnsigned($out, $index));
 			});
 		}
-		$codec->write(TransactionData::class, $out, $data->transactionData);
+		$codec->write(UseItemTransactionData::class, $out, $data->transactionData);
 	}
 }

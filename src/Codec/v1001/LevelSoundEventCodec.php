@@ -20,10 +20,12 @@ class LevelSoundEventCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : LevelSoundEventPacket{
         $pk = new LevelSoundEventPacket();
-        $pk->sound = LevelSoundTypeRegistry::fromString(CodecHelper::readString($in));
+        $pk->rawSound = CodecHelper::readString($in);
+        $pk->sound = LevelSoundTypeRegistry::fromString($pk->rawSound);
         $pk->position = CodecHelper::readVec3($in);
         $pk->extraData = VarInt::readSignedInt($in);
-        $pk->entityType = EntityIds::safe(CodecHelper::readString($in));
+        $pk->rawEntityType = CodecHelper::readString($in);
+        $pk->entityType = EntityIds::safe($pk->rawEntityType);
         $pk->isBabyMob = CodecHelper::readBool($in);
         $pk->disableRelativeVolume = CodecHelper::readBool($in);
         $pk->actorUniqueId = LE::readSignedLong($in);
@@ -33,10 +35,12 @@ class LevelSoundEventCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof LevelSoundEventPacket);
-        CodecHelper::writeString($out, LevelSoundTypeRegistry::toString($pk->sound));
+        $sound = $pk->rawSound !== null && LevelSoundTypeRegistry::fromString($pk->rawSound) === $pk->sound ? $pk->rawSound : LevelSoundTypeRegistry::toString($pk->sound);
+        CodecHelper::writeString($out, $sound);
         CodecHelper::writeVec3($out, $pk->position);
         VarInt::writeSignedInt($out, $pk->extraData);
-        CodecHelper::writeString($out, $pk->entityType->value);
+        $entityType = $pk->rawEntityType !== null && EntityIds::safe($pk->rawEntityType) === $pk->entityType ? $pk->rawEntityType : $pk->entityType->value;
+        CodecHelper::writeString($out, $entityType);
         CodecHelper::writeBool($out, $pk->isBabyMob);
         CodecHelper::writeBool($out, $pk->disableRelativeVolume);
         LE::writeSignedLong($out, $pk->actorUniqueId);

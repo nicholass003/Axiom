@@ -8,6 +8,8 @@ final class RecipeUnlockingRequirement{
 
     /** @param list<RecipeIngredient>|null $unlockingIngredients */
     public function __construct(
-        public readonly ?array $unlockingIngredients
-    ){}
+        public readonly ?array $unlockingIngredients,
+        /** @since v2168 unlocking context, derived from the ingredients when null */
+        public readonly ?int $unlockingContext = null
+        ){}
 }

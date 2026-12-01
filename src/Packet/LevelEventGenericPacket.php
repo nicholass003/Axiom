@@ -12,5 +12,6 @@ class LevelEventGenericPacket implements Packet{
     public const RECIPIENT = PacketRecipient::CLIENT;
 
     public int $eventId;
+    /** Headless compound NBT (no root type or name), exactly as sent on the wire. */
     public string $eventData; // Raw NBT binary
 }

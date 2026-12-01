@@ -33,6 +33,9 @@ class PlayerListCodec implements Codec{
                 throw new \RuntimeException("Unexpected inner type $innerType for player list entry type $type, expected $type");
             }
 
+            // older protocols carry a single type per packet
+            $pk->type = $type;
+
             if($type === PlayerListType::REMOVE){
                 $uuid = CodecHelper::readUUID($in);
                 $pk->entries[] = new PlayerListEntry($uuid, type: $type);

@@ -9,10 +9,10 @@ use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Structure\StructureSettings;
+use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
-use pmmp\encoding\VarInt;
 
 class StructureSettingsSerializer implements SerializerInterface{
 	use StatelessForkable;
@@ -25,10 +25,10 @@ class StructureSettingsSerializer implements SerializerInterface{
 			allowNonTickingChunks: CodecHelper::readBool($in),
 			dimensions: CodecHelper::readBlockPosition($in),
 			offset: CodecHelper::readBlockPosition($in),
-			lastTouchedByPlayerID: VarInt::readSignedInt($in),
-			rotation: VarInt::readUnsignedInt($in),
-			mirror: VarInt::readUnsignedInt($in),
-			animationMode: VarInt::readUnsignedInt($in),
+			lastTouchedByPlayerID: CodecHelper::readActorUniqueId($in),
+			rotation: Byte::readUnsigned($in),
+			mirror: Byte::readUnsigned($in),
+			animationMode: Byte::readUnsigned($in),
 			animationSeconds: LE::readFloat($in),
 			integrityValue: LE::readFloat($in),
 			integritySeed: LE::readUnsignedInt($in),
@@ -45,10 +45,10 @@ class StructureSettingsSerializer implements SerializerInterface{
 		CodecHelper::writeBool($out, $data->allowNonTickingChunks);
 		CodecHelper::writeBlockPosition($out, $data->dimensions);
 		CodecHelper::writeBlockPosition($out, $data->offset);
-		VarInt::writeSignedInt($out, $data->lastTouchedByPlayerID);
-		VarInt::writeUnsignedInt($out, $data->rotation);
-		VarInt::writeUnsignedInt($out, $data->mirror);
-		VarInt::writeUnsignedInt($out, $data->animationMode);
+		CodecHelper::writeActorUniqueId($out, $data->lastTouchedByPlayerID);
+		Byte::writeUnsigned($out, $data->rotation);
+		Byte::writeUnsigned($out, $data->mirror);
+		Byte::writeUnsigned($out, $data->animationMode);
 		LE::writeFloat($out, $data->animationSeconds);
 		LE::writeFloat($out, $data->integrityValue);
 		LE::writeUnsignedInt($out, $data->integritySeed);

@@ -7,8 +7,8 @@ namespace Nicholass003\Axiom\Enum;
 enum ClientboundDebugRendererType : int{
 
     case UNKNOWN = -1;
-    case CLEAR = 0;
-    case ADD_CUBE = 1;
+    case CLEAR = 1;
+    case ADD_CUBE = 2;
 
     public static function safe(int $value) : self{
         return self::tryFrom($value) ?? self::UNKNOWN;

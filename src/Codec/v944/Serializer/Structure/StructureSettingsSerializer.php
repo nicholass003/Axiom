@@ -9,6 +9,7 @@ use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Structure\StructureSettings;
+use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
@@ -26,9 +27,9 @@ class StructureSettingsSerializer implements SerializerInterface{
 			dimensions: CodecHelper::readSignedBlockPosition($in),
 			offset: CodecHelper::readSignedBlockPosition($in),
 			lastTouchedByPlayerID: CodecHelper::readActorUniqueId($in),
-			rotation: VarInt::readUnsignedInt($in),
-			mirror: VarInt::readUnsignedInt($in),
-			animationMode: VarInt::readUnsignedInt($in),
+			rotation: Byte::readUnsigned($in),
+			mirror: Byte::readUnsigned($in),
+			animationMode: Byte::readUnsigned($in),
 			animationSeconds: LE::readFloat($in),
 			integrityValue: LE::readFloat($in),
 			integritySeed: LE::readUnsignedInt($in),
@@ -46,9 +47,9 @@ class StructureSettingsSerializer implements SerializerInterface{
 		CodecHelper::writeSignedBlockPosition($out, $data->dimensions);
 		CodecHelper::writeSignedBlockPosition($out, $data->offset);
 		CodecHelper::writeActorUniqueId($out, $data->lastTouchedByPlayerID);
-		VarInt::writeUnsignedInt($out, $data->rotation);
-		VarInt::writeUnsignedInt($out, $data->mirror);
-		VarInt::writeUnsignedInt($out, $data->animationMode);
+		Byte::writeUnsigned($out, $data->rotation);
+		Byte::writeUnsigned($out, $data->mirror);
+		Byte::writeUnsigned($out, $data->animationMode);
 		LE::writeFloat($out, $data->animationSeconds);
 		LE::writeFloat($out, $data->integrityValue);
 		LE::writeUnsignedInt($out, $data->integritySeed);

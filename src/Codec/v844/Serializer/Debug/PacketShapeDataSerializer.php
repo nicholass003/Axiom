@@ -33,7 +33,13 @@ class PacketShapeDataSerializer implements SerializerInterface{
 			lineEndLocation: CodecHelper::readOptional($in, CodecHelper::readVec3(...)),
 			arrowHeadLength: CodecHelper::readOptional($in, LE::readFloat(...)),
 			arrowHeadRadius: CodecHelper::readOptional($in, LE::readFloat(...)),
-			segments: CodecHelper::readOptional($in, Byte::readUnsigned(...))
+			segments: CodecHelper::readOptional($in, Byte::readUnsigned(...)),
+			maximumRenderDistance: null,
+			useRotation: null,
+			backgroundColorArgb: null,
+			depthTest: null,
+			showBackface: null,
+			showTextBackface: null
 		);
 	}
 

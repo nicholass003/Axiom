@@ -11,7 +11,7 @@ use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Camera\CameraTargetInstruction;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
-use pmmp\encoding\VarInt;
+use pmmp\encoding\LE;
 
 class CameraTargetInstructionSerializer implements SerializerInterface{
 	use StatelessForkable;
@@ -19,7 +19,7 @@ class CameraTargetInstructionSerializer implements SerializerInterface{
 	public function read(ByteBufferReader $in, CodecType $codec) : CameraTargetInstruction{
 		return new CameraTargetInstruction(
 			targetCenterOffset: CodecHelper::readOptional($in, CodecHelper::readVec3(...)),
-			actorUniqueId: VarInt::readSignedLong($in)
+			actorUniqueId: LE::readSignedLong($in)
 		);
 	}
 
@@ -27,6 +27,6 @@ class CameraTargetInstructionSerializer implements SerializerInterface{
 		assert($data instanceof CameraTargetInstruction);
 
 		CodecHelper::writeOptional($out, $data->targetCenterOffset, fn($o, $v) => CodecHelper::writeVec3($o, $v));
-		VarInt::writeSignedLong($out, $data->actorUniqueId);
+		LE::writeSignedLong($out, $data->actorUniqueId);
 	}
 }

@@ -39,5 +39,7 @@ class PacketShapeData{
         public readonly ?int $dimensionId = null,
         /** @since v924 */
         public readonly ?int $attachedToEntityId = null,
+        /** @since v2193 text payload */
+        public readonly ?float $lineGapHeight = null,
     ){}
 }

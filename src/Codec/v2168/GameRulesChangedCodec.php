@@ -32,7 +32,7 @@ class GameRulesChangedCodec implements Codec{
             $rules[$name] = match($type){
                 GameRuleType::NULL => new NullGameRule($isPlayerModifiable),
                 GameRuleType::BOOL => new BoolGameRule(CodecHelper::readBool($in), $isPlayerModifiable),
-                GameRuleType::INT => new IntGameRule(VarInt::readUnsignedInt($in), $isPlayerModifiable),
+                GameRuleType::INT => new IntGameRule(LE::readUnsignedInt($in), $isPlayerModifiable),
                 GameRuleType::FLOAT => new FloatGameRule(LE::readFloat($in), $isPlayerModifiable),
                 default => throw new \RuntimeException("Unknown game rule type")
             };
@@ -58,7 +58,7 @@ class GameRulesChangedCodec implements Codec{
             match(true){
                 $rule instanceof NullGameRule => null,
                 $rule instanceof BoolGameRule => CodecHelper::writeBool($out, $rule->value),
-                $rule instanceof IntGameRule => VarInt::writeUnsignedInt($out, $rule->value),
+                $rule instanceof IntGameRule => LE::writeUnsignedInt($out, $rule->value),
                 $rule instanceof FloatGameRule => LE::writeFloat($out, $rule->value),
                 default => null
             };

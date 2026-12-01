@@ -27,7 +27,7 @@ class NetworkInventoryActionSerializer implements SerializerInterface{
 		}
 
 		$windowId = null;
-		$sourceFlags = 0;
+		$sourceFlags = null;
 
 		if(CodecHelper::readBool($in) && CodecHelper::readBool($in)){
 			$windowId = Byte::readSigned($in);
@@ -65,7 +65,7 @@ class NetworkInventoryActionSerializer implements SerializerInterface{
 		CodecHelper::writeBool($out, true);
 		if($data->sourceType === InventoryActionSourceType::WORLD){
 			CodecHelper::writeBool($out, true);
-			VarInt::writeUnsignedInt($out, $data->sourceFlags);
+			VarInt::writeUnsignedInt($out, $data->sourceFlags ?? 0);
 		}else{
 			CodecHelper::writeBool($out, false);
 		}

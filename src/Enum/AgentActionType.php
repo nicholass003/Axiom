@@ -19,11 +19,12 @@ enum AgentActionType : int{
     case INSPECT_ITEM_COUNT = 10;
     case INSPECT_ITEM_DETAIL = 11;
     case INSPECT_ITEM_SPACE = 12;
-    case MOVE = 13;
-    case PLACE_BLOCK = 14;
-    case TILL = 15;
-    case TRANSFER_ITEM_TO = 16;
-    case TURN = 17;
+    case INTERACT = 13;
+    case MOVE = 14;
+    case PLACE_BLOCK = 15;
+    case TILL = 16;
+    case TRANSFER_ITEM_TO = 17;
+    case TURN = 18;
 
     public static function safe(int $value) : self{
         return self::tryFrom($value) ?? self::NONE;

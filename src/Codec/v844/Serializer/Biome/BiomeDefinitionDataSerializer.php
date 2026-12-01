@@ -25,7 +25,7 @@ class BiomeDefinitionDataSerializer implements SerializerInterface{
 		$foliageSnow = LE::readFloat($in);
 		$depth = LE::readFloat($in);
 		$scale = LE::readFloat($in);
-		$mapWaterColor = LE::readSignedInt($in);
+		$mapWaterColor = LE::readUnsignedInt($in);
 		$hasRain = CodecHelper::readBool($in);
 		$tagIndexes = CodecHelper::readOptional($in, fn($i) => CodecHelper::readList($i, LE::readUnsignedShort(...)));
 		$chunkGenData = CodecHelper::readOptional($in, fn($i) => $codec->read(BiomeDefinitionChunkGenData::class, $i));
@@ -55,7 +55,7 @@ class BiomeDefinitionDataSerializer implements SerializerInterface{
 		LE::writeFloat($out, $data->foliageSnow);
 		LE::writeFloat($out, $data->depth);
 		LE::writeFloat($out, $data->scale);
-		LE::writeSignedInt($out, $data->mapWaterColor);
+		LE::writeUnsignedInt($out, $data->mapWaterColor);
 		CodecHelper::writeBool($out, $data->hasRain);
 		CodecHelper::writeOptional($out, $data->tagIndexes, fn($o, $v) => CodecHelper::writeList($o, $v, LE::writeUnsignedShort(...)));
 		CodecHelper::writeOptional($out, $data->chunkGenData, fn($o, $v) => $codec->write(BiomeDefinitionChunkGenData::class, $o, $v));

@@ -35,7 +35,7 @@ class ItemStackResponseSerializer implements SerializerInterface{
 		Byte::writeUnsigned($out, $data->result->value);
 		VarInt::writeSignedInt($out, $data->requestId);
 		if($data->result === ItemStackResponseResult::OK){
-			CodecHelper::writeList($out, $data->containerInfos, fn($o, $v) => $codec->write(ItemStackResponseContainerInfo::class, $o, $v));
+			CodecHelper::writeList($out, $data->containerInfos ?? [], fn($o, $v) => $codec->write(ItemStackResponseContainerInfo::class, $o, $v));
 		}
 	}
 }

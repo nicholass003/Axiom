@@ -14,6 +14,8 @@ class LevelEventPacket implements Packet{
     public const RECIPIENT = PacketRecipient::CLIENT;
 
     public LevelEventType $eventId;
+    /** Id as decoded. Particle events (ADD_PARTICLE_MASK | particle id) have no enum case of their own. */
+    public ?int $rawEventId = null;
     public int $eventData;
     public ?Vec3 $position = null;
 }

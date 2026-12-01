@@ -14,7 +14,6 @@ use Nicholass003\Axiom\Data\Type\Inventory\UseItemTransactionData;
 use Nicholass003\Axiom\Enum\HandSlot;
 use Nicholass003\Axiom\Enum\PredictedResult;
 use Nicholass003\Axiom\Enum\TriggerType;
-use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
@@ -26,7 +25,7 @@ class UseItemTransactionDataSerializer implements SerializerInterface{
 		$actions = CodecHelper::readList($in, fn($in) => $codec->read(NetworkInventoryAction::class, $in));
 
 		$actionType = VarInt::readUnsignedInt($in);
-		$triggerRaw = Byte::readUnsigned($in);
+		$triggerRaw = VarInt::readUnsignedInt($in);
 		$triggerType = TriggerType::safe($triggerRaw);
 		if($triggerType === TriggerType::INVALID){
 			throw new \RuntimeException("Invalid trigger type $triggerRaw");
@@ -38,7 +37,7 @@ class UseItemTransactionDataSerializer implements SerializerInterface{
 		$playerPosition = CodecHelper::readVec3($in);
 		$clickPosition = CodecHelper::readVec3($in);
 		$blockRuntimeId = VarInt::readUnsignedInt($in);
-		$predictedRaw = Byte::readUnsigned($in);
+		$predictedRaw = VarInt::readUnsignedInt($in);
 		$predictedResult = PredictedResult::safe($predictedRaw);
 		if($predictedResult === PredictedResult::UNKNOWN){
 			throw new \RuntimeException("Invalid predicted result $predictedRaw");
@@ -65,7 +64,7 @@ class UseItemTransactionDataSerializer implements SerializerInterface{
 
 		CodecHelper::writeList($out, $data->actions, fn($out, $a) => $codec->write(NetworkInventoryAction::class, $out, $a));
 		VarInt::writeUnsignedInt($out, $data->actionType);
-		Byte::writeUnsigned($out, $data->triggerType->value);
+		VarInt::writeUnsignedInt($out, $data->triggerType->value);
 		CodecHelper::writeBlockPosition($out, $data->blockPosition);
 		VarInt::writeSignedInt($out, $data->face);
 		VarInt::writeSignedInt($out, $data->hotbarSlot);
@@ -73,6 +72,6 @@ class UseItemTransactionDataSerializer implements SerializerInterface{
 		CodecHelper::writeVec3($out, $data->playerPosition);
 		CodecHelper::writeVec3($out, $data->clickPosition);
 		VarInt::writeUnsignedInt($out, $data->blockRuntimeId);
-		Byte::writeUnsigned($out, $data->clientInteractPrediction->value);
+		VarInt::writeUnsignedInt($out, $data->clientInteractPrediction->value);
 	}
 }

@@ -56,6 +56,7 @@ class LevelChunkCodec implements Codec{
             }
         }
         $pk->usedBlobHashes = $usedBlobHashes;
+        $pk->cacheEnabled = $cacheEnabled;
 
         $payload = CodecHelper::readString($in);
         $pk->payload = $payload;
@@ -64,6 +65,9 @@ class LevelChunkCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof LevelChunkPacket);
+        if($pk->clientSubChunkRequestsEnabled && $pk->subChunkRequestLimit !== null){
+            throw new \InvalidArgumentException("Sub chunk request mode of protocol 2168+ has no verified equivalent in older protocols");
+        }
         CodecHelper::writeChunkPosition($out, $pk->position);
         VarInt::writeSignedInt($out, $pk->dimensionId);
 
@@ -78,12 +82,14 @@ class LevelChunkCodec implements Codec{
             VarInt::writeUnsignedInt($out, $pk->subChunkCount);
         }
 
-        CodecHelper::writeBool($out, $pk->usedBlobHashes !== null);
+        //2168+ always carries a hash list, so an empty one alone does not mean the cache is in use
+        $cacheEnabled = $pk->cacheEnabled || ($pk->usedBlobHashes ?? []) !== [];
+        CodecHelper::writeBool($out, $cacheEnabled);
 
-        if($pk->usedBlobHashes !== null){
-            VarInt::writeUnsignedInt($out, count($pk->usedBlobHashes));
+        if($cacheEnabled){
+            VarInt::writeUnsignedInt($out, count($pk->usedBlobHashes ?? []));
 
-            foreach($pk->usedBlobHashes as $hash){
+            foreach($pk->usedBlobHashes ?? [] as $hash){
                 LE::writeUnsignedLong($out, $hash);
             }
         }

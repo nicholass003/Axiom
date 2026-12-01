@@ -38,6 +38,6 @@ class ResourcePacksInfoCodec implements Codec{
         CodecHelper::writeUUID($out, $pk->worldTemplateId);
         CodecHelper::writeString($out, $pk->worldTemplateVersion);
 
-        CodecHelper::writeList($out, $pk->resourcePackEntries, fn($entry) => $codec->write(ResourcePackInfoEntry::class, $out, $entry));
+        CodecHelper::writeList($out, $pk->resourcePackEntries, fn($o, $entry) => $codec->write(ResourcePackInfoEntry::class, $o, $entry));
     }
 }

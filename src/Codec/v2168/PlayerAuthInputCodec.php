@@ -62,10 +62,6 @@ class PlayerAuthInputCodec implements Codec{
                 $vehicleRotation->y,
                 $vehicleActorUniqueId
             );
-        }elseif($vehicleRotation === null && $vehicleActorUniqueId === null){
-            $vehicleInfo = null;
-        }else{
-            throw new \RuntimeException("Vehicle rotation and actor unique ID must both be present or both be absent");
         }
 
         $analogX = LE::readFloat($in);

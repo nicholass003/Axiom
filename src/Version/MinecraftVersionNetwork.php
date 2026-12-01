@@ -57,11 +57,12 @@ class MinecraftVersionNetwork{
     }
 
     public function isAtLeast(string $version) : bool{
-        return version_compare($this->__toString(), $version, ">=");
+        //the argument is normalized like this instance, "1.26.44" is stored as "1.26.40.4"
+        return version_compare($this->__toString(), (new self($version))->__toString(), ">=");
     }
 
     public function isBelow(string $version) : bool{
-        return version_compare($this->__toString(), $version, "<");
+        return version_compare($this->__toString(), (new self($version))->__toString(), "<");
     }
 
     public function equals(self $other) : bool{

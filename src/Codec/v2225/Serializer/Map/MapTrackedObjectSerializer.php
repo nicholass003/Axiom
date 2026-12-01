@@ -31,7 +31,7 @@ class MapTrackedObjectSerializer implements SerializerInterface{
 		return new MapTrackedObject(
 			type: $type,
 			actorUniqueId: CodecHelper::readOptional($in, CodecHelper::readActorUniqueId(...)),
-			blockPosition: CodecHelper::readOptional($in, CodecHelper::readBlockPosition(...))
+			blockPosition: CodecHelper::readOptional($in, CodecHelper::readSignedBlockPosition(...))
 		);
 	}
 
@@ -40,6 +40,6 @@ class MapTrackedObjectSerializer implements SerializerInterface{
 
 		LE::writeUnsignedInt($out, $data->type->value);
 		CodecHelper::writeOptional($out, $data->actorUniqueId, CodecHelper::writeActorUniqueId(...));
-		CodecHelper::writeOptional($out, $data->blockPosition, CodecHelper::writeBlockPosition(...));
+		CodecHelper::writeOptional($out, $data->blockPosition, CodecHelper::writeSignedBlockPosition(...));
 	}
 }

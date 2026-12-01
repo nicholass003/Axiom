@@ -8,6 +8,7 @@ use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
+use Nicholass003\Axiom\Data\Type\Biome\ChunkGen\BiomeNoiseBlockSpecifier;
 use Nicholass003\Axiom\Data\Type\Biome\ChunkGen\BiomeNoiseGradientSurfaceData;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
@@ -39,7 +40,7 @@ class BiomeNoiseGradientSurfaceDataSerializer implements SerializerInterface{
 		assert($data instanceof BiomeNoiseGradientSurfaceData);
 
 		CodecHelper::writeList($out, $data->nonReplaceableBlocks, fn($o, $v) => LE::writeUnsignedInt($o, $v));
-		CodecHelper::writeList($out, $data->gradientBlocks, fn($o, $v) => LE::writeUnsignedInt($o, $v));
+		CodecHelper::writeList($out, $data->gradientBlocks, fn($o, $v) => LE::writeUnsignedInt($o, $v instanceof BiomeNoiseBlockSpecifier ? $v->block : $v));
 
 		CodecHelper::writeString($out, $data->noiseSeed);
 		LE::writeUnsignedInt($out, $data->firstOctave);

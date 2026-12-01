@@ -80,7 +80,7 @@ class ShapedRecipeSerializer implements SerializerInterface{
 		CodecHelper::writeString($out, $data->blockName);
 		VarInt::writeSignedInt($out, $data->priority);
 		CodecHelper::writeBool($out, $data->symmetric);
-		$codec->write(RecipeUnlockingRequirement::class, $out, $data->unlockingRequirement);
+		$codec->write(RecipeUnlockingRequirement::class, $out, $data->unlockingRequirement ?? new RecipeUnlockingRequirement(null));
 		CodecHelper::writeRecipeNetId($out, $data->recipeNetId);
 	}
 }

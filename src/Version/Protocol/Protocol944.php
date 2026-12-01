@@ -64,6 +64,7 @@ use Nicholass003\Axiom\Codec\v944\StructureBlockUpdateCodec;
 use Nicholass003\Axiom\Codec\v944\StructureTemplateDataRequestCodec;
 use Nicholass003\Axiom\Codec\v944\SyncWorldClocksCodec;
 use Nicholass003\Axiom\Codec\v944\UpdateBlockCodec;
+use Nicholass003\Axiom\Codec\v944\UpdateBlockSyncedCodec;
 use Nicholass003\Axiom\Codec\v944\UpdateClientInputLocksCodec;
 use Nicholass003\Axiom\Codec\v944\UpdateSubChunkBlocksCodec;
 use Nicholass003\Axiom\Codec\v944\VoxelShapesCodec;
@@ -125,6 +126,7 @@ use Nicholass003\Axiom\Packet\StructureBlockUpdatePacket;
 use Nicholass003\Axiom\Packet\StructureTemplateDataRequestPacket;
 use Nicholass003\Axiom\Packet\SyncWorldClocksPacket;
 use Nicholass003\Axiom\Packet\UpdateBlockPacket;
+use Nicholass003\Axiom\Packet\UpdateBlockSyncedPacket;
 use Nicholass003\Axiom\Packet\UpdateClientInputLocksPacket;
 use Nicholass003\Axiom\Packet\UpdateSubChunkBlocksPacket;
 use Nicholass003\Axiom\Packet\VoxelShapesPacket;
@@ -190,6 +192,7 @@ class Protocol944 implements ProtocolInterface{
             ->override(BlockActorDataPacket::ID, new BlockActorDataCodec())
             ->override(CommandBlockUpdatePacket::ID, new CommandBlockUpdateCodec())
             ->override(StructureBlockUpdatePacket::ID, new StructureBlockUpdateCodec())
+            ->override(UpdateBlockSyncedPacket::ID, new UpdateBlockSyncedCodec())
             ->override(LecternUpdatePacket::ID, new LecternUpdateCodec())
             ->override(StructureTemplateDataRequestPacket::ID, new StructureTemplateDataRequestCodec())
             ->override(AnvilDamagePacket::ID, new AnvilDamageCodec())

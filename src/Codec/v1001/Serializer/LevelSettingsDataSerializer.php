@@ -14,6 +14,7 @@ use Nicholass003\Axiom\Data\Type\Experiments;
 use Nicholass003\Axiom\Data\Type\FloatGameRule;
 use Nicholass003\Axiom\Data\Type\IntGameRule;
 use Nicholass003\Axiom\Data\Type\LevelSettingsData;
+use Nicholass003\Axiom\Data\Type\NullGameRule;
 use Nicholass003\Axiom\Data\Type\SpawnSettings;
 use Nicholass003\Axiom\Enum\GameRuleType;
 use pmmp\encoding\Byte;
@@ -69,8 +70,9 @@ class LevelSettingsDataSerializer implements SerializerInterface{
             $isPlayerModifiable = CodecHelper::readBool($in);
             $type = GameRuleType::safe(VarInt::readUnsignedInt($in));
             $gameRules[$name] = match($type){
+                GameRuleType::NULL => new NullGameRule($isPlayerModifiable),
                 GameRuleType::BOOL => $codec->get(BoolGameRule::class)->read($in, $codec, $isPlayerModifiable),
-                GameRuleType::INT => $codec->get(IntGameRule::class)->read($in, $codec, false, $isPlayerModifiable),
+                GameRuleType::INT => $codec->get(IntGameRule::class)->read($in, $codec, true, $isPlayerModifiable),
                 GameRuleType::FLOAT => $codec->get(FloatGameRule::class)->read($in, $codec, $isPlayerModifiable),
                 default => throw new \RuntimeException("Unknown game rule type")
             };
@@ -206,6 +208,7 @@ class LevelSettingsDataSerializer implements SerializerInterface{
             CodecHelper::writeString($out, $name);
             CodecHelper::writeBool($out, $rule->isPlayerModifiable);
             $type = match(true){
+                $rule instanceof NullGameRule => GameRuleType::NULL,
                 $rule instanceof BoolGameRule => GameRuleType::BOOL,
                 $rule instanceof IntGameRule => GameRuleType::INT,
                 $rule instanceof FloatGameRule => GameRuleType::FLOAT,
@@ -213,8 +216,9 @@ class LevelSettingsDataSerializer implements SerializerInterface{
             };
             VarInt::writeUnsignedInt($out, $type->value);
             match(true){
+                $rule instanceof NullGameRule => null,
                 $rule instanceof BoolGameRule => $codec->write(BoolGameRule::class, $out, $rule),
-                $rule instanceof IntGameRule => $codec->write(IntGameRule::class, $out, $rule),
+                $rule instanceof IntGameRule => $codec->get(IntGameRule::class)->write($out, $rule, $codec, true),
                 $rule instanceof FloatGameRule => $codec->write(FloatGameRule::class, $out, $rule),
                 default => throw new \InvalidArgumentException("Unknown game rule class")
             };

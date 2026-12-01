@@ -12,7 +12,7 @@ final class NetworkInventoryAction{
     public function __construct(
         public readonly InventoryActionSourceType $sourceType,
         public readonly ?int $windowId,
-        public readonly int $sourceFlags,
+        public readonly ?int $sourceFlags,
         public readonly int $inventorySlot,
         public readonly ItemStackWrapper $oldItem,
         public readonly ItemStackWrapper $newItem

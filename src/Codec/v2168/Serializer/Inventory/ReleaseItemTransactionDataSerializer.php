@@ -23,7 +23,7 @@ class ReleaseItemTransactionDataSerializer implements SerializerInterface{
 
 		return new ReleaseItemTransactionData(
 			$actions,
-			VarInt::readUnsignedInt($in),
+			VarInt::readSignedInt($in),
 			VarInt::readSignedInt($in),
 			$codec->read(ItemStackWrapper::class, $in),
 			CodecHelper::readVec3($in)
@@ -34,7 +34,7 @@ class ReleaseItemTransactionDataSerializer implements SerializerInterface{
 		assert($data instanceof ReleaseItemTransactionData);
 
 		CodecHelper::writeList($out, $data->actions, fn($out, $a) => $codec->write(NetworkInventoryAction::class, $out, $a));
-		VarInt::writeUnsignedInt($out, $data->actionType);
+		VarInt::writeSignedInt($out, $data->actionType);
 		VarInt::writeSignedInt($out, $data->hotbarSlot);
 		$codec->write(ItemStackWrapper::class, $out, $data->itemInHand);
 		CodecHelper::writeVec3($out, $data->headPosition);

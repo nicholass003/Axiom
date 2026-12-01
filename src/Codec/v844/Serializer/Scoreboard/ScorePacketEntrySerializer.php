@@ -24,7 +24,7 @@ class ScorePacketEntrySerializer implements SerializerInterface{
 		$objectiveName = CodecHelper::readString($in);
 		$score = LE::readSignedInt($in);
 
-		$type = ScorePacketEntryType::CHANGE_PLAYER;
+		$type = $isRemove ? ScorePacketEntryType::REMOVE : ScorePacketEntryType::CHANGE_PLAYER;
 		$actorUniqueId = null;
 		$customName = null;
 

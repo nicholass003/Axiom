@@ -22,7 +22,7 @@ class ClientboundMapItemDataPacket implements Packet{
     public bool $isLocked;
     public BlockPosition $origin;
     /** @var list<int> */
-    public array $parentMapIds = [];
+    public ?array $parentMapIds = null;
     public ?int $scale = null;
     /** @var list<MapTrackedObject> */
     public ?array $trackedEntities = null;

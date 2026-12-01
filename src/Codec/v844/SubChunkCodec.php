@@ -49,11 +49,10 @@ class SubChunkCodec implements Codec{
 
         LE::writeUnsignedInt($out, count($pk->entries));
         foreach($pk->entries as $entry){
-            if($entry instanceof SubChunkPacketEntryWithCache){
-                $codec->get(SubChunkPacketEntryCommon::class)->write($out, $entry->base, $codec, true);
-                LE::writeUnsignedLong($out, $entry->usedBlobHash);
-            }else{
-                $codec->get(SubChunkPacketEntryCommon::class)->write($out, $entry->base, $codec, false);
+            //here the packet flag decides about hashes, 2168+ decides per entry
+            $codec->get(SubChunkPacketEntryCommon::class)->write($out, $entry->base, $codec, $pk->cacheEnabled);
+            if($pk->cacheEnabled){
+                LE::writeUnsignedLong($out, $entry instanceof SubChunkPacketEntryWithCache ? $entry->usedBlobHash : 0);
             }
         }
     }

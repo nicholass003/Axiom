@@ -28,6 +28,7 @@ class CommandOutputCodec implements Codec{
 
         if($pk->outputType === CommandOutputType::DATA_SET){
             $pk->unknownString = CodecHelper::readString($in);
+            $pk->data = $pk->unknownString;
         }
         return $pk;
     }
@@ -40,7 +41,7 @@ class CommandOutputCodec implements Codec{
         CodecHelper::writeList($out, $pk->messages, fn($out, $m) => $codec->write(CommandOutputMessage::class, $out, $m));
 
         if($pk->outputType === CommandOutputType::DATA_SET){
-            CodecHelper::writeString($out, $pk->unknownString);
+            CodecHelper::writeString($out, $pk->unknownString ?? $pk->data ?? "");
         }
     }
 }

@@ -15,9 +15,13 @@ class LevelSoundEventPacket implements Packet{
     public const RECIPIENT = PacketRecipient::BOTH;
 
     public LevelSoundType $sound;
+    /** Identifier as decoded from protocols that send sounds as strings (v1001+). */
+    public ?string $rawSound = null;
     public Vec3 $position;
     public int $extraData = -1;
     public EntityIds $entityType = EntityIds::UNKNOWN;
+    /** Identifier as decoded, so that entities without an EntityIds case (e.g. custom ones) survive re-encoding. */
+    public ?string $rawEntityType = null;
     public bool $isBabyMob = false;
 	public bool $disableRelativeVolume = false;
 	public int $actorUniqueId = -1;

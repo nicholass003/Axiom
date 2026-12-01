@@ -17,14 +17,14 @@ class RecordStartedCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : RecordStartedPacket{
         $pk = new RecordStartedPacket();
-        $pk->blockPosition = CodecHelper::readBlockPosition($in);
+        $pk->blockPosition = CodecHelper::readSignedBlockPosition($in);
         $pk->serverSoundHandle = LE::readUnsignedLong($in);
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof RecordStartedPacket);
-        CodecHelper::writeBlockPosition($out, $pk->blockPosition);
+        CodecHelper::writeSignedBlockPosition($out, $pk->blockPosition);
         LE::writeUnsignedLong($out, $pk->serverSoundHandle);
     }
 }

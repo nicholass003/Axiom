@@ -34,8 +34,12 @@ class SkinData{
         public readonly bool $isPersonaCapeOnClassic,
         public readonly bool $isPrimaryUser,
         public readonly bool $isOverride,
-        public readonly bool $isVerified
-    ){}
+        public readonly bool $isVerified,
+            /** @since v2168 */
+            public readonly string $trustedSkinFlag = '',
+            /** @since v2168 */
+            public readonly string $profileHash = ''
+        ){}
 
     /**
      * Since v2225 the PlayFab id is no longer part of the skin on the wire (it moved to PlayerListEntry).
@@ -63,7 +67,9 @@ class SkinData{
             $this->isPersonaCapeOnClassic,
             $this->isPrimaryUser,
             $this->isOverride,
-            $this->isVerified
-        );
+                $this->isVerified,
+                $this->trustedSkinFlag,
+                $this->profileHash
+            );
     }
 }

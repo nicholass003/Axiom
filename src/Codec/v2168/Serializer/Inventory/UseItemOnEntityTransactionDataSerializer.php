@@ -24,7 +24,7 @@ class UseItemOnEntityTransactionDataSerializer implements SerializerInterface{
 		return new UseItemOnEntityTransactionData(
 			$actions,
 			CodecHelper::readActorRuntimeId($in),
-			VarInt::readUnsignedInt($in),
+			VarInt::readSignedInt($in),
 			VarInt::readSignedInt($in),
 			$codec->read(ItemStackWrapper::class, $in),
 			CodecHelper::readVec3($in),
@@ -37,7 +37,7 @@ class UseItemOnEntityTransactionDataSerializer implements SerializerInterface{
 
 		CodecHelper::writeList($out, $data->actions, fn($out, $a) => $codec->write(NetworkInventoryAction::class, $out, $a));
 		CodecHelper::writeActorRuntimeId($out, $data->actorRuntimeId);
-		VarInt::writeUnsignedInt($out, $data->actionType);
+		VarInt::writeSignedInt($out, $data->actionType);
 		VarInt::writeSignedInt($out, $data->hotbarSlot);
 		$codec->write(ItemStackWrapper::class, $out, $data->itemInHand);
 		CodecHelper::writeVec3($out, $data->playerPosition);

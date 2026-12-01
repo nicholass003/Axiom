@@ -15,7 +15,7 @@ class LevelChunkPacket implements Packet{
 	public ChunkPosition $position;
 	public int $dimensionId;
 	public int $subChunkCount;
-	public bool $clientSubChunkRequestsEnabled;
+	public bool $clientSubChunkRequestsEnabled = false;
 
 	// v2168: New field replaces clientSubChunkRequestsEnabled logic
 	/** @since v2168 */

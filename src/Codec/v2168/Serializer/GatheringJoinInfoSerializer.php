@@ -19,12 +19,12 @@ class GatheringJoinInfoSerializer implements SerializerInterface{
 		return new GatheringJoinInfo(
 			experienceId: CodecHelper::readUuid($in),
 			experienceName: CodecHelper::readString($in),
-			experienceWorldId: CodecHelper::readUuid($in),
-			experienceWorldName: CodecHelper::readString($in),
+			experienceWorldId: CodecHelper::readOptional($in, CodecHelper::readUuid(...)),
+			experienceWorldName: CodecHelper::readOptional($in, CodecHelper::readString(...)),
 			creatorId: CodecHelper::readString($in),
-			targetId: CodecHelper::readUuid($in),
-			scenarioId: CodecHelper::readString($in),
-			serverId: CodecHelper::readString($in)
+			targetId: CodecHelper::readOptional($in, CodecHelper::readUuid(...)),
+			scenarioId: CodecHelper::readOptional($in, CodecHelper::readString(...)),
+			serverId: CodecHelper::readOptional($in, CodecHelper::readString(...))
 		);
 	}
 
@@ -33,11 +33,11 @@ class GatheringJoinInfoSerializer implements SerializerInterface{
 
 		CodecHelper::writeUuid($out, $data->experienceId);
 		CodecHelper::writeString($out, $data->experienceName);
-		CodecHelper::writeUuid($out, $data->experienceWorldId);
-		CodecHelper::writeString($out, $data->experienceWorldName);
+		CodecHelper::writeOptional($out, $data->experienceWorldId, CodecHelper::writeUuid(...));
+		CodecHelper::writeOptional($out, $data->experienceWorldName, CodecHelper::writeString(...));
 		CodecHelper::writeString($out, $data->creatorId);
-		CodecHelper::writeUuid($out, $data->targetId);
-		CodecHelper::writeString($out, $data->scenarioId);
-		CodecHelper::writeString($out, $data->serverId);
+		CodecHelper::writeOptional($out, $data->targetId, CodecHelper::writeUuid(...));
+		CodecHelper::writeOptional($out, $data->scenarioId, CodecHelper::writeString(...));
+		CodecHelper::writeOptional($out, $data->serverId, CodecHelper::writeString(...));
 	}
 }

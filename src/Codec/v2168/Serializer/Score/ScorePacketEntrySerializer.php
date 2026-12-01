@@ -19,13 +19,13 @@ class ScorePacketEntrySerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : ScorePacketEntry{
-		$scoreboardId = VarInt::readSignedLong($in);
-
 		$type = ScorePacketEntryType::fromOrdinal(VarInt::readUnsignedInt($in));
 		$innerType = CodecHelper::readString($in);
 		if($type->value !== $innerType){
 			throw new \RuntimeException("Expected inner type {$type->value} for score packet entry ordinal {$type->toOrdinal()}, got $innerType");
 		}
+
+		$scoreboardId = VarInt::readSignedLong($in);
 
 		$objectiveName = null;
 		$score = 0;
@@ -61,9 +61,9 @@ class ScorePacketEntrySerializer implements SerializerInterface{
 			throw new \InvalidArgumentException("ScorePacketEntry must have type");
 		}
 
-		VarInt::writeSignedLong($out, $data->scoreboardId);
 		VarInt::writeUnsignedInt($out, $data->type->toOrdinal());
 		CodecHelper::writeString($out, $data->type->value);
+		VarInt::writeSignedLong($out, $data->scoreboardId);
 
 		if($data->type === ScorePacketEntryType::REMOVE){
 			CodecHelper::writeOptional($out, $data->objectiveName, CodecHelper::writeString(...));

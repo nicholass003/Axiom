@@ -7,6 +7,7 @@ namespace Nicholass003\Axiom\Codec\v2168;
 use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
+use Nicholass003\Axiom\Enum\MoveActorDeltaFlag;
 use Nicholass003\Axiom\Packet\MoveActorDeltaPacket;
 use Nicholass003\Axiom\Packet\Packet;
 use pmmp\encoding\ByteBufferReader;
@@ -28,6 +29,7 @@ class MoveActorDeltaCodec implements Codec{
         $pk->teleport = CodecHelper::readBool($in);
         $pk->forceMoveLocalEntity = CodecHelper::readBool($in);
         $pk->forceCompletion = CodecHelper::readBool($in);
+        $pk->flags = MoveActorDeltaFlag::fromPacket($pk);
 
         return $pk;
     }

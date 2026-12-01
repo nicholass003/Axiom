@@ -20,9 +20,6 @@ class ItemStackWrapperSerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : ItemStackWrapper{
 		$id = LE::readSignedShort($in);
-		if($id === 0){
-			return new ItemStackWrapper(0, new ItemStack(0, 0, 0, 0, ''));
-		}
 		$count = LE::readUnsignedShort($in);
 		$meta = VarInt::readUnsignedInt($in);
 		$hasNetId = CodecHelper::readBool($in);
@@ -37,10 +34,6 @@ class ItemStackWrapperSerializer implements SerializerInterface{
 		assert($data instanceof ItemStackWrapper);
 
 		$item = $data->itemStack;
-		if($item->id === 0){
-			LE::writeSignedShort($out, 0);
-			return;
-		}
 		LE::writeSignedShort($out, $item->id);
 		LE::writeUnsignedShort($out, $item->count);
 		VarInt::writeUnsignedInt($out, $item->meta);

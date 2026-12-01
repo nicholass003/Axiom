@@ -25,6 +25,7 @@ class LevelChunkCodec implements Codec{
 
         $pk->subChunkCount = VarInt::readUnsignedInt($in);
         $pk->subChunkRequestLimit = CodecHelper::readOptional($in, VarInt::readSignedInt(...));
+        $pk->clientSubChunkRequestsEnabled = $pk->subChunkRequestLimit !== null;
 
         $pk->cacheEnabled = CodecHelper::readBool($in);
 
@@ -45,6 +46,9 @@ class LevelChunkCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof LevelChunkPacket);
+        if($pk->clientSubChunkRequestsEnabled && $pk->subChunkRequestLimit === null){
+            throw new \InvalidArgumentException("Sub chunk request mode of older protocols has no verified equivalent in protocol 2168+");
+        }
         CodecHelper::writeChunkPosition($out, $pk->position);
         VarInt::writeSignedInt($out, $pk->dimensionId);
 

@@ -18,7 +18,8 @@ class LevelEventCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : LevelEventPacket{
         $pk = new LevelEventPacket();
-        $pk->eventId = LevelEventType::safe(VarInt::readSignedInt($in));
+        $pk->rawEventId = VarInt::readSignedInt($in);
+        $pk->eventId = LevelEventType::safe($pk->rawEventId);
         $pk->position = CodecHelper::readVec3($in);
         $pk->eventData = VarInt::readSignedInt($in);
         return $pk;
@@ -26,7 +27,9 @@ class LevelEventCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof LevelEventPacket);
-        VarInt::writeSignedInt($out, $pk->eventId->value);
+        // the raw id wins unless the enum was changed after decoding
+        $eventId = $pk->rawEventId !== null && LevelEventType::safe($pk->rawEventId) === $pk->eventId ? $pk->rawEventId : $pk->eventId->value;
+        VarInt::writeSignedInt($out, $eventId);
         CodecHelper::writeVec3Nullable($out, $pk->position);
         VarInt::writeSignedInt($out, $pk->eventData);
     }

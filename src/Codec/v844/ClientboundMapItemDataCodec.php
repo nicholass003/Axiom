@@ -66,24 +66,25 @@ class ClientboundMapItemDataCodec implements Codec{
         CodecHelper::writeSignedBlockPosition($out, $pk->origin);
 
         if($pk->type->hasMapCreation()){
-            CodecHelper::writeList($out, $pk->parentMapIds, fn($out, $v) => CodecHelper::writeActorUniqueId($out, $v));
+            CodecHelper::writeList($out, $pk->parentMapIds ?? [], fn($out, $v) => CodecHelper::writeActorUniqueId($out, $v));
         }
 
         if($pk->type->requiresScale()){
-            Byte::writeUnsigned($out, $pk->scale ?? throw new \InvalidArgumentException("Scale required"));
+            // newer protocols may omit the scale
+            Byte::writeUnsigned($out, $pk->scale ?? 0);
         }
 
         if($pk->type->hasDecorationUpdate()){
-            CodecHelper::writeList($out, $pk->trackedEntities, fn($out, $v) => $codec->write(MapTrackedObject::class, $out, $v));
-            CodecHelper::writeList($out, $pk->decorations, fn($out, $v) => $codec->write(MapDecoration::class, $out, $v));
+            CodecHelper::writeList($out, $pk->trackedEntities ?? [], fn($out, $v) => $codec->write(MapTrackedObject::class, $out, $v));
+            CodecHelper::writeList($out, $pk->decorations ?? [], fn($out, $v) => $codec->write(MapDecoration::class, $out, $v));
         }
 
         if($pk->type->hasTextureUpdate()){
             $image = $pk->colors ?? throw new \InvalidArgumentException("Image required");
             VarInt::writeSignedInt($out, $image->width);
             VarInt::writeSignedInt($out, $image->height);
-            VarInt::writeSignedInt($out, $pk->xOffset);
-            VarInt::writeSignedInt($out, $pk->yOffset);
+            VarInt::writeSignedInt($out, $pk->xOffset ?? 0);
+            VarInt::writeSignedInt($out, $pk->yOffset ?? 0);
             VarInt::writeUnsignedInt($out, $image->width * $image->height);
             $codec->write(MapImage::class, $out, $image);
         }

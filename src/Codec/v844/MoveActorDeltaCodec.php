@@ -22,6 +22,9 @@ class MoveActorDeltaCodec implements Codec{
         $pk->flags = LE::readUnsignedShort($in);
 
         $flags = $pk->flags;
+        $pk->onGround = ($flags & MoveActorDeltaFlag::GROUND->value) !== 0;
+        $pk->teleport = ($flags & MoveActorDeltaFlag::TELEPORT->value) !== 0;
+        $pk->forceMoveLocalEntity = ($flags & MoveActorDeltaFlag::FORCE_MOVE_LOCAL_ENTITY->value) !== 0;
         if(($flags & MoveActorDeltaFlag::HAS_X->value) !== 0){
             $pk->xPos = LE::readFloat($in);
         }

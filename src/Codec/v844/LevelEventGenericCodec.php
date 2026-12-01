@@ -18,7 +18,7 @@ class LevelEventGenericCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : LevelEventGenericPacket{
         $pk = new LevelEventGenericPacket();
         $pk->eventId = VarInt::readSignedInt($in);
-        $pk->eventData = CodecHelper::readNbt($in);
+        $pk->eventData = CodecHelper::readHeadlessCompoundNbt($in);
         return $pk;
     }
 

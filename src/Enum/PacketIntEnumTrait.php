@@ -11,10 +11,10 @@ namespace Nicholass003\Axiom\Enum;
 trait PacketIntEnumTrait{
 
     public static function fromPacket(int $value) : self{
-        return self::fromOrdinal($value);
+        return self::tryFrom($value) ?? throw new \UnexpectedValueException("Invalid raw value $value for " . static::class);
     }
 
     public function toPacket() : int{
-        return $this->toOrdinal();
+        return $this->value;
     }
 }

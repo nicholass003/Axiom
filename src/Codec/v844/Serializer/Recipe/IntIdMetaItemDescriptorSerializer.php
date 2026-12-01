@@ -16,9 +16,10 @@ class IntIdMetaItemDescriptorSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : IntIdMetaItemDescriptor{
+		$id = LE::readSignedShort($in);
 		return new IntIdMetaItemDescriptor(
-			id: LE::readSignedShort($in),
-			meta: LE::readSignedShort($in)
+			id: $id,
+			meta: $id !== 0 ? LE::readSignedShort($in) : 0
 		);
 	}
 
@@ -26,6 +27,8 @@ class IntIdMetaItemDescriptorSerializer implements SerializerInterface{
 		assert($data instanceof IntIdMetaItemDescriptor);
 
 		LE::writeSignedShort($out, $data->id);
-		LE::writeSignedShort($out, $data->meta);
+		if($data->id !== 0){
+			LE::writeSignedShort($out, $data->meta);
+		}
 	}
 }

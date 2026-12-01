@@ -8,18 +8,23 @@ use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Data\Type\Score\ScorePacketEntry;
+use Nicholass003\Axiom\Enum\ScorePacketEntryType;
 use Nicholass003\Axiom\Enum\SetScorePacketType;
 use Nicholass003\Axiom\Packet\Packet;
 use Nicholass003\Axiom\Packet\SetScorePacket;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
+use function array_filter;
+use function count;
 
 class SetScoreCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : SetScorePacket{
         $pk = new SetScorePacket();
-        $pk->type = SetScorePacketType::CHANGE;
         $pk->entries = CodecHelper::readList($in, fn($i) => $codec->read(ScorePacketEntry::class, $i));
+        // older protocols carry a single type per packet; a list made up of removals only is a removal packet
+        $removals = array_filter($pk->entries, fn(ScorePacketEntry $entry) => $entry->type === ScorePacketEntryType::REMOVE);
+        $pk->type = $pk->entries !== [] && count($removals) === count($pk->entries) ? SetScorePacketType::REMOVE : SetScorePacketType::CHANGE;
         return $pk;
     }
 

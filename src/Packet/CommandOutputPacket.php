@@ -21,5 +21,5 @@ final class CommandOutputPacket implements Packet{
     public array $messages = [];
     /** @deprecated v898 */
     public string $unknownString;
-    public ?string $data;
+    public ?string $data = null;
 }

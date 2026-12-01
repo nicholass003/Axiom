@@ -17,7 +17,7 @@ class DisconnectCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : DisconnectPacket{
         $pk = new DisconnectPacket();
-        $pk->reason = VarInt::readUnsignedInt($in);
+        $pk->reason = VarInt::readSignedInt($in);
         $skipMessage = VarInt::readUnsignedInt($in) !== 0;
         $pk->message = $skipMessage ? null : CodecHelper::readString($in);
         $pk->filteredMessage = $skipMessage ? null : CodecHelper::readString($in);
@@ -26,7 +26,7 @@ class DisconnectCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof DisconnectPacket);
-        VarInt::writeUnsignedInt($out, $pk->reason);
+        VarInt::writeSignedInt($out, $pk->reason);
         $skipMessage = $pk->message === null && $pk->filteredMessage === null;
         VarInt::writeUnsignedInt($out, $skipMessage ? 1 : 0);
         if(!$skipMessage){

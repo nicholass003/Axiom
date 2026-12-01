@@ -11,15 +11,15 @@ use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Skin\SkinImage;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
-use pmmp\encoding\VarInt;
+use pmmp\encoding\LE;
 
 class SkinImageSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : SkinImage{
 		return new SkinImage(
-			width: VarInt::readUnsignedInt($in),
-			height: VarInt::readUnsignedInt($in),
+			width: LE::readUnsignedInt($in),
+			height: LE::readUnsignedInt($in),
 			data: CodecHelper::readString($in)
 		);
 	}
@@ -27,8 +27,8 @@ class SkinImageSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof SkinImage);
 
-		VarInt::writeUnsignedInt($out, $data->width);
-		VarInt::writeUnsignedInt($out, $data->height);
+		LE::writeUnsignedInt($out, $data->width);
+		LE::writeUnsignedInt($out, $data->height);
 		CodecHelper::writeString($out, $data->data);
 	}
 }

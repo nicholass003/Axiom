@@ -11,6 +11,8 @@ final class TagItemDescriptor implements ItemDescriptor{
     public const ID = ItemDescriptorType::TAG;
 
     public function __construct(
-        public readonly string $tag
-    ){}
+        public readonly string $tag,
+        /** @since v2168 only part of recipe ingredients */
+        public readonly int $meta = 32767
+        ){}
 }

@@ -17,8 +17,8 @@ class PresenceConfigSerializer implements SerializerInterface{
 
     public function read(ByteBufferReader $in, CodecType $codec) : PresenceConfig{
         return new PresenceConfig(
-            experienceName: CodecHelper::readString($in),
-            worldName: CodecHelper::readString($in),
+            experienceName: CodecHelper::readOptional($in, CodecHelper::readString(...)),
+            worldName: CodecHelper::readOptional($in, CodecHelper::readString(...)),
             richPresenceId: CodecHelper::readString($in)
         );
     }
@@ -26,8 +26,8 @@ class PresenceConfigSerializer implements SerializerInterface{
     public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
         assert($data instanceof PresenceConfig);
 
-        CodecHelper::writeString($out, $data->experienceName);
-        CodecHelper::writeString($out, $data->worldName);
-        CodecHelper::writeString($out, $data->richPresenceId);
+        CodecHelper::writeOptional($out, $data->experienceName, CodecHelper::writeString(...));
+        CodecHelper::writeOptional($out, $data->worldName, CodecHelper::writeString(...));
+        CodecHelper::writeString($out, $data->richPresenceId ?? "");
     }
 }

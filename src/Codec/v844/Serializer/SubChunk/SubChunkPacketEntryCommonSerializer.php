@@ -23,7 +23,7 @@ class SubChunkPacketEntryCommonSerializer implements SerializerInterface{
 		$offset = CodecHelper::readSubChunkOffset($in);
 		$requestResult = Byte::readUnsigned($in);
 
-		$terrainData = (!$cacheEnabled || $requestResult !== SubChunkRequestResult::SUCCESS_ALL_AIR) ? CodecHelper::readString($in) : "";
+		$terrainData = (!$cacheEnabled || $requestResult !== SubChunkRequestResult::SUCCESS_ALL_AIR->value) ? CodecHelper::readString($in) : "";
 
 		// Read heightMap type
 		$heightMapType = Byte::readUnsigned($in);
@@ -61,13 +61,15 @@ class SubChunkPacketEntryCommonSerializer implements SerializerInterface{
 		CodecHelper::writeSubChunkOffset($out, $data->offset);
 		Byte::writeUnsigned($out, $data->requestResult);
 
-		if(!$cacheEnabled || $data->requestResult !== SubChunkRequestResult::SUCCESS_ALL_AIR){
-			CodecHelper::writeString($out, $data->terrainData);
+		if(!$cacheEnabled || $data->requestResult !== SubChunkRequestResult::SUCCESS_ALL_AIR->value){
+			CodecHelper::writeString($out, $data->terrainData ?? "");
 		}
 
 		// Write heightMap type
 		if($data->heightMap === null){
-			Byte::writeUnsigned($out, SubChunkPacketHeightMapType::NO_DATA->value);
+			// newer protocols can say "all too high/low" without sending heights
+			$withoutData = [SubChunkPacketHeightMapType::ALL_TOO_HIGH->value, SubChunkPacketHeightMapType::ALL_TOO_LOW->value];
+			Byte::writeUnsigned($out, in_array($data->heightMapType, $withoutData, true) ? $data->heightMapType : SubChunkPacketHeightMapType::NO_DATA->value);
 		}else{
 			$allTooLow = true;
 			$allTooHigh = true;
@@ -87,7 +89,8 @@ class SubChunkPacketEntryCommonSerializer implements SerializerInterface{
 
 		// Write renderHeightMap type
 		if($data->renderHeightMap === null){
-			Byte::writeUnsigned($out, SubChunkPacketHeightMapType::NO_DATA->value);
+			$withoutData = [SubChunkPacketHeightMapType::NO_DATA->value, SubChunkPacketHeightMapType::ALL_TOO_HIGH->value, SubChunkPacketHeightMapType::ALL_TOO_LOW->value];
+			Byte::writeUnsigned($out, in_array($data->renderHeightMapType, $withoutData, true) ? $data->renderHeightMapType : SubChunkPacketHeightMapType::ALL_COPIED->value);
 		}elseif($data->renderHeightMap === $data->heightMap){
 			Byte::writeUnsigned($out, SubChunkPacketHeightMapType::ALL_COPIED->value);
 		}else{

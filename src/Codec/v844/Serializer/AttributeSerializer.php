@@ -18,9 +18,9 @@ class AttributeSerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : Attribute{
 		$id = CodecHelper::readString($in);
-		$max = LE::readFloat($in);
-		$current = LE::readFloat($in);
 		$min = LE::readFloat($in);
+		$current = LE::readFloat($in);
+		$max = LE::readFloat($in);
 		return new Attribute(
 			id: $id,
 			min: $min,

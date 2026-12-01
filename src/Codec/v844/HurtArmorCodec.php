@@ -19,7 +19,8 @@ class HurtArmorCodec implements Codec{
         $pk = new HurtArmorPacket();
         $pk->cause = VarInt::readSignedInt($in);
         $pk->health = VarInt::readSignedInt($in);
-        $pk->armorSlotFlags = ArmorSlot::safe(VarInt::readUnsignedLong($in));
+        $pk->rawArmorSlotFlags = VarInt::readUnsignedLong($in);
+        $pk->armorSlotFlags = ArmorSlot::safe($pk->rawArmorSlotFlags);
         return $pk;
     }
 
@@ -27,6 +28,7 @@ class HurtArmorCodec implements Codec{
         assert($pk instanceof HurtArmorPacket);
         VarInt::writeSignedInt($out, $pk->cause);
         VarInt::writeSignedInt($out, $pk->health);
-        VarInt::writeUnsignedLong($out, $pk->armorSlotFlags->value);
+        $flags = $pk->rawArmorSlotFlags !== null && ArmorSlot::safe($pk->rawArmorSlotFlags) === $pk->armorSlotFlags ? $pk->rawArmorSlotFlags : $pk->armorSlotFlags->value;
+        VarInt::writeUnsignedLong($out, $flags);
     }
 }

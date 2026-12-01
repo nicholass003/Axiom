@@ -24,6 +24,10 @@ class ShapedRecipeSerializer implements SerializerInterface{
 		$recipeId = CodecHelper::readString($in);
 		$width = VarInt::readSignedInt($in);
 		$height = VarInt::readSignedInt($in);
+		$ingredientCount = VarInt::readUnsignedInt($in);
+		if($ingredientCount !== $width * $height){
+			throw new \RuntimeException("Ingredient count $ingredientCount does not match width $width * height $height");
+		}
 
 		$input = [];
 		for($row = 0; $row < $height; $row++){
@@ -44,7 +48,7 @@ class ShapedRecipeSerializer implements SerializerInterface{
 		$blockName = CodecHelper::readString($in);
 		$priority = VarInt::readSignedInt($in);
 		$symmetric = CodecHelper::readBool($in);
-		$unlockingRequirement = $codec->read(RecipeUnlockingRequirement::class, $in);
+		$unlockingRequirement = CodecHelper::readOptional($in, fn($in) => $codec->read(RecipeUnlockingRequirement::class, $in));
 		$recipeNetId = CodecHelper::readRecipeNetId($in);
 
 		return new ShapedRecipe(
@@ -67,6 +71,7 @@ class ShapedRecipeSerializer implements SerializerInterface{
 		CodecHelper::writeString($out, $data->recipeId);
 		VarInt::writeSignedInt($out, count($data->input[0] ?? []));
 		VarInt::writeSignedInt($out, count($data->input));
+		VarInt::writeUnsignedInt($out, count($data->input) * count($data->input[0] ?? []));
 		foreach($data->input as $row){
 			foreach($row as $ingredient){
 				$codec->write(RecipeIngredient::class, $out, $ingredient);
@@ -80,7 +85,7 @@ class ShapedRecipeSerializer implements SerializerInterface{
 		CodecHelper::writeString($out, $data->blockName);
 		VarInt::writeSignedInt($out, $data->priority);
 		CodecHelper::writeBool($out, $data->symmetric);
-		$codec->write(RecipeUnlockingRequirement::class, $out, $data->unlockingRequirement);
+		CodecHelper::writeOptional($out, $data->unlockingRequirement, fn($out, $v) => $codec->write(RecipeUnlockingRequirement::class, $out, $v));
 		CodecHelper::writeRecipeNetId($out, $data->recipeNetId);
 	}
 }

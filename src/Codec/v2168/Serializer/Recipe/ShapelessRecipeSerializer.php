@@ -38,7 +38,7 @@ class ShapelessRecipeSerializer implements SerializerInterface{
 		$uuid = CodecHelper::readUuid($in);
 		$blockName = CodecHelper::readString($in);
 		$priority = VarInt::readSignedInt($in);
-		$unlockingRequirement = $codec->read(RecipeUnlockingRequirement::class, $in);
+		$unlockingRequirement = CodecHelper::readOptional($in, fn($in) => $codec->read(RecipeUnlockingRequirement::class, $in));
 		$recipeNetId = CodecHelper::readRecipeNetId($in);
 
 		return new ShapelessRecipe(
@@ -69,7 +69,7 @@ class ShapelessRecipeSerializer implements SerializerInterface{
 		CodecHelper::writeUuid($out, $data->uuid);
 		CodecHelper::writeString($out, $data->blockName);
 		VarInt::writeSignedInt($out, $data->priority);
-		$codec->write(RecipeUnlockingRequirement::class, $out, $data->unlockingRequirement);
+		CodecHelper::writeOptional($out, $data->unlockingRequirement, fn($out, $v) => $codec->write(RecipeUnlockingRequirement::class, $out, $v));
 		CodecHelper::writeRecipeNetId($out, $data->recipeNetId);
 	}
 }

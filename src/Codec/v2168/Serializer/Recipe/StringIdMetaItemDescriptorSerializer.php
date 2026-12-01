@@ -11,7 +11,7 @@ use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Recipe\StringIdMetaItemDescriptor;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
-use pmmp\encoding\LE;
+use pmmp\encoding\VarInt;
 
 class StringIdMetaItemDescriptorSerializer implements SerializerInterface{
 	use StatelessForkable;
@@ -19,7 +19,7 @@ class StringIdMetaItemDescriptorSerializer implements SerializerInterface{
 	public function read(ByteBufferReader $in, CodecType $codec) : StringIdMetaItemDescriptor{
 		return new StringIdMetaItemDescriptor(
 			id: CodecHelper::readString($in),
-			meta: LE::readUnsignedShort($in)
+			meta: VarInt::readSignedInt($in)
 		);
 	}
 
@@ -27,6 +27,6 @@ class StringIdMetaItemDescriptorSerializer implements SerializerInterface{
 		assert($data instanceof StringIdMetaItemDescriptor);
 
 		CodecHelper::writeString($out, $data->id);
-		LE::writeUnsignedShort($out, $data->meta);
+		VarInt::writeSignedInt($out, $data->meta);
 	}
 }

@@ -23,6 +23,6 @@ class FeatureRegistryCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof FeatureRegistryPacket);
-        $codec->write(FeatureRegistryPacketEntry::class, $out, $pk->entries);
+        CodecHelper::writeList($out, $pk->entries, fn($o, $v) => $codec->write(FeatureRegistryPacketEntry::class, $o, $v));
     }
 }

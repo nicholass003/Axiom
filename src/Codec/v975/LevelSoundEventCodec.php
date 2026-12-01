@@ -23,7 +23,8 @@ class LevelSoundEventCodec implements Codec{
         $pk->sound = LevelSoundType::safe(VarInt::readUnsignedInt($in));
         $pk->position = CodecHelper::readVec3($in);
         $pk->extraData = VarInt::readSignedInt($in);
-        $pk->entityType = EntityIds::safe(CodecHelper::readString($in));
+        $pk->rawEntityType = CodecHelper::readString($in);
+        $pk->entityType = EntityIds::safe($pk->rawEntityType);
         $pk->isBabyMob = CodecHelper::readBool($in);
         $pk->disableRelativeVolume = CodecHelper::readBool($in);
         $pk->actorUniqueId = LE::readSignedLong($in);
@@ -36,7 +37,8 @@ class LevelSoundEventCodec implements Codec{
         VarInt::writeUnsignedInt($out, $pk->sound->value);
         CodecHelper::writeVec3($out, $pk->position);
         VarInt::writeSignedInt($out, $pk->extraData);
-        CodecHelper::writeString($out, $pk->entityType->value);
+        $entityType = $pk->rawEntityType !== null && EntityIds::safe($pk->rawEntityType) === $pk->entityType ? $pk->rawEntityType : $pk->entityType->value;
+        CodecHelper::writeString($out, $entityType);
         CodecHelper::writeBool($out, $pk->isBabyMob);
         CodecHelper::writeBool($out, $pk->disableRelativeVolume);
         LE::writeSignedLong($out, $pk->actorUniqueId);

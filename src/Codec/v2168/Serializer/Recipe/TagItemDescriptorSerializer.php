@@ -11,13 +11,15 @@ use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Recipe\TagItemDescriptor;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
+use pmmp\encoding\VarInt;
 
 class TagItemDescriptorSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : TagItemDescriptor{
 		return new TagItemDescriptor(
-			tag: CodecHelper::readString($in)
+			tag: CodecHelper::readString($in),
+			meta: VarInt::readSignedInt($in)
 		);
 	}
 
@@ -25,5 +27,6 @@ class TagItemDescriptorSerializer implements SerializerInterface{
 		assert($data instanceof TagItemDescriptor);
 
 		CodecHelper::writeString($out, $data->tag);
+		VarInt::writeSignedInt($out, $data->meta);
 	}
 }

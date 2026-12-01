@@ -13,5 +13,5 @@ class AnvilDamagePacket implements Packet{
     public const RECIPIENT = PacketRecipient::SERVER;
 
     public BlockPosition $blockPosition;
-    public int $damageAmount;
+    public int $damageAmount = 0;
 }

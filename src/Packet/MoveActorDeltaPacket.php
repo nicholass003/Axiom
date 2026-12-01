@@ -12,7 +12,7 @@ class MoveActorDeltaPacket implements Packet{
     public const RECIPIENT = PacketRecipient::CLIENT;
 
     public int $actorRuntimeId;
-    public int $flags;
+    public int $flags = 0;
 
     public ?float $xPos = null;
     public ?float $yPos = null;

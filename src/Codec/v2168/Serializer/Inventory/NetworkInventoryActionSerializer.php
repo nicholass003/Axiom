@@ -27,7 +27,7 @@ class NetworkInventoryActionSerializer implements SerializerInterface{
 		}
 
 		$windowId = CodecHelper::readDoubleOptional($in, Byte::readSigned(...));
-		$sourceFlags = CodecHelper::readDoubleOptional($in, VarInt::readUnsignedInt(...)) ?? 0;
+		$sourceFlags = CodecHelper::readDoubleOptional($in, VarInt::readUnsignedInt(...));
 
 		return new NetworkInventoryAction(
 			$sourceType,

@@ -25,7 +25,7 @@ class PresenceConfigSerializer implements SerializerInterface{
     public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
         assert($data instanceof PresenceConfig);
 
-        CodecHelper::writeString($out, $data->experienceName);
-        CodecHelper::writeString($out, $data->worldName);
+        CodecHelper::writeString($out, $data->experienceName ?? "");
+        CodecHelper::writeString($out, $data->worldName ?? "");
     }
 }

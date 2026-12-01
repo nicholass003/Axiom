@@ -33,11 +33,11 @@ class GatheringJoinInfoSerializer implements SerializerInterface{
 
 		CodecHelper::writeUuid($out, $data->experienceId);
 		CodecHelper::writeString($out, $data->experienceName);
-		CodecHelper::writeUuid($out, $data->experienceWorldId);
-		CodecHelper::writeString($out, $data->experienceWorldName);
+		CodecHelper::writeUuid($out, $data->experienceWorldId ?? str_repeat("\0", 16));
+		CodecHelper::writeString($out, $data->experienceWorldName ?? "");
 		CodecHelper::writeString($out, $data->creatorId);
-		CodecHelper::writeUuid($out, $data->targetId);
-		CodecHelper::writeString($out, $data->scenarioId);
-		CodecHelper::writeString($out, $data->serverId);
+		CodecHelper::writeUuid($out, $data->targetId ?? str_repeat("\0", 16));
+		CodecHelper::writeString($out, $data->scenarioId ?? "");
+		CodecHelper::writeString($out, $data->serverId ?? "");
 	}
 }

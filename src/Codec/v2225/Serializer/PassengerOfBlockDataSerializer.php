@@ -20,7 +20,7 @@ class PassengerOfBlockDataSerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : PassengerOfBlockData{
 		return new PassengerOfBlockData(
-			blockPosition: CodecHelper::readBlockPosition($in),
+			blockPosition: CodecHelper::readSignedBlockPosition($in),
 			offset: CodecHelper::readVec3($in),
 			rotation: LE::readFloat($in),
 			rotationLimit: LE::readFloat($in),
@@ -31,7 +31,7 @@ class PassengerOfBlockDataSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof PassengerOfBlockData);
 
-		CodecHelper::writeBlockPosition($out, $data->blockPosition);
+		CodecHelper::writeSignedBlockPosition($out, $data->blockPosition);
 		CodecHelper::writeVec3($out, $data->offset);
 		LE::writeFloat($out, $data->rotation);
 		LE::writeFloat($out, $data->rotationLimit);

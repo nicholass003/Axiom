@@ -23,9 +23,7 @@ class InventoryTransactionCodec implements Codec{
         $pk->requestChangedSlots = [];
         $pk->hasLegacySetSlots = CodecHelper::readBool($in);
         if($pk->hasLegacySetSlots){
-            if($pk->requestId !== 0){
-                $pk->requestChangedSlots = CodecHelper::readList($in, fn($i) => $codec->read(InventoryTransactionChangedSlotsHack::class, $i));
-            }
+            $pk->requestChangedSlots = CodecHelper::readList($in, fn($i) => $codec->read(InventoryTransactionChangedSlotsHack::class, $i));
         }
 
         $pk->trData = $codec->read(TransactionData::class, $in);
@@ -36,11 +34,10 @@ class InventoryTransactionCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof InventoryTransactionPacket);
         VarInt::writeSignedInt($out, $pk->requestId);
-        if($pk->requestId !== 0){
-            CodecHelper::writeBool($out, true);
-            CodecHelper::writeList($out, $pk->requestChangedSlots, fn($o, $v) => $codec->write(InventoryTransactionChangedSlotsHack::class, $o, $v));
-        }else{
-            CodecHelper::writeBool($out, false);
+        $hasSlots = $pk->hasLegacySetSlots || ($pk->requestChangedSlots ?? []) !== [];
+        CodecHelper::writeBool($out, $hasSlots);
+        if($hasSlots){
+            CodecHelper::writeList($out, $pk->requestChangedSlots ?? [], fn($o, $v) => $codec->write(InventoryTransactionChangedSlotsHack::class, $o, $v));
         }
 
         $codec->write(TransactionData::class, $out, $pk->trData);

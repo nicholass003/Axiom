@@ -8,6 +8,8 @@ use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
+use Nicholass003\Axiom\Data\Type\Camera\CameraAimAssistCategoryBlockPriority;
+use Nicholass003\Axiom\Data\Type\Camera\CameraAimAssistCategoryEntityPriority;
 use Nicholass003\Axiom\Data\Type\Camera\CameraAimAssistCategoryPriority;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
@@ -24,7 +26,7 @@ class CameraAimAssistCategoryPrioritySerializer implements SerializerInterface{
 	}
 
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
-		assert($data instanceof CameraAimAssistCategoryPriority);
+		assert($data instanceof CameraAimAssistCategoryPriority || $data instanceof CameraAimAssistCategoryBlockPriority || $data instanceof CameraAimAssistCategoryEntityPriority);
 
 		CodecHelper::writeString($out, $data->identifier);
 		LE::writeSignedInt($out, $data->priority);

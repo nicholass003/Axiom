@@ -15,4 +15,6 @@ class HurtArmorPacket implements Packet{
     public int $cause;
     public int $health;
     public ArmorSlot $armorSlotFlags;
+    /** The wire value is a bit mask, which ArmorSlot cannot represent. */
+    public ?int $rawArmorSlotFlags = null;
 }

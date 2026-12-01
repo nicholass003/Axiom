@@ -34,7 +34,7 @@ class DimensionDataSerializer implements SerializerInterface{
 		VarInt::writeSignedInt($out, $data->minHeight);
 		VarInt::writeSignedInt($out, $data->generator);
 		VarInt::writeSignedInt($out, $data->dimensionType);
-		CodecHelper::writeUuid($out, $data->packId);
+		CodecHelper::writeUuid($out, $data->packId !== '' ? $data->packId : str_repeat("\x00", 16));
 		CodecHelper::writeString($out, $data->defaultBiome);
 	}
 }

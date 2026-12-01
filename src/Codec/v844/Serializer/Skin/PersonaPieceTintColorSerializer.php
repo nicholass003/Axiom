@@ -37,7 +37,7 @@ class PersonaPieceTintColorSerializer implements SerializerInterface{
 		CodecHelper::writeString($out, $data->pieceType->toJsonString());
 		LE::writeUnsignedInt($out, count($data->colors));
 		foreach($data->colors as $color){
-			CodecHelper::writeString($out, $color->toHex());
+			CodecHelper::writeString($out, $color->toSkinString());
 		}
 	}
 }

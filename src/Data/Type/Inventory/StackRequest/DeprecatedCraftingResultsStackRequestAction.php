@@ -10,12 +10,14 @@ use Nicholass003\Axiom\Enum\ItemStackRequestActionType;
 class DeprecatedCraftingResultsStackRequestAction extends ItemStackRequestAction{
 
     /**
-     * @param list<ItemStack> $results
+     * @param list<ItemStack>                           $results used before v2168
+     * @param list<DeprecatedCraftingResultsEntry>|null $entries used since v2168
      */
     public function __construct(
         public readonly array $results,
-        public readonly int $iterations
-    ){
+        public readonly int $iterations,
+        public readonly ?array $entries = null
+        ){
         parent::__construct(ItemStackRequestActionType::CRAFTING_RESULTS_DEPRECATED_ASK_TY_LAING);
     }
 }

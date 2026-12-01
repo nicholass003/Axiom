@@ -21,9 +21,17 @@ use pmmp\encoding\VarInt;
 
 class PlayerListCodec implements Codec{
 
+    private const WIRE_ADD = 0;
+    private const WIRE_REMOVE = 1;
+
     public function decode(ByteBufferReader $in, CodecType $codec) : PlayerListPacket{
         $pk = new PlayerListPacket();
-        $pk->type = PlayerListType::from(Byte::readUnsigned($in));
+        $rawType = Byte::readUnsigned($in);
+        $pk->type = match($rawType){
+            self::WIRE_ADD => PlayerListType::ADD,
+            self::WIRE_REMOVE => PlayerListType::REMOVE,
+            default => throw new \RuntimeException("Unknown player list type $rawType")
+        };
         $count = VarInt::readUnsignedInt($in);
         for($i = 0; $i < $count; ++$i){
             if($pk->type === PlayerListType::ADD){
@@ -51,11 +59,12 @@ class PlayerListCodec implements Codec{
                     $isHost,
                     $isSubClient,
                     $color,
-                    null
+                    null,
+                    $pk->type
                 );
             }else{
                 $uuid = CodecHelper::readUUID($in);
-                $pk->entries[$i] = new PlayerListEntry($uuid);
+                $pk->entries[$i] = new PlayerListEntry($uuid, type: $pk->type);
             }
         }
 
@@ -76,7 +85,8 @@ class PlayerListCodec implements Codec{
                     $entry->isHost,
                     $entry->isSubClient,
                     $entry->color,
-                    $verified
+                    $verified,
+                    $entry->type
                 );
             }
         }
@@ -86,7 +96,10 @@ class PlayerListCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof PlayerListPacket);
-        Byte::writeUnsigned($out, $pk->type->value);
+        Byte::writeUnsigned($out, match($pk->type){
+            PlayerListType::ADD => self::WIRE_ADD,
+            PlayerListType::REMOVE => self::WIRE_REMOVE
+        });
         VarInt::writeUnsignedInt($out, count($pk->entries));
         foreach($pk->entries as $entry){
             if($pk->type === PlayerListType::ADD){

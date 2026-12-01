@@ -31,8 +31,8 @@ class GatheringJoinInfoSerializer implements SerializerInterface{
 
 		CodecHelper::writeString($out, $data->experienceId);
 		CodecHelper::writeString($out, $data->experienceName);
-		CodecHelper::writeString($out, $data->experienceWorldId);
-		CodecHelper::writeString($out, $data->experienceWorldName);
+		CodecHelper::writeString($out, $data->experienceWorldId ?? "");
+		CodecHelper::writeString($out, $data->experienceWorldName ?? "");
 		CodecHelper::writeString($out, $data->creatorId);
 		CodecHelper::writeString($out, $data->storeId);
 	}

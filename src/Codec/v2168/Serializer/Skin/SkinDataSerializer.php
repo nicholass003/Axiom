@@ -6,6 +6,7 @@ namespace Nicholass003\Axiom\Codec\v2168\Serializer\Skin;
 
 use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
+use Nicholass003\Axiom\Codec\Common\Color;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Skin\PersonaPieceTintColor;
@@ -14,6 +15,7 @@ use Nicholass003\Axiom\Data\Type\Skin\SkinAnimation;
 use Nicholass003\Axiom\Data\Type\Skin\SkinData;
 use Nicholass003\Axiom\Data\Type\Skin\SkinImage;
 use Nicholass003\Axiom\Enum\PersonaSkinPieceType;
+use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
@@ -42,6 +44,14 @@ class SkinDataSerializer implements SerializerInterface{
 		$capeImage = $codec->read(SkinImage::class, $in);
 		$geometryData = CodecHelper::readString($in);
 		$geometryDataEngineVersion = CodecHelper::readString($in);
+		$animationData = CodecHelper::readString($in);
+		$capeId = CodecHelper::readString($in);
+		$fullSkinId = CodecHelper::readString($in);
+		$armSize = match($rawArmSize = Byte::readUnsigned($in)){
+			0 => "slim",
+			1 => "wide",
+			default => throw new \RuntimeException("Unknown skin arm size $rawArmSize")
+		};
 		$skinColor = CodecHelper::readColor($in);
 
 		$personaPieces = [];
@@ -49,8 +59,8 @@ class SkinDataSerializer implements SerializerInterface{
 		for($i = 0; $i < $personaPieceCount; ++$i){
 			$personaPieces[] = new PersonaSkinPiece(
 				pieceId: CodecHelper::readString($in),
-				pieceType: PersonaSkinPieceType::fromJsonString(CodecHelper::readString($in)),
-				packId: CodecHelper::readString($in),
+				pieceType: PersonaSkinPieceType::fromOrdinal(LE::readUnsignedInt($in)),
+				packId: CodecHelper::readUuidAsText($in),
 				isDefaultPiece: CodecHelper::readBool($in),
 				productId: CodecHelper::readString($in)
 			);
@@ -59,10 +69,10 @@ class SkinDataSerializer implements SerializerInterface{
 		$pieceTintColors = [];
 		$tintColorCount = VarInt::readUnsignedInt($in);
 		for($i = 0; $i < $tintColorCount; ++$i){
-			$pieceType = PersonaSkinPieceType::fromJsonString(CodecHelper::readString($in));
+			$rawPieceType = CodecHelper::readString($in);
+			$pieceType = PersonaSkinPieceType::tryFrom($rawPieceType) ?? PersonaSkinPieceType::UNKNOWN;
 			$colors = [];
-			$colorCount = VarInt::readUnsignedInt($in);
-			for($j = 0; $j < $colorCount; ++$j){
+			for($j = 0; $j < 4; ++$j){
 				$colors[] = CodecHelper::readColor($in);
 			}
 			$pieceTintColors[] = new PersonaPieceTintColor($pieceType, $colors);
@@ -73,7 +83,8 @@ class SkinDataSerializer implements SerializerInterface{
 		$isPersonaCapeOnClassic = CodecHelper::readBool($in);
 		$isPrimaryUser = CodecHelper::readBool($in);
 		$isOverride = CodecHelper::readBool($in);
-		$isVerified = CodecHelper::readBool($in);
+		$trustedSkinFlag = CodecHelper::readString($in);
+		$profileHash = CodecHelper::readString($in);
 
 		return new SkinData(
 			skinId: $skinId,
@@ -84,10 +95,10 @@ class SkinDataSerializer implements SerializerInterface{
 			capeImage: $capeImage,
 			geometryData: $geometryData,
 			geometryDataEngineVersion: $geometryDataEngineVersion,
-			animationData: '',
-			capeId: '',
-			fullSkinId: '',
-			armSize: '',
+			animationData: $animationData,
+			capeId: $capeId,
+			fullSkinId: $fullSkinId,
+			armSize: $armSize,
 			skinColor: $skinColor,
 			personaPieces: $personaPieces,
 			pieceTintColors: $pieceTintColors,
@@ -96,7 +107,9 @@ class SkinDataSerializer implements SerializerInterface{
 			isPersonaCapeOnClassic: $isPersonaCapeOnClassic,
 			isPrimaryUser: $isPrimaryUser,
 			isOverride: $isOverride,
-			isVerified: $isVerified
+			isVerified: true,
+			trustedSkinFlag: $trustedSkinFlag,
+			profileHash: $profileHash
 		);
 	}
 
@@ -120,14 +133,18 @@ class SkinDataSerializer implements SerializerInterface{
 		$codec->write(SkinImage::class, $out, $data->capeImage);
 		CodecHelper::writeString($out, $data->geometryData);
 		CodecHelper::writeString($out, $data->geometryDataEngineVersion);
-		CodecHelper::writeColor($out, $data->skinColor);
+		CodecHelper::writeString($out, $data->animationData);
+		CodecHelper::writeString($out, $data->capeId);
+		CodecHelper::writeString($out, $data->fullSkinId);
+		Byte::writeUnsigned($out, $data->armSize === "slim" ? 0 : 1);
+		CodecHelper::writeColor($out, $data->skinColor ?? Color::fromARGB(0));
 
 		VarInt::writeUnsignedInt($out, count($data->personaPieces));
 		foreach($data->personaPieces as $piece){
 			assert($piece instanceof PersonaSkinPiece);
 			CodecHelper::writeString($out, $piece->pieceId);
-			CodecHelper::writeString($out, $piece->pieceType->toJsonString());
-			CodecHelper::writeString($out, $piece->packId);
+			LE::writeUnsignedInt($out, $piece->pieceType->toOrdinal());
+			CodecHelper::writeUuidAsText($out, $piece->packId);
 			CodecHelper::writeBool($out, $piece->isDefaultPiece);
 			CodecHelper::writeString($out, $piece->productId);
 		}
@@ -135,10 +152,10 @@ class SkinDataSerializer implements SerializerInterface{
 		VarInt::writeUnsignedInt($out, count($data->pieceTintColors));
 		foreach($data->pieceTintColors as $tintColor){
 			assert($tintColor instanceof PersonaPieceTintColor);
-			CodecHelper::writeString($out, $tintColor->pieceType->toJsonString());
-			VarInt::writeUnsignedInt($out, count($tintColor->colors));
-			foreach($tintColor->colors as $color){
-				CodecHelper::writeColor($out, $color);
+			CodecHelper::writeString($out, $tintColor->pieceType->value);
+			// exactly four colours on the wire
+			for($i = 0; $i < 4; ++$i){
+				CodecHelper::writeColor($out, $tintColor->colors[$i] ?? Color::fromARGB(0));
 			}
 		}
 
@@ -147,6 +164,7 @@ class SkinDataSerializer implements SerializerInterface{
 		CodecHelper::writeBool($out, $data->isPersonaCapeOnClassic);
 		CodecHelper::writeBool($out, $data->isPrimaryUser);
 		CodecHelper::writeBool($out, $data->isOverride);
-		CodecHelper::writeBool($out, $data->isVerified);
+		CodecHelper::writeString($out, $data->trustedSkinFlag);
+		CodecHelper::writeString($out, $data->profileHash);
 	}
 }

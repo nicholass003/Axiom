@@ -9,11 +9,11 @@ use Nicholass003\Axiom\Enum\ItemStackResponseResult;
 class ItemStackResponse{
 
     /**
-     * @param list<ItemStackResponseContainerInfo> $containerInfos
+     * @param list<ItemStackResponseContainerInfo>|null $containerInfos null = optional absent on the wire (v2168+)
      */
     public function __construct(
         public readonly ItemStackResponseResult $result,
         public readonly int $requestId,
-        public readonly array $containerInfos = []
+        public readonly ?array $containerInfos = []
     ){}
 }

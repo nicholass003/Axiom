@@ -16,12 +16,12 @@ class BossEventPacket implements Packet{
     public BossEventType $eventType;
 
     /** @deprecated v2193 */
-    public int $playerActorUniqueId;
-    public float $healthPercent;
-    public string $title;
-    public string $filteredTitle;
+    public int $playerActorUniqueId = -1;
+    public float $healthPercent = 0.0;
+    public string $title = "";
+    public string $filteredTitle = "";
     /** @deprecated v1001 */
-    public bool $darkenScreen;
-    public int $color;
-    public int $overlay;
+    public bool $darkenScreen = false;
+    public int $color = 0;
+    public int $overlay = 0;
 }
