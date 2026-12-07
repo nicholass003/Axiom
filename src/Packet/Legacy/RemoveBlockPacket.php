@@ -11,7 +11,7 @@ use Nicholass003\Axiom\Packet\Packet;
 class RemoveBlockPacket implements Packet{
 
     public const ID = PacketIds::REMOVE_BLOCK;
-    public const RECIPIENT = PacketRecipient::CLIENT;
+    public const RECIPIENT = PacketRecipient::SERVER;
 
     public int $eid;
     public int $x;

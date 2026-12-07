@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Packet\Legacy;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
+use Nicholass003\Axiom\Data\Type\Legacy\EntityMetadata;
+use Nicholass003\Axiom\Data\Type\Legacy\ItemStack;
 use Nicholass003\Axiom\Packet\Packet;
 
 /** @since v41 */
@@ -24,6 +26,7 @@ class AddPlayerPacket implements Packet{
     public float $speedZ;
     public float $pitch;
     public float $yaw;
-    public array $item;
-    public string $metadata;
+    public float $headYaw;
+    public ItemStack $item;
+    public EntityMetadata $metadata;
 }

@@ -60,4 +60,6 @@ class PacketIds{
     public const SET_DIFFICULTY = 192;
     public const SET_PLAYER_GAMETYPE = 194;
     public const PLAYER_LIST = 195;
+    /** @since v45 */
+    public const REQUEST_CHUNK_RADIUS = 200;
 }

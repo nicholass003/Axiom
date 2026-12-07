@@ -16,10 +16,11 @@ class LoginPacket implements Packet{
     public string $username;
     public int $protocol1;
     public int $protocol2;
-    public int $clientId;
-    public string $clientUUID;
-    public string $serverAddress;
-    public string $clientSecret;
-    public string $skinName;
-    public string $skin;
+    //the fields below keep their defaults when protocol1 is older than 41, see LoginCodec
+    public int $clientId = 0;
+    public string $clientUUID = "";
+    public string $serverAddress = "";
+    public string $clientSecret = "";
+    public string $skinName = "";
+    public string $skin = "";
 }
