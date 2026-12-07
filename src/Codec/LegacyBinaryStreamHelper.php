@@ -8,6 +8,7 @@ use pmmp\encoding\BE;
 use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
+use pmmp\encoding\DataDecodeException;
 use pmmp\encoding\LE;
 use function strlen;
 
@@ -17,11 +18,14 @@ final class LegacyBinaryStreamHelper{
     private function __construct(){}
 
     public static function readString(ByteBufferReader $in) : string{
-        $len = BE::readSignedShort($in);
-        return $in->readByteArray($len);
+        return $in->readByteArray(BE::readUnsignedShort($in));
     }
     public static function writeString(ByteBufferWriter $out, string $value) : void{
-        BE::writeSignedShort($out, strlen($value));
+        $length = strlen($value);
+        if($length > 0xffff){
+            throw new \InvalidArgumentException("String length $length exceeds the unsigned short prefix");
+        }
+        BE::writeUnsignedShort($out, $length);
         $out->writeByteArray($value);
     }
 
@@ -95,42 +99,23 @@ final class LegacyBinaryStreamHelper{
         LE::writeUnsignedTriad($out, $value);
     }
 
+    /** A byte array prefixed with its int32 length. */
+    public static function readByteArray(ByteBufferReader $in) : string{
+        $length = self::readInt($in);
+        if($length < 0){
+            throw new DataDecodeException("Negative byte array length");
+        }
+        return $in->readByteArray($length);
+    }
+    public static function writeByteArray(ByteBufferWriter $out, string $value) : void{
+        self::writeInt($out, strlen($value));
+        $out->writeByteArray($value);
+    }
+
     public static function readUUID(ByteBufferReader $in) : string{
         return $in->readByteArray(16);
     }
     public static function writeUUID(ByteBufferWriter $out, string $uuid) : void{
         $out->writeByteArray($uuid);
-    }
-
-    public static function readItem(ByteBufferReader $in) : array{
-        $id = self::readShort($in);
-        if($id <= 0){
-            return ['id' => 0, 'count' => 0, 'damage' => 0, 'nbt' => ''];
-        }
-        $count = self::readByte($in);
-        $damage = self::readShort($in);
-        $nbtLen = self::readShort($in);
-        $nbt = $nbtLen > 0 ? $in->readByteArray($nbtLen) : '';
-        return ['id' => $id, 'count' => $count, 'damage' => $damage, 'nbt' => $nbt];
-    }
-    public static function writeItem(ByteBufferWriter $out, array $item) : void{
-        if($item['id'] <= 0){
-            self::writeShort($out, 0);
-            return;
-        }
-        self::writeShort($out, $item['id']);
-        self::writeByte($out, $item['count']);
-        self::writeShort($out, $item['damage']);
-        self::writeShort($out, strlen($item['nbt']));
-        if(strlen($item['nbt']) > 0){
-            $out->writeByteArray($item['nbt']);
-        }
-    }
-
-    public static function readMetadata(ByteBufferReader $in) : string{
-        return $in->readByteArray($in->getUnreadLength());
-    }
-    public static function writeMetadata(ByteBufferWriter $out, string $metadata) : void{
-        $out->writeByteArray($metadata);
     }
 }
