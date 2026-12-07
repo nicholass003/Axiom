@@ -32,6 +32,8 @@ Lightweight, extensible, and designed for multi-version support.
 | 860      | 1.21.124          |
 | 859      | 1.21.120          |
 | 844      | 1.21.111          |
+| 45       | 0.14.0.7          |
+| 41       | 0.14.0.1          |
 
 ---
 
