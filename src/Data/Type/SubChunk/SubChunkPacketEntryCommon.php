@@ -10,11 +10,11 @@ class SubChunkPacketEntryCommon{
         public readonly SubChunkPositionOffset $offset,
         public readonly int $requestResult,
         public readonly ?string $terrainData,
-            public readonly ?SubChunkPacketHeightMapInfo $heightMap,
-            public readonly ?SubChunkPacketHeightMapInfo $renderHeightMap,
-            /** @since v2168 type bytes, which are independent of the height map data */
-            public readonly ?int $heightMapType = null,
-            /** @since v2168 */
-            public readonly ?int $renderHeightMapType = null
-        ){}
+        public readonly ?SubChunkPacketHeightMapInfo $heightMap,
+        public readonly ?SubChunkPacketHeightMapInfo $renderHeightMap,
+        /** @since v2168 type bytes, which are independent of the height map data */
+        public readonly ?int $heightMapType = null,
+        /** @since v2168 */
+        public readonly ?int $renderHeightMapType = null
+    ){}
 }
