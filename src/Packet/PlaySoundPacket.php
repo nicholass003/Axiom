@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
+use Nicholass003\Axiom\Data\Type\Sound\SoundAttachOptions;
 use Nicholass003\Axiom\Data\Type\Vec3;
 
 class PlaySoundPacket implements Packet{
@@ -24,4 +25,8 @@ class PlaySoundPacket implements Packet{
     public bool $bypassListenerRangeCheck = false;
     /** @since v2193 */
     public ?float $playbackPositionSeconds = null;
+    /** @since v2259 */
+    public ?float $startDelaySeconds = null;
+    /** @since v2259 */
+    public ?SoundAttachOptions $soundAttachOptions = null;
 }

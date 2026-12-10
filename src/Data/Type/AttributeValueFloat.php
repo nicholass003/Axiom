@@ -18,7 +18,11 @@ class AttributeValueFloat extends AttributeValue{
 
     public function __construct(
         public readonly float $value,
-        public readonly string $operation
+        public readonly string $operation,
+        /** @since v2259 */
+        public readonly ?float $constraintMin = null,
+        /** @since v2259 */
+        public readonly ?float $constraintMax = null
     ){
         parent::__construct(AttributeValueType::FLOAT);
     }

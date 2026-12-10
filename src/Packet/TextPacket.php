@@ -18,6 +18,8 @@ class TextPacket implements Packet{
     public string $message = "";
     /** @var string[] */
     public array $parameters = [];
+    /** @since v2259 */
+    public bool $queue = false;
     public string $xboxUserId = "";
     public string $platformChatId = "";
     public ?string $filteredMessage = null;

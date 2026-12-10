@@ -13,6 +13,9 @@ enum InputMode : int{
     /** @deprecated v859 */
     case MOTION_CONTROLLER = 4;
 
+    /** @since v2259 */
+    case GAME_PAD_AND_MOUSE = 5;
+
     public static function safe(int $value) : self{
         return self::tryFrom($value) ?? self::MOUSE_KEYBOARD;
     }

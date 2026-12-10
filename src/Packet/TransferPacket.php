@@ -6,6 +6,7 @@ namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
 use Nicholass003\Axiom\Data\Type\GatheringJoinInfo;
+use Nicholass003\Axiom\Data\Type\TransferPlayerUIOptions;
 
 class TransferPacket implements Packet{
 
@@ -17,4 +18,6 @@ class TransferPacket implements Packet{
     public bool $reloadWorld = false;
     /** @since v2168 */
     public ?GatheringJoinInfo $gatheringsConfig = null;
+    /** @since v2259 */
+    public ?TransferPlayerUIOptions $serverTransferSettings = null;
 }

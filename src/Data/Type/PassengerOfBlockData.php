@@ -14,6 +14,10 @@ final class PassengerOfBlockData{
         public readonly Vec3 $offset,
         public readonly float $rotation,
         public readonly float $rotationLimit,
-        public readonly EmoteType $emoteType
+        public readonly EmoteType $emoteType,
+        /** @since v2259 */
+        public readonly int $blockType = 0,
+        /** @since v2259 raw 16 bytes, an empty string is the nil UUID */
+        public readonly string $packUuid = ""
     ){}
 }

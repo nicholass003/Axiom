@@ -71,7 +71,10 @@ enum PlayerAuthInputFlag : int{
     case SNEAK_RELEASED_RAW = 62;
     case SNEAK_PRESSED_RAW = 63;
     case SNEAK_CURRENT_RAW = 64;
-    case INTERNAL_UPDATE = 65;
+    case SWAP_OFFHAND = 65;
+
+    /** @deprecated v2259 */
+    public const INTERNAL_UPDATE = self::SWAP_OFFHAND;
 
     case NUMBER_OF_FLAGS = 66;
 }

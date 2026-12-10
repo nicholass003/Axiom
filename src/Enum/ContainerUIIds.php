@@ -50,13 +50,24 @@ enum ContainerUIIds : int{
     case RECIPE_BLOCKS_CONTAINER = 65;
     case RECIPE_FURNACE_ITEMS_CONTAINER = 66;
     /** @since v2225 */
-    case RESERVED_CONTAINER_A = 67;
+    case DISC_PRESS_BLOCK_CONTAINER = 67;
     /** @since v2225 */
-    case RESERVED_CONTAINER_B = 68;
+    case DISC_PRESS_DYE_CONTAINER = 68;
     /** @since v2225 */
-    case RESERVED_CONTAINER_C = 69;
+    case DISC_PRESS_DISC_CONTAINER = 69;
     /** @since v2225 */
-    case RESERVED_CONTAINER_D = 70;
+    case DISC_PRESS_RESULT_PREVIEW_CONTAINER = 70;
+    /** @since v2259 */
+    case VIRTUAL_CONTAINER = 71;
+
+    /** @deprecated v2259 */
+    public const RESERVED_CONTAINER_A = self::DISC_PRESS_BLOCK_CONTAINER;
+    /** @deprecated v2259 */
+    public const RESERVED_CONTAINER_B = self::DISC_PRESS_DYE_CONTAINER;
+    /** @deprecated v2259 */
+    public const RESERVED_CONTAINER_C = self::DISC_PRESS_DISC_CONTAINER;
+    /** @deprecated v2259 */
+    public const RESERVED_CONTAINER_D = self::DISC_PRESS_RESULT_PREVIEW_CONTAINER;
 
     public static function safe(int $value) : self{
         return self::tryFrom($value) ?? self::NONE;

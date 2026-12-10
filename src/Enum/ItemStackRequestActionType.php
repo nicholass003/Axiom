@@ -33,6 +33,12 @@ enum ItemStackRequestActionType : int{
      * @since v2225
      */
     case CRAFTING_RESERVED = 20;
+    /**
+     * Takes the wire id 18 that {@see self::CRAFTING_RESERVED} had. Internal id only, never written to the network.
+     *
+     * @since v2259
+     */
+    case CRAFTING_DISC_PRESS = 21;
 
     public static function safe(int $value) : self{
         return self::tryFrom($value) ?? self::UNKNOWN;

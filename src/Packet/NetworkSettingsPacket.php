@@ -16,4 +16,6 @@ class NetworkSettingsPacket implements Packet{
     public bool $enableClientThrottling;
     public int $clientThrottleThreshold;
     public float $clientThrottleScalar;
+    /** @since v2259 */
+    public int $recoveryProfile = 0;
 }

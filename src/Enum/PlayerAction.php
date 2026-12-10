@@ -47,7 +47,11 @@ enum PlayerAction : int{
     case STOP_CRAWLING = 33;
     case START_FLYING = 34;
     case STOP_FLYING = 35;
+    /** @since v2259 */
+    case CLIENT_ACK_SERVER_DATA = 36;
     case START_USING_ITEM = 37;
+    /** @since v2259 */
+    case SWAP_OFFHAND = 38;
 
     public static function safe(int $value) : self{
         return self::tryFrom($value) ?? self::UNKNOWN;

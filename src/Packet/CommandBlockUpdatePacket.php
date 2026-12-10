@@ -25,4 +25,6 @@ final class CommandBlockUpdatePacket implements Packet{
     public bool $shouldTrackOutput;
     public int $tickDelay;
     public bool $executeOnFirstTick;
+    /** @since v2259 */
+    public bool $lastOutputIsRawMessage = false;
 }

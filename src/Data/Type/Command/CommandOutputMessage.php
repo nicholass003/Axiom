@@ -10,6 +10,8 @@ final class CommandOutputMessage{
     public function __construct(
         public readonly bool $isInternal,
         public readonly string $messageId,
-        public readonly array $parameters = []
+        public readonly array $parameters = [],
+        /** @since v2259 */
+        public readonly ?string $rawMessage = null
     ){}
 }

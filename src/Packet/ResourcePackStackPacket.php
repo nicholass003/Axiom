@@ -27,5 +27,8 @@ class ResourcePackStackPacket implements Packet{
 
     public Experiments $experiments;
 
+    /** @deprecated v2259 */
     public bool $useVanillaEditorPacks;
+    /** @since v2259 */
+    public int $editorPackTypes = 0;
 }
