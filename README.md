@@ -21,6 +21,7 @@ Lightweight, extensible, and designed for multi-version support.
 
 | Protocol | Minecraft Version |
 | -------- | ----------------- |
+| 2259     | 1.26.70           |
 | 2225     | 1.26.60           |
 | 2193     | 1.26.50           |
 | 2168     | 1.26.40           |
