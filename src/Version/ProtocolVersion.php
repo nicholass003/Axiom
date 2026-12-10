@@ -19,4 +19,5 @@ enum ProtocolVersion : int{
     case v2169 = 2169;
     case v2193 = 2193;
     case v2225 = 2225;
+    case v2259 = 2259;
 }

@@ -11,6 +11,7 @@ use Nicholass003\Axiom\Version\Protocol\Protocol2168;
 use Nicholass003\Axiom\Version\Protocol\Protocol2169;
 use Nicholass003\Axiom\Version\Protocol\Protocol2193;
 use Nicholass003\Axiom\Version\Protocol\Protocol2225;
+use Nicholass003\Axiom\Version\Protocol\Protocol2259;
 use Nicholass003\Axiom\Version\Protocol\Protocol41;
 use Nicholass003\Axiom\Version\Protocol\Protocol45;
 use Nicholass003\Axiom\Version\Protocol\Protocol844;
@@ -51,6 +52,7 @@ class Axiom{
             ProtocolVersion::v2169 => Protocol2169::build($mc),
             ProtocolVersion::v2193 => Protocol2193::build($mc),
             ProtocolVersion::v2225 => Protocol2225::build($mc),
+            ProtocolVersion::v2259 => Protocol2259::build($mc),
             default => throw new \InvalidArgumentException("Protocol $protocol not yet implemented in Axiom"),
         };
         return self::$cache[$key] = $builder;
