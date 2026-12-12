@@ -27,6 +27,7 @@ class ResourcePackStackCodec implements Codec{
         $pk->baseGameVersion = CodecHelper::readString($in);
         $pk->experiments = $codec->read(Experiments::class, $in);
         $pk->editorPackTypes = Byte::readUnsigned($in);
+        $pk->useVanillaEditorPacks = $pk->editorPackTypes !== 0;
 
         return $pk;
     }
