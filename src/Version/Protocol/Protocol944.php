@@ -15,6 +15,7 @@ use Nicholass003\Axiom\Codec\v944\ClientboundDataDrivenUICloseScreenCodec;
 use Nicholass003\Axiom\Codec\v944\ClientboundDataDrivenUIShowScreenCodec;
 use Nicholass003\Axiom\Codec\v944\CommandBlockUpdateCodec;
 use Nicholass003\Axiom\Codec\v944\ContainerOpenCodec;
+use Nicholass003\Axiom\Codec\v944\EditorNetworkCodec;
 use Nicholass003\Axiom\Codec\v944\GraphicsOverrideParameterCodec;
 use Nicholass003\Axiom\Codec\v944\LecternUpdateCodec;
 use Nicholass003\Axiom\Codec\v944\LocatorBarCodec;
@@ -111,6 +112,7 @@ use Nicholass003\Axiom\Packet\ClientboundDataDrivenUICloseScreenPacket;
 use Nicholass003\Axiom\Packet\ClientboundDataDrivenUIShowScreenPacket;
 use Nicholass003\Axiom\Packet\CommandBlockUpdatePacket;
 use Nicholass003\Axiom\Packet\ContainerOpenPacket;
+use Nicholass003\Axiom\Packet\EditorNetworkPacket;
 use Nicholass003\Axiom\Packet\GraphicsOverrideParameterPacket;
 use Nicholass003\Axiom\Packet\LecternUpdatePacket;
 use Nicholass003\Axiom\Packet\LocatorBarPacket;
@@ -204,6 +206,7 @@ class Protocol944 implements ProtocolInterface{
             ->override(ClientboundDataDrivenUIShowScreenPacket::ID, new ClientboundDataDrivenUIShowScreenCodec())
             ->override(ClientboundDataDrivenUICloseScreenPacket::ID, new ClientboundDataDrivenUICloseScreenCodec())
             ->override(PlaySoundPacket::ID, new PlaySoundCodec())
-            ->override(VoxelShapesPacket::ID, new VoxelShapesCodec());
+            ->override(VoxelShapesPacket::ID, new VoxelShapesCodec())
+            ->override(EditorNetworkPacket::ID, new EditorNetworkCodec());
     }
 }

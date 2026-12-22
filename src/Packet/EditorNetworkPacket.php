@@ -12,5 +12,10 @@ final class EditorNetworkPacket implements Packet{
     public const RECIPIENT = PacketRecipient::BOTH;
 
     public bool $isRouteToManager;
+    /** @deprecated v944 */
     public string $nbtData; // binary NBT compound
+    /** @since v944 */
+    public string $rawVariantName = "";
+    /** @since v944 */
+    public string $rawVariantData = "";
 }
