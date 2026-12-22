@@ -44,7 +44,7 @@ class ItemStackRequestSerializer implements SerializerInterface{
 		$actions = [];
 
 		for($i = 0; $i < $size; $i++){
-			$type = ItemStackRequestActionType::safe(Byte::readUnsigned($in));
+			$type = ItemStackRequestActionType::fromPacket(Byte::readUnsigned($in));
 			$actions[] = match($type){
 				ItemStackRequestActionType::TAKE => $codec->read(TakeStackRequestAction::class, $in),
 				ItemStackRequestActionType::PLACE => $codec->read(PlaceStackRequestAction::class, $in),
@@ -81,7 +81,7 @@ class ItemStackRequestSerializer implements SerializerInterface{
 		VarInt::writeUnsignedInt($out, count($data->actions));
 
 		foreach($data->actions as $action){
-			Byte::writeUnsigned($out, $action->type->value);
+			Byte::writeUnsigned($out, $action->type->toPacket());
 			match($action->type){
 				ItemStackRequestActionType::TAKE => $codec->write(TakeStackRequestAction::class, $out, $action),
 				ItemStackRequestActionType::PLACE => $codec->write(PlaceStackRequestAction::class, $out, $action),

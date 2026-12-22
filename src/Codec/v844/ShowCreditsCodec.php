@@ -19,13 +19,13 @@ class ShowCreditsCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : ShowCreditsPacket{
         $pk = new ShowCreditsPacket();
         $pk->playerActorRuntimeId = CodecHelper::readActorRuntimeId($in);
-        $pk->status = ShowCreditsStatus::safe(VarInt::readSignedInt($in));
+        $pk->status = ShowCreditsStatus::fromPacket(VarInt::readSignedInt($in));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ShowCreditsPacket);
         CodecHelper::writeActorRuntimeId($out, $pk->playerActorRuntimeId);
-        VarInt::writeSignedInt($out, $pk->status->value);
+        VarInt::writeSignedInt($out, $pk->status->toPacket());
     }
 }

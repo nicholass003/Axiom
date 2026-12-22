@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum ItemStackRequestActionType : int{
+    use PacketIntEnumTrait;
 
-    case UNKNOWN = -1;
     case TAKE = 0;
     case PLACE = 1;
     case SWAP = 2;
@@ -29,8 +29,4 @@ enum ItemStackRequestActionType : int{
     case CRAFTING_RESERVED = 20;
     /** @since v2259 */
     case CRAFTING_DISC_PRESS = 21;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

@@ -17,12 +17,12 @@ class MultiplayerSettingsCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : MultiplayerSettingsPacket{
         $pk = new MultiplayerSettingsPacket();
-        $pk->action = MultiplayerSettingsAction::safe(VarInt::readSignedInt($in));
+        $pk->action = MultiplayerSettingsAction::fromPacket(VarInt::readSignedInt($in));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof MultiplayerSettingsPacket);
-        VarInt::writeSignedInt($out, $pk->action->value);
+        VarInt::writeSignedInt($out, $pk->action->toPacket());
     }
 }

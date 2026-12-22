@@ -20,7 +20,7 @@ class ActorEventCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : ActorEventPacket{
         $pk = new ActorEventPacket();
         $pk->actorRuntimeId = CodecHelper::readActorRuntimeId($in);
-        $pk->eventId = ActorEventType::safe(Byte::readUnsigned($in));
+        $pk->eventId = ActorEventType::fromPacket(Byte::readUnsigned($in));
         $pk->eventData = VarInt::readSignedInt($in);
         return $pk;
     }
@@ -28,7 +28,7 @@ class ActorEventCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ActorEventPacket);
         CodecHelper::writeActorRuntimeId($out, $pk->actorRuntimeId);
-        Byte::writeUnsigned($out, $pk->eventId->value);
+        Byte::writeUnsigned($out, $pk->eventId->toPacket());
         VarInt::writeSignedInt($out, $pk->eventData);
     }
 }

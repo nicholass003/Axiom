@@ -19,7 +19,7 @@ class ClientboundTextureShiftCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : ClientboundTextureShiftPacket{
         $pk = new ClientboundTextureShiftPacket();
-        $pk->action = TextureShiftAction::safe(Byte::readUnsigned($in));
+        $pk->action = TextureShiftAction::fromPacket(Byte::readUnsigned($in));
         $pk->collectionName = CodecHelper::readString($in);
         $pk->fromStep = CodecHelper::readString($in);
         $pk->toStep = CodecHelper::readString($in);
@@ -31,7 +31,7 @@ class ClientboundTextureShiftCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ClientboundTextureShiftPacket);
-        Byte::writeUnsigned($out, $pk->action->value);
+        Byte::writeUnsigned($out, $pk->action->toPacket());
         CodecHelper::writeString($out, $pk->collectionName);
         CodecHelper::writeString($out, $pk->fromStep);
         CodecHelper::writeString($out, $pk->toStep);

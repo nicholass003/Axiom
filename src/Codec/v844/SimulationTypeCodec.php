@@ -17,12 +17,12 @@ class SimulationTypeCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : SimulationTypePacket{
         $pk = new SimulationTypePacket();
-        $pk->type = SimulationType::safe(Byte::readUnsigned($in));
+        $pk->type = SimulationType::fromPacket(Byte::readUnsigned($in));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof SimulationTypePacket);
-        Byte::writeUnsigned($out, $pk->type->value);
+        Byte::writeUnsigned($out, $pk->type->toPacket());
     }
 }

@@ -20,7 +20,7 @@ class MobEffectCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : MobEffectPacket{
         $pk = new MobEffectPacket();
         $pk->actorRuntimeId = CodecHelper::readActorRuntimeId($in);
-        $pk->eventId = MobEffectEvent::safe(Byte::readUnsigned($in));
+        $pk->eventId = MobEffectEvent::fromPacket(Byte::readUnsigned($in));
         $pk->effectId = VarInt::readSignedInt($in);
         $pk->amplifier = VarInt::readSignedInt($in);
         $pk->particles = CodecHelper::readBool($in);
@@ -32,7 +32,7 @@ class MobEffectCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof MobEffectPacket);
         CodecHelper::writeActorRuntimeId($out, $pk->actorRuntimeId);
-        Byte::writeUnsigned($out, $pk->eventId->value);
+        Byte::writeUnsigned($out, $pk->eventId->toPacket());
         VarInt::writeSignedInt($out, $pk->effectId);
         VarInt::writeSignedInt($out, $pk->amplifier);
         CodecHelper::writeBool($out, $pk->particles);

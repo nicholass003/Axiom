@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum RequestAbilityType : int{
+    use PacketIntEnumTrait;
 
-    case UNKNOWN = -1;
     case BUILD = 0;
     case MINE = 1;
     case DOORS_AND_SWITCHES = 2;
@@ -27,8 +27,4 @@ enum RequestAbilityType : int{
     case NOCLIP = 17;
     case PRIVILEGED_BUILDER = 18;
     case VERTICAL_FLY_SPEED = 19;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

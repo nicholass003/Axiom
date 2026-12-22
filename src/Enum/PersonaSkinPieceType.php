@@ -72,10 +72,6 @@ enum PersonaSkinPieceType : string{
         "persona_unsupported" => self::UNSUPPORTED,
     ];
 
-    public static function safe(string $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
-
     public static function fromJsonString(string $jsonString) : self{
         return self::JSON_STRING_TO_CASE[$jsonString] ?? self::UNKNOWN;
     }

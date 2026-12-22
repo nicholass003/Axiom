@@ -18,7 +18,7 @@ class LabTableCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : LabTablePacket{
         $pk = new LabTablePacket();
-        $pk->actionType = LabTableActionType::safe(Byte::readUnsigned($in));
+        $pk->actionType = LabTableActionType::fromPacket(Byte::readUnsigned($in));
         $pk->blockPosition = CodecHelper::readSignedBlockPosition($in);
         $pk->reactionType = Byte::readUnsigned($in);
         return $pk;
@@ -26,7 +26,7 @@ class LabTableCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof LabTablePacket);
-        Byte::writeUnsigned($out, $pk->actionType->value);
+        Byte::writeUnsigned($out, $pk->actionType->toPacket());
         CodecHelper::writeSignedBlockPosition($out, $pk->blockPosition);
         Byte::writeUnsigned($out, $pk->reactionType);
     }

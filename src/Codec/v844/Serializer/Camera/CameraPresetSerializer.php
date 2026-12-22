@@ -42,7 +42,7 @@ class CameraPresetSerializer implements SerializerInterface{
 			audioListenerType: CodecHelper::readOptional($in, Byte::readUnsigned(...)),
 			playerEffects: CodecHelper::readOptional($in, CodecHelper::readBool(...)),
 			aimAssist: CodecHelper::readOptional($in, fn($i) => $codec->read(CameraPresetAimAssist::class, $i)),
-			controlScheme: CodecHelper::readOptional($in, fn($i) => ControlScheme::safe(Byte::readUnsigned($i)))
+			controlScheme: CodecHelper::readOptional($in, fn($i) => ControlScheme::fromPacket(Byte::readUnsigned($i)))
 		);
 	}
 
@@ -70,6 +70,6 @@ class CameraPresetSerializer implements SerializerInterface{
 		CodecHelper::writeOptional($out, $data->audioListenerType, fn($o, $v) => Byte::writeUnsigned($o, $v));
 		CodecHelper::writeOptional($out, $data->playerEffects, fn($o, $v) => CodecHelper::writeBool($o, $v));
 		CodecHelper::writeOptional($out, $data->aimAssist, fn($o, $v) => $codec->write(CameraPresetAimAssist::class, $o, $v));
-		CodecHelper::writeOptional($out, $data->controlScheme, fn($o, $v) => Byte::writeUnsigned($o, $v->value));
+		CodecHelper::writeOptional($out, $data->controlScheme, fn($o, $v) => Byte::writeUnsigned($o, $v->toPacket()));
 	}
 }

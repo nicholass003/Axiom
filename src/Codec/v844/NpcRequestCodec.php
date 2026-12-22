@@ -19,7 +19,7 @@ class NpcRequestCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : NpcRequestPacket{
         $pk = new NpcRequestPacket();
         $pk->actorRuntimeId = CodecHelper::readActorRuntimeId($in);
-        $pk->requestType = NpcRequestType::safe(Byte::readUnsigned($in));
+        $pk->requestType = NpcRequestType::fromPacket(Byte::readUnsigned($in));
         $pk->commandString = CodecHelper::readString($in);
         $pk->actionIndex = Byte::readUnsigned($in);
         $pk->sceneName = CodecHelper::readString($in);
@@ -29,7 +29,7 @@ class NpcRequestCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof NpcRequestPacket);
         CodecHelper::writeActorRuntimeId($out, $pk->actorRuntimeId);
-        Byte::writeUnsigned($out, $pk->requestType->value);
+        Byte::writeUnsigned($out, $pk->requestType->toPacket());
         CodecHelper::writeString($out, $pk->commandString);
         Byte::writeUnsigned($out, $pk->actionIndex);
         CodecHelper::writeString($out, $pk->sceneName);

@@ -25,7 +25,7 @@ class ServerboundPackSettingChangeCodec implements Codec{
         $pk->packId = CodecHelper::readUuid($in);
 
         $name = CodecHelper::readString($in);
-        $typeId = PackSettingType::safe(VarInt::readUnsignedInt($in));
+        $typeId = PackSettingType::fromPacket(VarInt::readUnsignedInt($in));
 
         $pk->packSetting = match($typeId){
             PackSettingType::FLOAT => new FloatPackSetting($name, LE::readFloat($in)),
@@ -47,7 +47,7 @@ class ServerboundPackSettingChangeCodec implements Codec{
             $pk->packSetting instanceof StringPackSetting => PackSettingType::STRING,
             default => throw new \LogicException("Unknown pack setting type")
         };
-        VarInt::writeUnsignedInt($out, $type->value);
+        VarInt::writeUnsignedInt($out, $type->toPacket());
 
         match(true){
             $pk->packSetting instanceof FloatPackSetting => LE::writeFloat($out, $pk->packSetting->value),

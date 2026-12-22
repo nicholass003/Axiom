@@ -21,7 +21,7 @@ class CameraPresetAimAssistSerializer implements SerializerInterface{
 	public function read(ByteBufferReader $in, CodecType $codec) : CameraPresetAimAssist{
 		return new CameraPresetAimAssist(
 			presetId: CodecHelper::readOptional($in, CodecHelper::readString(...)),
-			targetMode: CodecHelper::readOptional($in, fn($i) => CameraAimAssistTargetMode::safe(Byte::readUnsigned($i))),
+			targetMode: CodecHelper::readOptional($in, fn($i) => CameraAimAssistTargetMode::fromPacket(Byte::readUnsigned($i))),
 			viewAngle: CodecHelper::readOptional($in, CodecHelper::readVec2(...)),
 			distance: CodecHelper::readOptional($in, LE::readFloat(...))
 		);
@@ -31,7 +31,7 @@ class CameraPresetAimAssistSerializer implements SerializerInterface{
 		assert($data instanceof CameraPresetAimAssist);
 
 		CodecHelper::writeOptional($out, $data->presetId, CodecHelper::writeString(...));
-		CodecHelper::writeOptional($out, $data->targetMode, fn($o, $v) => Byte::writeUnsigned($o, $v->value));
+		CodecHelper::writeOptional($out, $data->targetMode, fn($o, $v) => Byte::writeUnsigned($o, $v->toPacket()));
 		CodecHelper::writeOptional($out, $data->viewAngle, fn($o, $v) => CodecHelper::writeVec2($o, $v));
 		CodecHelper::writeOptional($out, $data->distance, fn($o, $v) => LE::writeFloat($o, $v));
 	}

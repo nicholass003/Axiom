@@ -18,7 +18,7 @@ class LessonProgressCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : LessonProgressPacket{
         $pk = new LessonProgressPacket();
-        $pk->action = LessonProgressAction::safe(VarInt::readSignedInt($in));
+        $pk->action = LessonProgressAction::fromPacket(VarInt::readSignedInt($in));
         $pk->score = VarInt::readSignedInt($in);
         $pk->activityId = CodecHelper::readString($in);
         return $pk;
@@ -26,7 +26,7 @@ class LessonProgressCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof LessonProgressPacket);
-        VarInt::writeSignedInt($out, $pk->action->value);
+        VarInt::writeSignedInt($out, $pk->action->toPacket());
         VarInt::writeSignedInt($out, $pk->score);
         CodecHelper::writeString($out, $pk->activityId);
     }

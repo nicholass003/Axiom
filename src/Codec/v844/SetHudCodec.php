@@ -21,9 +21,9 @@ class SetHudCodec implements Codec{
         $pk = new SetHudPacket();
         $pk->hudElements = CodecHelper::readList(
             $in,
-            fn($in) => HudElement::safe(VarInt::readSignedInt($in))
+            fn($in) => HudElement::fromPacket(VarInt::readSignedInt($in))
         );
-        $pk->visibility = HudVisibility::safe(VarInt::readSignedInt($in));
+        $pk->visibility = HudVisibility::fromPacket(VarInt::readSignedInt($in));
         return $pk;
     }
 
@@ -32,8 +32,8 @@ class SetHudCodec implements Codec{
         CodecHelper::writeList(
             $out,
             $pk->hudElements,
-            fn($out, HudElement $e) => VarInt::writeSignedInt($out, $e->value)
+            fn($out, HudElement $e) => VarInt::writeSignedInt($out, $e->toPacket())
         );
-        VarInt::writeSignedInt($out, $pk->visibility->value);
+        VarInt::writeSignedInt($out, $pk->visibility->toPacket());
     }
 }

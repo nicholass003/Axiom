@@ -21,8 +21,8 @@ class CameraShakeCodec implements Codec{
         $pk = new CameraShakePacket();
         $pk->intensity = LE::readFloat($in);
         $pk->duration = LE::readFloat($in);
-        $pk->shakeType = CameraShakeType::safe(Byte::readUnsigned($in));
-        $pk->shakeAction = CameraShakeAction::safe(Byte::readUnsigned($in));
+        $pk->shakeType = CameraShakeType::fromPacket(Byte::readUnsigned($in));
+        $pk->shakeAction = CameraShakeAction::fromPacket(Byte::readUnsigned($in));
         return $pk;
     }
 
@@ -30,7 +30,7 @@ class CameraShakeCodec implements Codec{
         assert($pk instanceof CameraShakePacket);
         LE::writeFloat($out, $pk->intensity);
         LE::writeFloat($out, $pk->duration);
-        Byte::writeUnsigned($out, $pk->shakeType->value);
-        Byte::writeUnsigned($out, $pk->shakeAction->value);
+        Byte::writeUnsigned($out, $pk->shakeType->toPacket());
+        Byte::writeUnsigned($out, $pk->shakeAction->toPacket());
     }
 }

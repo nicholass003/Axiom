@@ -19,7 +19,7 @@ class ArmorSlotAndDamagePairSerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : ArmorSlotAndDamagePair{
 		return new ArmorSlotAndDamagePair(
-			slot: ArmorSlot::safe(Byte::readUnsigned($in)),
+			slot: ArmorSlot::fromPacket(Byte::readUnsigned($in)),
 			damage: LE::readUnsignedShort($in)
 		);
 	}
@@ -27,7 +27,7 @@ class ArmorSlotAndDamagePairSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof ArmorSlotAndDamagePair);
 
-		Byte::writeUnsigned($out, $data->slot->value);
+		Byte::writeUnsigned($out, $data->slot->toPacket());
 		LE::writeUnsignedShort($out, $data->damage);
 	}
 }

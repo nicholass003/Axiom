@@ -23,7 +23,7 @@ class UpdateBlockSyncedCodec implements Codec{
         $pk->flags = VarInt::readUnsignedInt($in);
         $pk->dataLayerId = VarInt::readUnsignedInt($in);
         $pk->actorUniqueId = VarInt::readUnsignedLong($in);
-        $pk->updateType = UpdateBlockSyncedType::safe(VarInt::readUnsignedLong($in));
+        $pk->updateType = UpdateBlockSyncedType::fromPacket(VarInt::readUnsignedLong($in));
         return $pk;
     }
 
@@ -34,6 +34,6 @@ class UpdateBlockSyncedCodec implements Codec{
         VarInt::writeUnsignedInt($out, $pk->flags);
         VarInt::writeUnsignedInt($out, $pk->dataLayerId);
         VarInt::writeUnsignedLong($out, $pk->actorUniqueId);
-        VarInt::writeUnsignedLong($out, $pk->updateType->value);
+        VarInt::writeUnsignedLong($out, $pk->updateType->toPacket());
     }
 }

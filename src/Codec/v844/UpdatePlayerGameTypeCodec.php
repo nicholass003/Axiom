@@ -18,7 +18,7 @@ class UpdatePlayerGameTypeCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : UpdatePlayerGameTypePacket{
         $pk = new UpdatePlayerGameTypePacket();
-        $pk->gameMode = GameMode::safe(VarInt::readSignedInt($in));
+        $pk->gameMode = GameMode::fromPacket(VarInt::readSignedInt($in));
         $pk->playerActorUniqueId = CodecHelper::readActorUniqueId($in);
         $pk->tick = VarInt::readUnsignedLong($in);
         return $pk;
@@ -26,7 +26,7 @@ class UpdatePlayerGameTypeCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof UpdatePlayerGameTypePacket);
-        VarInt::writeSignedInt($out, $pk->gameMode->value);
+        VarInt::writeSignedInt($out, $pk->gameMode->toPacket());
         CodecHelper::writeActorUniqueId($out, $pk->playerActorUniqueId);
         VarInt::writeUnsignedLong($out, $pk->tick);
     }

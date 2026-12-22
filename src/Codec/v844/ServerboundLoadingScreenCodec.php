@@ -19,14 +19,14 @@ class ServerboundLoadingScreenCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : ServerboundLoadingScreenPacket{
         $pk = new ServerboundLoadingScreenPacket();
-        $pk->type = LoadingScreenType::safe(VarInt::readSignedInt($in));
+        $pk->type = LoadingScreenType::fromPacket(VarInt::readSignedInt($in));
         $pk->loadingScreenId = CodecHelper::readOptional($in, LE::readUnsignedInt(...));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ServerboundLoadingScreenPacket);
-        VarInt::writeSignedInt($out, $pk->type->value);
+        VarInt::writeSignedInt($out, $pk->type->toPacket());
         CodecHelper::writeOptional($out, $pk->loadingScreenId, LE::writeUnsignedInt(...));
     }
 }

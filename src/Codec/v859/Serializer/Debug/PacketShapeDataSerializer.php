@@ -21,7 +21,7 @@ class PacketShapeDataSerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : PacketShapeData{
 		$networkId = VarInt::readUnsignedLong($in);
-		$shapeType = CodecHelper::readOptional($in, fn($in) => ScriptDebugShapeType::safe(Byte::readUnsigned($in)));
+		$shapeType = CodecHelper::readOptional($in, fn($in) => ScriptDebugShapeType::fromPacket(Byte::readUnsigned($in)));
 		$location = CodecHelper::readOptional($in, CodecHelper::readVec3(...));
 		$scale = CodecHelper::readOptional($in, LE::readFloat(...));
 		$rotation = CodecHelper::readOptional($in, CodecHelper::readVec3(...));
@@ -92,7 +92,7 @@ class PacketShapeDataSerializer implements SerializerInterface{
 		assert($data instanceof PacketShapeData);
 
 		VarInt::writeUnsignedLong($out, $data->networkId);
-		CodecHelper::writeOptional($out, $data->type, fn($o, $v) => Byte::writeUnsigned($o, $v->value));
+		CodecHelper::writeOptional($out, $data->type, fn($o, $v) => Byte::writeUnsigned($o, $v->toPacket()));
 		CodecHelper::writeOptional($out, $data->location, fn($o, $v) => CodecHelper::writeVec3($o, $v));
 		CodecHelper::writeOptional($out, $data->scale, fn($o, $v) => LE::writeFloat($o, $v));
 		CodecHelper::writeOptional($out, $data->rotation, fn($o, $v) => CodecHelper::writeVec3($o, $v));

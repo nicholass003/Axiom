@@ -18,7 +18,7 @@ class BookEditCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : BookEditPacket{
         $pk = new BookEditPacket();
-        $pk->type = BookEditType::safe(Byte::readUnsigned($in));
+        $pk->type = BookEditType::fromPacket(Byte::readUnsigned($in));
         $pk->inventorySlot = Byte::readUnsigned($in);
 
         switch($pk->type){
@@ -46,7 +46,7 @@ class BookEditCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof BookEditPacket);
-        Byte::writeUnsigned($out, $pk->type->value);
+        Byte::writeUnsigned($out, $pk->type->toPacket());
         Byte::writeUnsigned($out, $pk->inventorySlot);
 
         switch($pk->type){

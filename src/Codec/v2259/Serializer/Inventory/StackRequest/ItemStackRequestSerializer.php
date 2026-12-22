@@ -51,7 +51,7 @@ class ItemStackRequestSerializer implements SerializerInterface{
 				18 => ItemStackRequestActionType::CRAFTING_DISC_PRESS,
 				19 => ItemStackRequestActionType::CRAFTING_NON_IMPLEMENTED_DEPRECATED_ASK_TY_LAING,
 				20 => ItemStackRequestActionType::CRAFTING_RESULTS_DEPRECATED_ASK_TY_LAING,
-				default => ItemStackRequestActionType::safe($rawType)
+				default => ItemStackRequestActionType::fromPacket($rawType)
 			};
 			$actions[] = match($type){
 				ItemStackRequestActionType::TAKE => $codec->read(TakeStackRequestAction::class, $in),
@@ -95,7 +95,7 @@ class ItemStackRequestSerializer implements SerializerInterface{
 				ItemStackRequestActionType::CRAFTING_DISC_PRESS => 18,
 				ItemStackRequestActionType::CRAFTING_NON_IMPLEMENTED_DEPRECATED_ASK_TY_LAING => 19,
 				ItemStackRequestActionType::CRAFTING_RESULTS_DEPRECATED_ASK_TY_LAING => 20,
-				default => $action->type->value
+				default => $action->type->toPacket()
 			};
 			// outer ids skip the two removed legacy actions (7 and 8)
 			VarInt::writeUnsignedInt($out, $wire < 7 ? $wire : $wire - 2);

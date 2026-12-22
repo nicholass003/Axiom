@@ -25,7 +25,7 @@ class ResourcePackDataInfoCodec implements Codec{
         $pk->compressedPackSize = LE::readUnsignedLong($in);
         $pk->sha256 = CodecHelper::readString($in);
         $pk->isPremium = CodecHelper::readBool($in);
-        $pk->packType = ResourcePackType::safe(Byte::readUnsigned($in));
+        $pk->packType = ResourcePackType::fromPacket(Byte::readUnsigned($in));
         return $pk;
     }
 
@@ -37,6 +37,6 @@ class ResourcePackDataInfoCodec implements Codec{
         LE::writeUnsignedLong($out, $pk->compressedPackSize);
         CodecHelper::writeString($out, $pk->sha256);
         CodecHelper::writeBool($out, $pk->isPremium);
-        Byte::writeUnsigned($out, $pk->packType->value);
+        Byte::writeUnsigned($out, $pk->packType->toPacket());
     }
 }

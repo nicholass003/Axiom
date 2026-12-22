@@ -5,12 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum CameraShakeType : int{
+    use PacketIntEnumTrait;
 
-    case UNKNOWN = -1;
     case POSITIONAL = 0;
     case ROTATIONAL = 1;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

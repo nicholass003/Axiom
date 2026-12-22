@@ -41,8 +41,8 @@ class PlayerAuthInputCodec implements Codec{
             $flags = $flags->with($flag, true);
         }
 
-        $inputMode = InputMode::safe(VarInt::readUnsignedInt($in));
-        $playMode = PlayMode::safe(VarInt::readUnsignedInt($in));
+        $inputMode = InputMode::fromPacket(VarInt::readUnsignedInt($in));
+        $playMode = PlayMode::fromPacket(VarInt::readUnsignedInt($in));
         $interactionMode = VarInt::readSignedInt($in);
         $interactRotation = CodecHelper::readVec2($in);
         $tick = VarInt::readUnsignedLong($in);
@@ -113,8 +113,8 @@ class PlayerAuthInputCodec implements Codec{
         }
         CodecHelper::writeList($out, $flagsArray, fn($out, $v) => VarInt::writeSignedInt($out, $v));
 
-        VarInt::writeUnsignedInt($out, $d->inputMode->value);
-        VarInt::writeUnsignedInt($out, $d->playMode->value);
+        VarInt::writeUnsignedInt($out, $d->inputMode->toPacket());
+        VarInt::writeUnsignedInt($out, $d->playMode->toPacket());
         VarInt::writeSignedInt($out, $d->interactionMode);
         CodecHelper::writeVec2($out, $d->interactRotation);
         VarInt::writeUnsignedLong($out, $d->tick);

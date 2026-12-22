@@ -21,7 +21,7 @@ class GameTestRequestCodec implements Codec{
         $pk = new GameTestRequestPacket();
         $pk->maxTestsPerBatch = VarInt::readSignedInt($in);
         $pk->repeatCount = VarInt::readSignedInt($in);
-        $pk->rotation = GameTestRotation::safe(Byte::readUnsigned($in));
+        $pk->rotation = GameTestRotation::fromPacket(Byte::readUnsigned($in));
         $pk->stopOnFailure = CodecHelper::readBool($in);
         $pk->testPosition = CodecHelper::readSignedBlockPosition($in);
         $pk->testsPerRow = VarInt::readSignedInt($in);
@@ -33,7 +33,7 @@ class GameTestRequestCodec implements Codec{
         assert($pk instanceof GameTestRequestPacket);
         VarInt::writeSignedInt($out, $pk->maxTestsPerBatch);
         VarInt::writeSignedInt($out, $pk->repeatCount);
-        Byte::writeUnsigned($out, $pk->rotation->value);
+        Byte::writeUnsigned($out, $pk->rotation->toPacket());
         CodecHelper::writeBool($out, $pk->stopOnFailure);
         CodecHelper::writeSignedBlockPosition($out, $pk->testPosition);
         VarInt::writeSignedInt($out, $pk->testsPerRow);

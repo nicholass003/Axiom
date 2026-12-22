@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum InputMode : int{
+    use PacketIntEnumTrait;
 
     case UNDEFINED = 0;
     case MOUSE_KEYBOARD = 1;
@@ -16,8 +17,4 @@ enum InputMode : int{
 
     /** @since v2259 */
     case GAME_PAD_AND_MOUSE = 5;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::MOUSE_KEYBOARD;
-    }
 }

@@ -33,7 +33,7 @@ class GraphicsOverrideParameterCodec implements Codec{
         $pk->unknownFloat = LE::readFloat($in);
         $pk->unknownVec3 = CodecHelper::readVec3($in);
         $pk->biomeIdentifier = CodecHelper::readString($in);
-        $pk->parameterType = GraphicsOverrideParameterType::safe(Byte::readUnsigned($in));
+        $pk->parameterType = GraphicsOverrideParameterType::fromPacket(Byte::readUnsigned($in));
         $pk->reset = CodecHelper::readBool($in);
 
         return $pk;
@@ -51,7 +51,7 @@ class GraphicsOverrideParameterCodec implements Codec{
         LE::writeFloat($out, $pk->unknownFloat ?? 0.0);
         CodecHelper::writeVec3($out, $pk->unknownVec3 ?? new Vec3(0.0, 0.0, 0.0));
         CodecHelper::writeString($out, $pk->biomeIdentifier);
-        Byte::writeUnsigned($out, $pk->parameterType->value);
+        Byte::writeUnsigned($out, $pk->parameterType->toPacket());
         CodecHelper::writeBool($out, $pk->reset);
     }
 }

@@ -19,7 +19,7 @@ class ClientCameraAimAssistCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : ClientCameraAimAssistPacket{
         $pk = new ClientCameraAimAssistPacket();
         $pk->presetId = CodecHelper::readString($in);
-        $pk->actionType = CameraAimAssistActionType::safe(Byte::readUnsigned($in));
+        $pk->actionType = CameraAimAssistActionType::fromPacket(Byte::readUnsigned($in));
         $pk->allowAimAssist = CodecHelper::readBool($in);
         return $pk;
     }
@@ -27,7 +27,7 @@ class ClientCameraAimAssistCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ClientCameraAimAssistPacket);
         CodecHelper::writeString($out, $pk->presetId);
-        Byte::writeUnsigned($out, $pk->actionType->value);
+        Byte::writeUnsigned($out, $pk->actionType->toPacket());
         CodecHelper::writeBool($out, $pk->allowAimAssist);
     }
 }

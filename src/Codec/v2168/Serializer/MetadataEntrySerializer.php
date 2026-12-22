@@ -21,7 +21,7 @@ class MetadataEntrySerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : MetadataEntry{
 		$id = VarInt::readUnsignedInt($in);
-		$type = MetadataPropertyType::safe(VarInt::readUnsignedInt($in));
+		$type = MetadataPropertyType::fromPacket(VarInt::readUnsignedInt($in));
 
 		$innerType = Byte::readUnsigned($in);
 		if($innerType !== $type->value){
@@ -50,9 +50,9 @@ class MetadataEntrySerializer implements SerializerInterface{
 		assert($data instanceof MetadataEntry);
 
 		VarInt::writeUnsignedInt($out, $data->id);
-		VarInt::writeUnsignedInt($out, $data->type->value);
+		VarInt::writeUnsignedInt($out, $data->type->toPacket());
 
-		Byte::writeUnsigned($out, $data->type->value);
+		Byte::writeUnsigned($out, $data->type->toPacket());
 
 		match($data->type){
 			MetadataPropertyType::BYTE => Byte::writeSigned($out, $data->value),

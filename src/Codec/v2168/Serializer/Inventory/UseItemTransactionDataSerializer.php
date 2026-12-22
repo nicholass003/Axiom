@@ -26,11 +26,7 @@ class UseItemTransactionDataSerializer implements SerializerInterface{
 		$actions = CodecHelper::readList($in, fn($in) => $codec->read(NetworkInventoryAction::class, $in));
 
 		$actionType = VarInt::readUnsignedInt($in);
-		$triggerRaw = VarInt::readUnsignedInt($in);
-		$triggerType = TriggerType::safe($triggerRaw);
-		if($triggerType === TriggerType::INVALID){
-			throw new \RuntimeException("Invalid trigger type $triggerRaw");
-		}
+		$triggerType = TriggerType::fromPacket(VarInt::readUnsignedInt($in));
 		$blockPosition = CodecHelper::readSignedBlockPosition($in);
 		$face = Byte::readUnsigned($in);
 		$hotbarSlot = VarInt::readSignedInt($in);
@@ -38,11 +34,7 @@ class UseItemTransactionDataSerializer implements SerializerInterface{
 		$playerPosition = CodecHelper::readVec3($in);
 		$clickPosition = CodecHelper::readVec3($in);
 		$blockRuntimeId = VarInt::readUnsignedInt($in);
-		$predictedRaw = Byte::readUnsigned($in);
-		$predictedResult = PredictedResult::safe($predictedRaw);
-		if($predictedResult === PredictedResult::UNKNOWN){
-			throw new \RuntimeException("Invalid predicted result $predictedRaw");
-		}
+		$predictedResult = PredictedResult::fromPacket(Byte::readUnsigned($in));
 		$clientCooldownState = Byte::readUnsigned($in);
 
 		return new UseItemTransactionData(
@@ -67,7 +59,7 @@ class UseItemTransactionDataSerializer implements SerializerInterface{
 
 		CodecHelper::writeList($out, $data->actions, fn($out, $a) => $codec->write(NetworkInventoryAction::class, $out, $a));
 		VarInt::writeUnsignedInt($out, $data->actionType);
-		VarInt::writeUnsignedInt($out, $data->triggerType->value);
+		VarInt::writeUnsignedInt($out, $data->triggerType->toPacket());
 		CodecHelper::writeSignedBlockPosition($out, $data->blockPosition);
 		Byte::writeUnsigned($out, $data->face);
 		VarInt::writeSignedInt($out, $data->hotbarSlot);
@@ -75,7 +67,7 @@ class UseItemTransactionDataSerializer implements SerializerInterface{
 		CodecHelper::writeVec3($out, $data->playerPosition);
 		CodecHelper::writeVec3($out, $data->clickPosition);
 		VarInt::writeUnsignedInt($out, $data->blockRuntimeId);
-		Byte::writeUnsigned($out, $data->clientInteractPrediction->value);
+		Byte::writeUnsigned($out, $data->clientInteractPrediction->toPacket());
 		Byte::writeUnsigned($out, $data->clientCooldownState);
 	}
 }

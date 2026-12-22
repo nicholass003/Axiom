@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum ScriptDebugShapeType : int{
+    use PacketIntEnumTrait;
 
-    case UNKNOWN = -1;
     case LINE = 0;
     case BOX = 1;
     case SPHERE = 2;
@@ -49,9 +49,5 @@ enum ScriptDebugShapeType : int{
             self::ELLIPSOID => self::PAYLOAD_TYPE_ELLIPSOID,
             self::CONE => self::PAYLOAD_TYPE_CONE
         };
-    }
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
     }
 }

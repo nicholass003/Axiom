@@ -20,7 +20,7 @@ class BossEventCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : BossEventPacket{
         $pk = new BossEventPacket();
         $pk->bossActorUniqueId = CodecHelper::readActorUniqueId($in);
-        $pk->eventType = BossEventType::safe(Byte::readUnsigned($in));
+        $pk->eventType = BossEventType::fromPacket(Byte::readUnsigned($in));
         $pk->title = CodecHelper::readString($in);
         $pk->filteredTitle = CodecHelper::readString($in);
         $pk->healthPercent = LE::readFloat($in);
@@ -32,7 +32,7 @@ class BossEventCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof BossEventPacket);
         CodecHelper::writeActorUniqueId($out, $pk->bossActorUniqueId);
-        Byte::writeUnsigned($out, $pk->eventType->value);
+        Byte::writeUnsigned($out, $pk->eventType->toPacket());
         CodecHelper::writeString($out, $pk->title);
         CodecHelper::writeString($out, $pk->filteredTitle);
         LE::writeFloat($out, $pk->healthPercent);

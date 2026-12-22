@@ -25,7 +25,7 @@ class DataStoreUpdateSerializer implements SerializerInterface{
 		$property = CodecHelper::readString($in);
 		$path = CodecHelper::readString($in);
 
-		$valueType = DataStoreValueType::safe(VarInt::readUnsignedInt($in));
+		$valueType = DataStoreValueType::fromPacket(VarInt::readUnsignedInt($in));
 		$data = match($valueType){
 			DataStoreValueType::DOUBLE => $codec->read(DoubleDataStoreValue::class, $in),
 			DataStoreValueType::BOOL => $codec->read(BoolDataStoreValue::class, $in),
@@ -44,7 +44,7 @@ class DataStoreUpdateSerializer implements SerializerInterface{
 		CodecHelper::writeString($out, $data->property);
 		CodecHelper::writeString($out, $data->path);
 
-		VarInt::writeUnsignedInt($out, $data->data->type->value);
+		VarInt::writeUnsignedInt($out, $data->data->type->toPacket());
 		$codec->write($data->data::class, $out, $data->data);
 
 		VarInt::writeUnsignedInt($out, $data->updateCount);

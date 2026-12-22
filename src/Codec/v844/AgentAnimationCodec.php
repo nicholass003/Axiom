@@ -18,14 +18,14 @@ class AgentAnimationCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : AgentAnimationPacket{
         $pk = new AgentAnimationPacket();
-        $pk->animationType = AgentAnimationType::safe(Byte::readUnsigned($in));
+        $pk->animationType = AgentAnimationType::fromPacket(Byte::readUnsigned($in));
         $pk->actorRuntimeId = CodecHelper::readActorRuntimeId($in);
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof AgentAnimationPacket);
-        Byte::writeUnsigned($out, $pk->animationType->value);
+        Byte::writeUnsigned($out, $pk->animationType->toPacket());
         CodecHelper::writeActorRuntimeId($out, $pk->actorRuntimeId);
     }
 }

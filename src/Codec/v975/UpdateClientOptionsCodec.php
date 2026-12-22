@@ -20,7 +20,7 @@ class UpdateClientOptionsCodec implements Codec{
         $pk = new UpdateClientOptionsPacket();
         $pk->graphicsMode = CodecHelper::readOptional(
             $in,
-            fn($in) => GraphicsMode::safe(Byte::readUnsigned($in))
+            fn($in) => GraphicsMode::fromPacket(Byte::readUnsigned($in))
         );
         $pk->filterProfanityChange = CodecHelper::readOptional($in, CodecHelper::readBool(...));
         return $pk;
@@ -31,7 +31,7 @@ class UpdateClientOptionsCodec implements Codec{
         CodecHelper::writeOptional(
             $out,
             $pk->graphicsMode,
-            fn($out, GraphicsMode $mode) => Byte::writeUnsigned($out, $mode->value)
+            fn($out, GraphicsMode $mode) => Byte::writeUnsigned($out, $mode->toPacket())
         );
         CodecHelper::writeOptional($out, $pk->filterProfanityChange, CodecHelper::writeBool(...));
     }

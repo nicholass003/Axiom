@@ -23,7 +23,7 @@ class StructureTemplateDataResponseCodec implements Codec{
         if($hasNbt){
             $pk->nbt = CodecHelper::readNbt($in);
         }
-        $pk->responseType = StructureTemplateResponseType::safe(Byte::readUnsigned($in));
+        $pk->responseType = StructureTemplateResponseType::fromPacket(Byte::readUnsigned($in));
         return $pk;
     }
 
@@ -34,6 +34,6 @@ class StructureTemplateDataResponseCodec implements Codec{
         if($pk->nbt !== null){
             CodecHelper::writeNbt($out, $pk->nbt);
         }
-        Byte::writeUnsigned($out, $pk->responseType->value);
+        Byte::writeUnsigned($out, $pk->responseType->toPacket());
     }
 }

@@ -20,7 +20,7 @@ class SetScoreboardIdentityCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : SetScoreboardIdentityPacket{
         $pk = new SetScoreboardIdentityPacket();
 
-        $pk->type = SetScoreboardIdentityType::safe(Byte::readUnsigned($in));
+        $pk->type = SetScoreboardIdentityType::fromPacket(Byte::readUnsigned($in));
         $pk->entries = CodecHelper::readList($in, fn($in) => $codec->read(ScoreboardIdentityPacketEntry::class, $in));
 
         return $pk;
@@ -29,7 +29,7 @@ class SetScoreboardIdentityCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof SetScoreboardIdentityPacket);
 
-        Byte::writeUnsigned($out, $pk->type->value);
+        Byte::writeUnsigned($out, $pk->type->toPacket());
         CodecHelper::writeList($out, $pk->entries, fn($out, $entry) => $codec->write(ScoreboardIdentityPacketEntry::class, $out, $entry));
     }
 }

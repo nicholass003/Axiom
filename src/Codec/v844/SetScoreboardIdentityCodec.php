@@ -19,7 +19,7 @@ class SetScoreboardIdentityCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : SetScoreboardIdentityPacket{
         $pk = new SetScoreboardIdentityPacket();
-        $pk->type = SetScoreboardIdentityType::safe(Byte::readUnsigned($in));
+        $pk->type = SetScoreboardIdentityType::fromPacket(Byte::readUnsigned($in));
         $isRegister = $pk->type === SetScoreboardIdentityType::REGISTER_IDENTITY;
         $pk->entries = CodecHelper::readList($in, fn($i) => $codec->get(ScoreboardIdentityPacketEntry::class)->read($i, $codec, $isRegister));
         return $pk;
@@ -27,7 +27,7 @@ class SetScoreboardIdentityCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof SetScoreboardIdentityPacket);
-        Byte::writeUnsigned($out, $pk->type->value);
+        Byte::writeUnsigned($out, $pk->type->toPacket());
         $isRegister = $pk->type === SetScoreboardIdentityType::REGISTER_IDENTITY;
         CodecHelper::writeList($out, $pk->entries, fn($o, $v) => $codec->get(ScoreboardIdentityPacketEntry::class)->write($o, $v, $codec, $isRegister));
     }

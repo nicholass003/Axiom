@@ -6,8 +6,8 @@ namespace Nicholass003\Axiom\Enum;
 
 /** @since v859 */
 enum GraphicsOverrideParameterType : int{
+    use PacketIntEnumTrait;
 
-    case UNKNOWN = -1;
     case SKY_ZENITH_COLOR = 0;
     /** @since v898 */
     case SKY_HORIZON_COLOR = 1;
@@ -111,8 +111,4 @@ enum GraphicsOverrideParameterType : int{
     case SKY_INTENSITY = 50;
     /** @since v975 */
     case ORBITAL_OFFSET_DEGREES = 51;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

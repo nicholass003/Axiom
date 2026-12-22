@@ -22,7 +22,7 @@ class StructureTemplateDataRequestCodec implements Codec{
         $pk->structureTemplateName = CodecHelper::readString($in);
         $pk->structureBlockPosition = CodecHelper::readSignedBlockPosition($in);
         $pk->structureSettings = $codec->read(StructureSettings::class, $in);
-        $pk->requestType = StructureTemplateRequestType::safe(Byte::readUnsigned($in));
+        $pk->requestType = StructureTemplateRequestType::fromPacket(Byte::readUnsigned($in));
         return $pk;
     }
 
@@ -31,6 +31,6 @@ class StructureTemplateDataRequestCodec implements Codec{
         CodecHelper::writeString($out, $pk->structureTemplateName);
         CodecHelper::writeSignedBlockPosition($out, $pk->structureBlockPosition);
         $codec->write(StructureSettings::class, $out, $pk->structureSettings);
-        Byte::writeUnsigned($out, $pk->requestType->value);
+        Byte::writeUnsigned($out, $pk->requestType->toPacket());
     }
 }

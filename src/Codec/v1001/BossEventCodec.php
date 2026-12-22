@@ -21,7 +21,7 @@ class BossEventCodec implements Codec{
         $pk = new BossEventPacket();
         $pk->bossActorUniqueId = CodecHelper::readActorUniqueId($in);
         $pk->playerActorUniqueId = CodecHelper::readActorUniqueId($in);
-        $pk->eventType = BossEventType::safe(Byte::readUnsigned($in));
+        $pk->eventType = BossEventType::fromPacket(Byte::readUnsigned($in));
         $pk->title = CodecHelper::readString($in);
         $pk->filteredTitle = CodecHelper::readString($in);
         $pk->healthPercent = LE::readFloat($in);
@@ -34,7 +34,7 @@ class BossEventCodec implements Codec{
         assert($pk instanceof BossEventPacket);
         CodecHelper::writeActorUniqueId($out, $pk->bossActorUniqueId);
         CodecHelper::writeActorUniqueId($out, $pk->playerActorUniqueId ?? -1);
-        Byte::writeUnsigned($out, $pk->eventType->value);
+        Byte::writeUnsigned($out, $pk->eventType->toPacket());
         CodecHelper::writeString($out, $pk->title);
         CodecHelper::writeString($out, $pk->filteredTitle);
         LE::writeFloat($out, $pk->healthPercent);

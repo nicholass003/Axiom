@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum ContainerUIIds : int{
+    use PacketIntEnumTrait;
 
     case NONE = -9;
     case INVENTORY = -1;
@@ -68,8 +69,4 @@ enum ContainerUIIds : int{
     public const RESERVED_CONTAINER_C = self::DISC_PRESS_DISC_CONTAINER;
     /** @deprecated v2259 */
     public const RESERVED_CONTAINER_D = self::DISC_PRESS_RESULT_PREVIEW_CONTAINER;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::NONE;
-    }
 }

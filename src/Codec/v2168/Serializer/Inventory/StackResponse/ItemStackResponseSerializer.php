@@ -20,7 +20,7 @@ class ItemStackResponseSerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : ItemStackResponse{
 		return new ItemStackResponse(
-			result: ItemStackResponseResult::safe(Byte::readUnsigned($in)),
+			result: ItemStackResponseResult::fromPacket(Byte::readUnsigned($in)),
 			requestId: CodecHelper::readItemStackRequestId($in),
 			containerInfos: CodecHelper::readDoubleOptional($in, fn(ByteBufferReader $in) => CodecHelper::readList($in, fn(ByteBufferReader $in) => $codec->read(ItemStackResponseContainerInfo::class, $in)))
 		);
@@ -28,7 +28,7 @@ class ItemStackResponseSerializer implements SerializerInterface{
 
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof ItemStackResponse);
-		Byte::writeUnsigned($out, $data->result->value);
+		Byte::writeUnsigned($out, $data->result->toPacket());
 		CodecHelper::writeItemStackRequestId($out, $data->requestId);
 		$containerInfos = $data->result === ItemStackResponseResult::OK ? $data->containerInfos : null;
 		CodecHelper::writeDoubleOptional($out, $containerInfos, fn(ByteBufferWriter $out, array $list) => CodecHelper::writeList($out, $list, fn(ByteBufferWriter $out, ItemStackResponseContainerInfo $info) => $codec->write(ItemStackResponseContainerInfo::class, $out, $info)));

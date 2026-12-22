@@ -23,8 +23,8 @@ class CameraAimAssistCodec implements Codec{
         $pk->presetId = CodecHelper::readString($in);
         $pk->viewAngle = CodecHelper::readVec2($in);
         $pk->distance = LE::readFloat($in);
-        $pk->targetMode = CameraAimAssistTargetMode::safe(Byte::readUnsigned($in));
-        $pk->actionType = CameraAimAssistActionType::safe(Byte::readUnsigned($in));
+        $pk->targetMode = CameraAimAssistTargetMode::fromPacket(Byte::readUnsigned($in));
+        $pk->actionType = CameraAimAssistActionType::fromPacket(Byte::readUnsigned($in));
         $pk->showDebugRender = CodecHelper::readBool($in);
         return $pk;
     }
@@ -34,8 +34,8 @@ class CameraAimAssistCodec implements Codec{
         CodecHelper::writeString($out, $pk->presetId);
         CodecHelper::writeVec2($out, $pk->viewAngle);
         LE::writeFloat($out, $pk->distance);
-        Byte::writeUnsigned($out, $pk->targetMode->value);
-        Byte::writeUnsigned($out, $pk->actionType->value);
+        Byte::writeUnsigned($out, $pk->targetMode->toPacket());
+        Byte::writeUnsigned($out, $pk->actionType->toPacket());
         CodecHelper::writeBool($out, $pk->showDebugRender);
     }
 }

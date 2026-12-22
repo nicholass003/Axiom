@@ -20,7 +20,7 @@ class LegacyTelemetryEventCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : LegacyTelemetryEventPacket{
         $pk = new LegacyTelemetryEventPacket();
         $pk->actorUniqueId = CodecHelper::readActorUniqueId($in);
-        $pk->type = LegacyTelemetryEventType::safe(VarInt::readSignedInt($in));
+        $pk->type = LegacyTelemetryEventType::fromPacket(VarInt::readSignedInt($in));
         $pk->usePlayerId = CodecHelper::readBool($in);
         $pk->data = $codec->read(LegacyTelemetryData::class, $in);
         return $pk;
@@ -32,7 +32,7 @@ class LegacyTelemetryEventCodec implements Codec{
             throw new \LogicException("LegacyTelemetryEvent requires data");
         }
         CodecHelper::writeActorUniqueId($out, $pk->actorUniqueId);
-        VarInt::writeSignedInt($out, $pk->type->value);
+        VarInt::writeSignedInt($out, $pk->type->toPacket());
         CodecHelper::writeBool($out, $pk->usePlayerId);
         $codec->write(LegacyTelemetryData::class, $out, $pk->data);
     }

@@ -17,12 +17,12 @@ class SimpleEventCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : SimpleEventPacket{
         $pk = new SimpleEventPacket();
-        $pk->eventType = SimpleEventType::safe(LE::readUnsignedShort($in));
+        $pk->eventType = SimpleEventType::fromPacket(LE::readUnsignedShort($in));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof SimpleEventPacket);
-        LE::writeUnsignedShort($out, $pk->eventType->value);
+        LE::writeUnsignedShort($out, $pk->eventType->toPacket());
     }
 }

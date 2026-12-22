@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum PlayMode : int{
+    use PacketIntEnumTrait;
 
     case NORMAL = 0;
     case TEASER = 1;
@@ -26,8 +27,4 @@ enum PlayMode : int{
 
     /** @deprecated v859 */
     case EXIT_LEVEL_LIVING_ROOM = 8;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::NORMAL;
-    }
 }

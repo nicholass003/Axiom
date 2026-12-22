@@ -25,7 +25,7 @@ class DataStoreChangeSerializer implements SerializerInterface{
 		$property = CodecHelper::readString($in);
 		$updateCount = VarInt::readUnsignedInt($in);
 
-		$valueType = DataStoreValueType::safe(VarInt::readUnsignedInt($in));
+		$valueType = DataStoreValueType::fromPacket(VarInt::readUnsignedInt($in));
 		$data = match($valueType){
 			DataStoreValueType::DOUBLE => $codec->read(DoubleDataStoreValue::class, $in),
 			DataStoreValueType::BOOL => $codec->read(BoolDataStoreValue::class, $in),
@@ -43,7 +43,7 @@ class DataStoreChangeSerializer implements SerializerInterface{
 		CodecHelper::writeString($out, $data->property);
 		VarInt::writeUnsignedInt($out, $data->updateCount);
 
-		VarInt::writeUnsignedInt($out, $data->data->type->value);
+		VarInt::writeUnsignedInt($out, $data->data->type->toPacket());
 		$codec->write($data->data::class, $out, $data->data);
 	}
 }

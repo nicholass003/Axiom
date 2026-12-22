@@ -22,19 +22,14 @@ class InventoryTransactionDataSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : TransactionData{
-		$raw = VarInt::readUnsignedInt($in);
-		$type = InventoryTransactionType::safe($raw);
-		if($type === InventoryTransactionType::UNKNOWN){
-			throw new \RuntimeException("Unknown transaction type $raw");
-		}
+		$type = InventoryTransactionType::fromPacket(VarInt::readUnsignedInt($in));
 
 		return match($type){
 			InventoryTransactionType::NORMAL => $codec->read(NormalTransactionData::class, $in),
 			InventoryTransactionType::MISMATCH => $codec->read(MismatchTransactionData::class, $in),
 			InventoryTransactionType::USE_ITEM => $codec->read(UseItemTransactionData::class, $in),
 			InventoryTransactionType::USE_ITEM_ON_ENTITY => $codec->read(UseItemOnEntityTransactionData::class, $in),
-			InventoryTransactionType::RELEASE_ITEM => $codec->read(ReleaseItemTransactionData::class, $in),
-			InventoryTransactionType::UNKNOWN => throw new \RuntimeException("Unknown transaction type")
+			InventoryTransactionType::RELEASE_ITEM => $codec->read(ReleaseItemTransactionData::class, $in)
 		};
 	}
 
@@ -50,7 +45,7 @@ class InventoryTransactionDataSerializer implements SerializerInterface{
 			default => throw new \InvalidArgumentException("Unknown transaction data type")
 		};
 
-		VarInt::writeUnsignedInt($out, $type->value);
+		VarInt::writeUnsignedInt($out, $type->toPacket());
 
 		match(true){
 			$data instanceof NormalTransactionData => $codec->write(NormalTransactionData::class, $out, $data),

@@ -25,7 +25,7 @@ class StructureEditorDataSerializer implements SerializerInterface{
 			structureDataField: CodecHelper::readString($in),
 			includePlayers: CodecHelper::readBool($in),
 			showBoundingBox: CodecHelper::readBool($in),
-			structureBlockType: StructureBlockType::safe(VarInt::readSignedInt($in)),
+			structureBlockType: StructureBlockType::fromPacket(VarInt::readSignedInt($in)),
 			structureSettings: $codec->read(StructureSettings::class, $in),
 			structureRedstoneSaveMode: VarInt::readSignedInt($in)
 		);
@@ -39,7 +39,7 @@ class StructureEditorDataSerializer implements SerializerInterface{
 		CodecHelper::writeString($out, $data->structureDataField);
 		CodecHelper::writeBool($out, $data->includePlayers);
 		CodecHelper::writeBool($out, $data->showBoundingBox);
-		VarInt::writeSignedInt($out, $data->structureBlockType->value);
+		VarInt::writeSignedInt($out, $data->structureBlockType->toPacket());
 		$codec->write(StructureSettings::class, $out, $data->structureSettings);
 		VarInt::writeSignedInt($out, $data->structureRedstoneSaveMode);
 	}

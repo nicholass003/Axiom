@@ -19,7 +19,7 @@ class PositionTrackingDBServerBroadcastCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : PositionTrackingDBServerBroadcastPacket{
         $pk = new PositionTrackingDBServerBroadcastPacket();
-        $pk->action = PositionTrackingAction::safe(Byte::readUnsigned($in));
+        $pk->action = PositionTrackingAction::fromPacket(Byte::readUnsigned($in));
         $pk->trackingId = VarInt::readSignedInt($in);
         $pk->nbt = CodecHelper::readNbt($in);
         return $pk;
@@ -27,7 +27,7 @@ class PositionTrackingDBServerBroadcastCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof PositionTrackingDBServerBroadcastPacket);
-        Byte::writeUnsigned($out, $pk->action->value);
+        Byte::writeUnsigned($out, $pk->action->toPacket());
         VarInt::writeSignedInt($out, $pk->trackingId);
         CodecHelper::writeNbt($out, $pk->nbt);
     }

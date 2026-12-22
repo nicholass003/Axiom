@@ -19,7 +19,7 @@ class PlayerBlockActionDataSerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : PlayerBlockActionData{
 		$type = VarInt::readSignedInt($in);
-		return match(PlayerAction::safe($type)){
+		return match(PlayerAction::fromPacket($type)){
 			PlayerAction::STOP_BREAK => new PlayerBlockActionData(
 				type: $type,
 				position: null,

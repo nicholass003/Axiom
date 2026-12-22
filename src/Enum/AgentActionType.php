@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum AgentActionType : int{
+    use PacketIntEnumTrait;
 
     case NONE = 0;
     case ATTACK = 1;
@@ -25,8 +26,4 @@ enum AgentActionType : int{
     case TILL = 16;
     case TRANSFER_ITEM_TO = 17;
     case TURN = 18;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::NONE;
-    }
 }

@@ -40,8 +40,8 @@ class PlayerAuthInputDataSerializer implements SerializerInterface{
 			$flags = $flags->with($flag, true);
 		}
 
-		$inputMode = InputMode::safe(VarInt::readUnsignedInt($in));
-		$playMode = PlayMode::safe(VarInt::readUnsignedInt($in));
+		$inputMode = InputMode::fromPacket(VarInt::readUnsignedInt($in));
+		$playMode = PlayMode::fromPacket(VarInt::readUnsignedInt($in));
 		$interactionMode = VarInt::readSignedInt($in);
 		$interactRotation = CodecHelper::readVec2($in);
 		$tick = VarInt::readUnsignedLong($in);
@@ -114,8 +114,8 @@ class PlayerAuthInputDataSerializer implements SerializerInterface{
 		}
 		CodecHelper::writeList($out, $flagsArray, fn($out, $v) => VarInt::writeSignedInt($out, $v));
 
-		VarInt::writeUnsignedInt($out, $data->inputMode->value);
-		VarInt::writeUnsignedInt($out, $data->playMode->value);
+		VarInt::writeUnsignedInt($out, $data->inputMode->toPacket());
+		VarInt::writeUnsignedInt($out, $data->playMode->toPacket());
 		VarInt::writeSignedInt($out, $data->interactionMode);
 		CodecHelper::writeVec2($out, $data->interactRotation);
 		VarInt::writeUnsignedLong($out, $data->tick);

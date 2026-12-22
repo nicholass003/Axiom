@@ -28,7 +28,7 @@ class GameRulesChangedCodec implements Codec{
         for($i = 0; $i < $count; ++$i){
             $name = CodecHelper::readString($in);
             $isPlayerModifiable = CodecHelper::readBool($in);
-            $type = GameRuleType::safe(VarInt::readUnsignedInt($in));
+            $type = GameRuleType::fromPacket(VarInt::readUnsignedInt($in));
             $rules[$name] = match($type){
                 GameRuleType::NULL => new NullGameRule($isPlayerModifiable),
                 GameRuleType::BOOL => new BoolGameRule(CodecHelper::readBool($in), $isPlayerModifiable),
@@ -54,7 +54,7 @@ class GameRulesChangedCodec implements Codec{
                 $rule instanceof FloatGameRule => GameRuleType::FLOAT,
                 default => throw new \InvalidArgumentException("Unknown game rule class")
             };
-            VarInt::writeUnsignedInt($out, $type->value);
+            VarInt::writeUnsignedInt($out, $type->toPacket());
             match(true){
                 $rule instanceof NullGameRule => null,
                 $rule instanceof BoolGameRule => CodecHelper::writeBool($out, $rule->value),

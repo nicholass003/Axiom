@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum ItemStackResponseResult : int{
+    use PacketIntEnumTrait;
 
-    case UNKNOWN = -1;
     case OK = 0;
     case ERROR = 1;
     case INVALID_REQUEST_ACTION_TYPE = 2;
@@ -75,8 +75,4 @@ enum ItemStackResponseResult : int{
     case CANNOT_REMOVE_ITEM = 65;
     case CANNOT_CONSUME_ITEM = 66;
     case SCREEN_STACK_ERROR = 67;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

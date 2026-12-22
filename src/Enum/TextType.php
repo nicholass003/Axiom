@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum TextType : int{
+    use PacketIntEnumTrait;
 
-    case UNKNOWN = -1;
     case RAW = 0;
     case CHAT = 1;
     case TRANSLATION = 2;
@@ -19,8 +19,4 @@ enum TextType : int{
     case JSON_WHISPER = 9;
     case JSON = 10;
     case JSON_ANNOUNCEMENT = 11;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

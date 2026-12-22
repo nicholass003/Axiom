@@ -17,12 +17,12 @@ class PlayStatusCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : PlayStatusPacket{
         $pk = new PlayStatusPacket();
-        $pk->status = PlayStatusType::safe(BE::readUnsignedInt($in));
+        $pk->status = PlayStatusType::fromPacket(BE::readUnsignedInt($in));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof PlayStatusPacket);
-        BE::writeUnsignedInt($out, $pk->status->value);
+        BE::writeUnsignedInt($out, $pk->status->toPacket());
     }
 }

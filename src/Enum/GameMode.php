@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum GameMode : int{
+    use PacketIntEnumTrait;
 
     case UNKNOWN = -1;
     case SURVIVAL = 0;
@@ -14,8 +15,4 @@ enum GameMode : int{
     case CREATIVE_VIEWER = 4;
     case DEFAULT = 5;
     case SPECTATOR = 6;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

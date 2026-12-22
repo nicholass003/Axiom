@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum MetadataPropertyType : int{
+    use PacketIntEnumTrait;
 
-    case UNKNOWN = -1;
     case BYTE = 0;
     case SHORT = 1;
     case INT = 2;
@@ -16,8 +16,4 @@ enum MetadataPropertyType : int{
     case BLOCK_POS = 6;
     case LONG = 7;
     case VEC3 = 8;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

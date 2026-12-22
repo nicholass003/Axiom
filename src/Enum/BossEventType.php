@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum BossEventType : int{
+    use PacketIntEnumTrait;
 
-    case UNKNOWN = -1;
     case SHOW = 0;
     case REGISTER_PLAYER = 1;
     case HIDE = 2;
@@ -16,8 +16,4 @@ enum BossEventType : int{
     case PROPERTIES = 6;
     case TEXTURE = 7;
     case QUERY = 8;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

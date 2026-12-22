@@ -18,14 +18,14 @@ class UnlockedRecipesCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : UnlockedRecipesPacket{
         $pk = new UnlockedRecipesPacket();
-        $pk->type = UnlockedRecipesType::safe(LE::readUnsignedInt($in));
+        $pk->type = UnlockedRecipesType::fromPacket(LE::readUnsignedInt($in));
         $pk->recipes = CodecHelper::readList($in, fn($in) => CodecHelper::readString($in));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof UnlockedRecipesPacket);
-        LE::writeUnsignedInt($out, $pk->type->value);
+        LE::writeUnsignedInt($out, $pk->type->toPacket());
         CodecHelper::writeList($out, $pk->recipes, fn($out, $s) => CodecHelper::writeString($out, $s));
     }
 }

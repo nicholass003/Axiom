@@ -19,7 +19,7 @@ class BookEditCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : BookEditPacket{
         $pk = new BookEditPacket();
         $pk->inventorySlot = VarInt::readSignedInt($in);
-        $pk->type = BookEditType::safe(VarInt::readUnsignedInt($in));
+        $pk->type = BookEditType::fromPacket(VarInt::readUnsignedInt($in));
 
         switch($pk->type){
             case BookEditType::REPLACE_PAGE:
@@ -47,7 +47,7 @@ class BookEditCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof BookEditPacket);
         VarInt::writeSignedInt($out, $pk->inventorySlot);
-        VarInt::writeUnsignedInt($out, $pk->type->value);
+        VarInt::writeUnsignedInt($out, $pk->type->toPacket());
 
         switch($pk->type){
             case BookEditType::REPLACE_PAGE:

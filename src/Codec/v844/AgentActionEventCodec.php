@@ -19,7 +19,7 @@ class AgentActionEventCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : AgentActionEventPacket{
         $pk = new AgentActionEventPacket();
         $pk->requestId = CodecHelper::readString($in);
-        $pk->action = AgentActionType::safe(LE::readUnsignedInt($in));
+        $pk->action = AgentActionType::fromPacket(LE::readUnsignedInt($in));
         $pk->responseJson = CodecHelper::readString($in);
         return $pk;
     }
@@ -27,7 +27,7 @@ class AgentActionEventCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof AgentActionEventPacket);
         CodecHelper::writeString($out, $pk->requestId);
-        LE::writeUnsignedInt($out, $pk->action->value);
+        LE::writeUnsignedInt($out, $pk->action->toPacket());
         CodecHelper::writeString($out, $pk->responseJson);
     }
 }

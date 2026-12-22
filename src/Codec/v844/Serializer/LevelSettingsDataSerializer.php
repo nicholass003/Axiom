@@ -73,7 +73,7 @@ class LevelSettingsDataSerializer implements SerializerInterface{
 		for($i = 0; $i < $ruleCount; ++$i){
 			$name = CodecHelper::readString($in);
 			$isPlayerModifiable = CodecHelper::readBool($in);
-			$type = GameRuleType::safe(VarInt::readUnsignedInt($in));
+			$type = GameRuleType::fromPacket(VarInt::readUnsignedInt($in));
 			$gameRules[$name] = match($type){
 				GameRuleType::BOOL => $codec->get(BoolGameRule::class)->read($in, $codec, $isPlayerModifiable),
 				GameRuleType::INT => $codec->get(IntGameRule::class)->read($in, $codec, true, $isPlayerModifiable),
@@ -223,7 +223,7 @@ class LevelSettingsDataSerializer implements SerializerInterface{
 				$rule instanceof FloatGameRule => GameRuleType::FLOAT,
 				default => throw new \InvalidArgumentException("Unknown game rule class")
 			};
-			VarInt::writeUnsignedInt($out, $type->value);
+			VarInt::writeUnsignedInt($out, $type->toPacket());
 			match(true){
 				$rule instanceof BoolGameRule => $codec->write(BoolGameRule::class, $out, $rule),
 				$rule instanceof IntGameRule => $codec->get(IntGameRule::class)->write($out, $rule, $codec, true),

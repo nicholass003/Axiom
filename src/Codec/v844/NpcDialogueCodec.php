@@ -20,7 +20,7 @@ class NpcDialogueCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : NpcDialoguePacket{
         $pk = new NpcDialoguePacket();
         $pk->npcActorUniqueId = LE::readSignedLong($in);
-        $pk->actionType = NpcDialogueAction::safe(VarInt::readSignedInt($in));
+        $pk->actionType = NpcDialogueAction::fromPacket(VarInt::readSignedInt($in));
         $pk->dialogue = CodecHelper::readString($in);
         $pk->sceneName = CodecHelper::readString($in);
         $pk->npcName = CodecHelper::readString($in);
@@ -31,7 +31,7 @@ class NpcDialogueCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof NpcDialoguePacket);
         LE::writeSignedLong($out, $pk->npcActorUniqueId);
-        VarInt::writeSignedInt($out, $pk->actionType->value);
+        VarInt::writeSignedInt($out, $pk->actionType->toPacket());
         CodecHelper::writeString($out, $pk->dialogue);
         CodecHelper::writeString($out, $pk->sceneName);
         CodecHelper::writeString($out, $pk->npcName);

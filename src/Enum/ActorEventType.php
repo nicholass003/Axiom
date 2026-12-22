@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum ActorEventType : int{
+    use PacketIntEnumTrait;
 
     case UNKNOWN = 0;
     case JUMP = 1;
@@ -74,8 +75,4 @@ enum ActorEventType : int{
     case KINETIC_DAMAGE_DEALT = 80;
     /** @since v975 */
     case HURT_WITHOUT_RECEIVING_DAMAGE = 81;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

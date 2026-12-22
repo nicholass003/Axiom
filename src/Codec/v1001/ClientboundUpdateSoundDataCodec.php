@@ -19,13 +19,13 @@ class ClientboundUpdateSoundDataCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : Packet{
         $pk = new ClientboundUpdateSoundDataPacket();
         $pk->serverSoundHandle = LE::readUnsignedLong($in);
-        $pk->soundEvent = SoundEventType::safe(CodecHelper::readString($in));
+        $pk->soundEvent = SoundEventType::fromPacket(CodecHelper::readString($in));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ClientboundUpdateSoundDataPacket);
         LE::writeUnsignedLong($out, $pk->serverSoundHandle);
-        CodecHelper::writeString($out, $pk->soundEvent->value);
+        CodecHelper::writeString($out, $pk->soundEvent->toPacket());
     }
 }

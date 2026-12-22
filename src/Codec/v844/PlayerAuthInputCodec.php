@@ -33,8 +33,8 @@ class PlayerAuthInputCodec implements Codec{
         $moveZ = LE::readFloat($in);
         $headYaw = LE::readFloat($in);
         $flags = CodecHelper::readBitSet($in, PlayerAuthInputFlag::NUMBER_OF_FLAGS->value);
-        $inputMode = InputMode::safe(VarInt::readUnsignedInt($in));
-        $playMode = PlayMode::safe(VarInt::readUnsignedInt($in));
+        $inputMode = InputMode::fromPacket(VarInt::readUnsignedInt($in));
+        $playMode = PlayMode::fromPacket(VarInt::readUnsignedInt($in));
         $interactionMode = VarInt::readUnsignedInt($in);
         $interactRotation = CodecHelper::readVec2($in);
         $tick = VarInt::readUnsignedLong($in);
@@ -104,8 +104,8 @@ class PlayerAuthInputCodec implements Codec{
         LE::writeFloat($out, $d->moveVecZ);
         LE::writeFloat($out, $d->headYaw);
         CodecHelper::writeBitSet($out, $d->inputFlags);
-        VarInt::writeUnsignedInt($out, $d->inputMode->value);
-        VarInt::writeUnsignedInt($out, $d->playMode->value);
+        VarInt::writeUnsignedInt($out, $d->inputMode->toPacket());
+        VarInt::writeUnsignedInt($out, $d->playMode->toPacket());
         VarInt::writeUnsignedInt($out, $d->interactionMode);
         CodecHelper::writeVec2($out, $d->interactRotation);
         VarInt::writeUnsignedLong($out, $d->tick);

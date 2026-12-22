@@ -17,12 +17,12 @@ class ClientboundControlSchemeSetCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : ClientboundControlSchemeSetPacket{
         $pk = new ClientboundControlSchemeSetPacket();
-        $pk->scheme = ControlScheme::safe(Byte::readUnsigned($in));
+        $pk->scheme = ControlScheme::fromPacket(Byte::readUnsigned($in));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ClientboundControlSchemeSetPacket);
-        Byte::writeUnsigned($out, $pk->scheme->value);
+        Byte::writeUnsigned($out, $pk->scheme->toPacket());
     }
 }

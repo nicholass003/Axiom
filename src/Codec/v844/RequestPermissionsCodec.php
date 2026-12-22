@@ -19,7 +19,7 @@ class RequestPermissionsCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : RequestPermissionsPacket{
         $pk = new RequestPermissionsPacket();
         $pk->targetActorUniqueId = LE::readSignedLong($in);
-        $pk->playerPermission = PlayerPermissions::safe(VarInt::readSignedInt($in));
+        $pk->playerPermission = PlayerPermissions::fromPacket(VarInt::readSignedInt($in));
         $pk->customFlags = LE::readUnsignedShort($in);
         return $pk;
     }
@@ -27,7 +27,7 @@ class RequestPermissionsCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof RequestPermissionsPacket);
         LE::writeSignedLong($out, $pk->targetActorUniqueId);
-        VarInt::writeSignedInt($out, $pk->playerPermission->value);
+        VarInt::writeSignedInt($out, $pk->playerPermission->toPacket());
         LE::writeUnsignedShort($out, $pk->customFlags);
     }
 }

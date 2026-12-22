@@ -191,7 +191,7 @@ class CodecHelper{
         return new EntityLink(
             fromActorUniqueId: self::readActorUniqueId($in),
             toActorUniqueId: self::readActorUniqueId($in),
-            type: EntityLinkType::safe(Byte::readUnsigned($in)),
+            type: EntityLinkType::fromPacket(Byte::readUnsigned($in)),
             immediate: self::readBool($in),
             causedByRider: self::readBool($in),
             vehicleAngularVelocity: LE::readFloat($in)
@@ -201,7 +201,7 @@ class CodecHelper{
     public static function writeEntityLink(ByteBufferWriter $out, EntityLink $link) : void{
         self::writeActorUniqueId($out, $link->fromActorUniqueId);
         self::writeActorUniqueId($out, $link->toActorUniqueId);
-        Byte::writeUnsigned($out, $link->type->value);
+        Byte::writeUnsigned($out, $link->type->toPacket());
         self::writeBool($out, $link->immediate);
         self::writeBool($out, $link->causedByRider);
         LE::writeFloat($out, $link->vehicleAngularVelocity);

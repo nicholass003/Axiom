@@ -18,14 +18,14 @@ class PositionTrackingDBClientRequestCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : PositionTrackingDBClientRequestPacket{
         $pk = new PositionTrackingDBClientRequestPacket();
-        $pk->action = PositionTrackingClientAction::safe(Byte::readUnsigned($in));
+        $pk->action = PositionTrackingClientAction::fromPacket(Byte::readUnsigned($in));
         $pk->trackingId = VarInt::readSignedInt($in);
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof PositionTrackingDBClientRequestPacket);
-        Byte::writeUnsigned($out, $pk->action->value);
+        Byte::writeUnsigned($out, $pk->action->toPacket());
         VarInt::writeSignedInt($out, $pk->trackingId);
     }
 }

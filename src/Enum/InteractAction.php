@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum InteractAction : int{
+    use PacketIntEnumTrait;
 
     case UNKNOWN = 0;
     case INTERACT = 1;
@@ -13,8 +14,4 @@ enum InteractAction : int{
     case MOUSEOVER = 4;
     case NPC_OPEN = 5;
     case OPEN_INVENTORY = 6;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

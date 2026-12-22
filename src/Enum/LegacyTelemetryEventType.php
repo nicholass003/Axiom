@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum LegacyTelemetryEventType : int{
+    use PacketIntEnumTrait;
 
-    case UNKNOWN = -1;
     case ACHIEVEMENT_AWARDED = 0;
     case ENTITY_INTERACT = 1;
     case PORTAL_BUILT = 2;
@@ -39,8 +39,4 @@ enum LegacyTelemetryEventType : int{
     case SNEAK_CLOSE_TO_SCULK_SENSOR = 29;
     case CAREFUL_RESTORATION = 30;
     case ITEM_USED = 31;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

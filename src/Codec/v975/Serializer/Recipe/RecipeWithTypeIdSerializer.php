@@ -23,7 +23,7 @@ class RecipeWithTypeIdSerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : RecipeWithTypeId{
 		$raw = VarInt::readSignedInt($in);
-		$typeId = RecipeType::safe($raw);
+		$typeId = RecipeType::fromPacket($raw);
 
 		return match($typeId){
 			RecipeType::SHAPELESS,
@@ -41,7 +41,7 @@ class RecipeWithTypeIdSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof RecipeWithTypeId);
 
-		VarInt::writeSignedInt($out, $data->typeId->value);
+		VarInt::writeSignedInt($out, $data->typeId->toPacket());
 
 		if($data instanceof ShapelessRecipe){
 			$codec->write(ShapelessRecipe::class, $out, $data);

@@ -18,7 +18,7 @@ class PlayerLocationCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : PlayerLocationPacket{
         $pk = new PlayerLocationPacket();
-        $pk->type = PlayerLocationType::safe(LE::readUnsignedInt($in));
+        $pk->type = PlayerLocationType::fromPacket(LE::readUnsignedInt($in));
         $pk->actorUniqueId = CodecHelper::readActorUniqueId($in);
 
         if($pk->type === PlayerLocationType::COORDINATES){
@@ -30,7 +30,7 @@ class PlayerLocationCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof PlayerLocationPacket);
-        LE::writeUnsignedInt($out, $pk->type->value);
+        LE::writeUnsignedInt($out, $pk->type->toPacket());
         CodecHelper::writeActorUniqueId($out, $pk->actorUniqueId);
 
         if($pk->type === PlayerLocationType::COORDINATES){

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum WindowTypes : int{
+    use PacketIntEnumTrait;
 
     case NONE = -9;
     case INVENTORY = -1;
@@ -52,8 +53,4 @@ enum WindowTypes : int{
 
     /** @deprecated v2259 */
     public const RESERVED_CONTAINER_TYPE = self::DISC_PRESS;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::NONE;
-    }
 }

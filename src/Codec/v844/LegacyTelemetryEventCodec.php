@@ -21,7 +21,7 @@ class LegacyTelemetryEventCodec implements Codec{
         $pk = new LegacyTelemetryEventPacket();
         $pk->playerRuntimeId = CodecHelper::readActorRuntimeId($in);
         $pk->eventData = VarInt::readSignedInt($in);
-        $pk->type = LegacyTelemetryEventType::safe(Byte::readUnsigned($in));
+        $pk->type = LegacyTelemetryEventType::fromPacket(Byte::readUnsigned($in));
         return $pk;
     }
 
@@ -29,6 +29,6 @@ class LegacyTelemetryEventCodec implements Codec{
         assert($pk instanceof LegacyTelemetryEventPacket);
         CodecHelper::writeActorRuntimeId($out, $pk->playerRuntimeId);
         VarInt::writeSignedInt($out, $pk->eventData);
-        Byte::writeUnsigned($out, $pk->type->value);
+        Byte::writeUnsigned($out, $pk->type->toPacket());
     }
 }

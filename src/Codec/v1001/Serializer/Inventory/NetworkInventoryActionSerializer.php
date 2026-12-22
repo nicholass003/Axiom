@@ -20,11 +20,7 @@ class NetworkInventoryActionSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : NetworkInventoryAction{
-		$raw = VarInt::readUnsignedInt($in);
-		$sourceType = InventoryActionSourceType::safe($raw);
-		if($sourceType === InventoryActionSourceType::UNKNOWN){
-			throw new \RuntimeException("Unknown inventory action source type $raw");
-		}
+		$sourceType = InventoryActionSourceType::fromPacket(VarInt::readUnsignedInt($in));
 
 		$windowId = null;
 		$sourceFlags = null;
@@ -49,10 +45,7 @@ class NetworkInventoryActionSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof NetworkInventoryAction);
 
-		if($data->sourceType === InventoryActionSourceType::UNKNOWN){
-			throw new \InvalidArgumentException("Unknown inventory action source type");
-		}
-		VarInt::writeUnsignedInt($out, $data->sourceType->value);
+		VarInt::writeUnsignedInt($out, $data->sourceType->toPacket());
 
 		CodecHelper::writeBool($out, true);
 		if($data->sourceType === InventoryActionSourceType::CONTAINER || $data->sourceType === InventoryActionSourceType::TODO){

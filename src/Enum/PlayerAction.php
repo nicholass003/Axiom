@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum PlayerAction : int{
+    use PacketIntEnumTrait;
 
     case UNKNOWN = -1;
     case START_BREAK = 0;
@@ -52,8 +53,4 @@ enum PlayerAction : int{
     case START_USING_ITEM = 37;
     /** @since v2259 */
     case SWAP_OFFHAND = 38;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

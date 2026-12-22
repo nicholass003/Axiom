@@ -23,7 +23,7 @@ class ClientboundDataStoreCodec implements Codec{
 
         $count = VarInt::readUnsignedInt($in);
         for($i = 0; $i < $count; ++$i){
-            $type = DataStoreType::safe(VarInt::readUnsignedInt($in));
+            $type = DataStoreType::fromPacket(VarInt::readUnsignedInt($in));
             $pk->values[] = match($type){
                 DataStoreType::UPDATE => $codec->read(DataStoreUpdate::class, $in),
                 DataStoreType::CHANGE => $codec->read(DataStoreChange::class, $in),
@@ -40,7 +40,7 @@ class ClientboundDataStoreCodec implements Codec{
 
         VarInt::writeUnsignedInt($out, count($pk->values));
         foreach($pk->values as $value){
-            VarInt::writeUnsignedInt($out, $value->type->value);
+            VarInt::writeUnsignedInt($out, $value->type->toPacket());
             $codec->write($value::class, $out, $value);
         }
     }

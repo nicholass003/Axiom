@@ -20,7 +20,7 @@ class UpdateSoftEnumCodec implements Codec{
         $pk = new UpdateSoftEnumPacket();
         $pk->enumName = CodecHelper::readString($in);
         $pk->values = CodecHelper::readList($in, fn($i) => CodecHelper::readString($i));
-        $pk->type = UpdateSoftEnumType::safe(Byte::readUnsigned($in));
+        $pk->type = UpdateSoftEnumType::fromPacket(Byte::readUnsigned($in));
         return $pk;
     }
 
@@ -28,6 +28,6 @@ class UpdateSoftEnumCodec implements Codec{
         assert($pk instanceof UpdateSoftEnumPacket);
         CodecHelper::writeString($out, $pk->enumName);
         CodecHelper::writeList($out, $pk->values, fn($o, $v) => CodecHelper::writeString($o, $v));
-        Byte::writeUnsigned($out, $pk->type->value);
+        Byte::writeUnsigned($out, $pk->type->toPacket());
     }
 }

@@ -30,7 +30,7 @@ class GraphicsOverrideParameterCodec implements Codec{
         }
 
         $pk->biomeIdentifier = CodecHelper::readString($in);
-        $pk->parameterType = GraphicsOverrideParameterType::safe(Byte::readUnsigned($in));
+        $pk->parameterType = GraphicsOverrideParameterType::fromPacket(Byte::readUnsigned($in));
         $pk->reset = CodecHelper::readBool($in);
 
         return $pk;
@@ -46,7 +46,7 @@ class GraphicsOverrideParameterCodec implements Codec{
         }
 
         CodecHelper::writeString($out, $pk->biomeIdentifier);
-        Byte::writeUnsigned($out, $pk->parameterType->value);
+        Byte::writeUnsigned($out, $pk->parameterType->toPacket());
         CodecHelper::writeBool($out, $pk->reset);
     }
 }

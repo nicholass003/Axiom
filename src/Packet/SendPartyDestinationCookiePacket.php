@@ -14,6 +14,6 @@ class SendPartyDestinationCookiePacket implements Packet{
     public const RECIPIENT = PacketRecipient::SERVER;
 
     public string $cookie = '';
-    public PartyDestinationCookieIntent $intent = PartyDestinationCookieIntent::UNKNOWN;
+    public PartyDestinationCookieIntent $intent = PartyDestinationCookieIntent::NOTIFY;
     public string $destinationName = '';
 }

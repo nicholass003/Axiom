@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum ResourcePackType : int{
+    use PacketIntEnumTrait;
 
     case INVALID = 0;
     case ADDON = 1;
@@ -15,8 +16,4 @@ enum ResourcePackType : int{
     case RESOURCES = 6;
     case SKINS = 7;
     case WORLD_TEMPLATE = 8;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::INVALID;
-    }
 }

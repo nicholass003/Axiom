@@ -28,7 +28,7 @@ final class TextCodec implements Codec{
 
         $category = Byte::readUnsigned($in);
 
-        $pk->type = TextType::safe(Byte::readUnsigned($in));
+        $pk->type = TextType::fromPacket(Byte::readUnsigned($in));
 
         switch($pk->type){
             case TextType::CHAT:
@@ -100,7 +100,7 @@ final class TextCodec implements Codec{
 
         Byte::writeUnsigned($out, $category);
 
-        Byte::writeUnsigned($out, $pk->type->value);
+        Byte::writeUnsigned($out, $pk->type->toPacket());
 
         switch($pk->type){
             case TextType::CHAT:

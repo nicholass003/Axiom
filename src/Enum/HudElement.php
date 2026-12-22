@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum HudElement : int{
+    use PacketIntEnumTrait;
 
-    case UNKNOWN = -1;
     case PAPER_DOLL = 0;
     case ARMOR = 1;
     case TOOLTIPS = 2;
@@ -20,8 +20,4 @@ enum HudElement : int{
     case HORSE_HEALTH = 10;
     case STATUS_EFFECTS = 11;
     case ITEM_TEXT = 12;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }

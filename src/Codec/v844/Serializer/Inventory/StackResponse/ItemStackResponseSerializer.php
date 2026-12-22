@@ -20,7 +20,7 @@ class ItemStackResponseSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : ItemStackResponse{
-		$result = ItemStackResponseResult::safe(Byte::readUnsigned($in));
+		$result = ItemStackResponseResult::fromPacket(Byte::readUnsigned($in));
 		$requestId = VarInt::readSignedInt($in);
 		$containerInfos = [];
 		if($result === ItemStackResponseResult::OK){
@@ -32,7 +32,7 @@ class ItemStackResponseSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof ItemStackResponse);
 
-		Byte::writeUnsigned($out, $data->result->value);
+		Byte::writeUnsigned($out, $data->result->toPacket());
 		VarInt::writeSignedInt($out, $data->requestId);
 		if($data->result === ItemStackResponseResult::OK){
 			CodecHelper::writeList($out, $data->containerInfos ?? [], fn($o, $v) => $codec->write(ItemStackResponseContainerInfo::class, $o, $v));

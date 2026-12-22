@@ -21,16 +21,16 @@ class RequestAbilityCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : RequestAbilityPacket{
         $pk = new RequestAbilityPacket();
-        $pk->abilityId = RequestAbilityType::safe(VarInt::readSignedInt($in));
+        $pk->abilityId = RequestAbilityType::fromPacket(VarInt::readSignedInt($in));
 
-        $pk->valueType = $valueType = RequestAbilityValueType::safe(Byte::readUnsigned($in));
+        $pk->valueType = $valueType = RequestAbilityValueType::fromPacket(Byte::readUnsigned($in));
         $boolValue = CodecHelper::readBool($in);
         $floatValue = LE::readFloat($in);
 
         $pk->abilityValue = match($valueType){
             RequestAbilityValueType::BOOL => $boolValue,
             RequestAbilityValueType::FLOAT => $floatValue,
-            default => throw new \RuntimeException("Unknown ability value type $valueType")
+            default => throw new \RuntimeException("Unknown ability value type $valueType->name")
         };
 
         return $pk;
@@ -38,11 +38,11 @@ class RequestAbilityCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof RequestAbilityPacket);
-        VarInt::writeSignedInt($out, $pk->abilityId->value);
+        VarInt::writeSignedInt($out, $pk->abilityId->toPacket());
 
         [$valueType, $boolValue, $floatValue] = match($pk->valueType){
-            RequestAbilityValueType::BOOL => [$pk->valueType->value, $pk->abilityValue, 0.0],
-            RequestAbilityValueType::FLOAT => [$pk->valueType->value, false, $pk->abilityValue],
+            RequestAbilityValueType::BOOL => [$pk->valueType->toPacket(), $pk->abilityValue, 0.0],
+            RequestAbilityValueType::FLOAT => [$pk->valueType->toPacket(), false, $pk->abilityValue],
             default => throw new \LogicException("Ability value must be bool or float")
         };
         Byte::writeUnsigned($out, $valueType);

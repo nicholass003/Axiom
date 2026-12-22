@@ -18,7 +18,7 @@ class InteractCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : InteractPacket{
         $pk = new InteractPacket();
-        $pk->action = InteractAction::safe(Byte::readUnsigned($in));
+        $pk->action = InteractAction::fromPacket(Byte::readUnsigned($in));
         $pk->targetActorRuntimeId = CodecHelper::readActorRuntimeId($in);
         if($pk->action === InteractAction::MOUSEOVER || $pk->action === InteractAction::LEAVE_VEHICLE){
             $pk->position = CodecHelper::readVec3($in);
@@ -28,7 +28,7 @@ class InteractCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof InteractPacket);
-        Byte::writeUnsigned($out, $pk->action->value);
+        Byte::writeUnsigned($out, $pk->action->toPacket());
         CodecHelper::writeActorRuntimeId($out, $pk->targetActorRuntimeId);
         if($pk->action === InteractAction::MOUSEOVER || $pk->action === InteractAction::LEAVE_VEHICLE){
             CodecHelper::writeVec3($out, $pk->position);

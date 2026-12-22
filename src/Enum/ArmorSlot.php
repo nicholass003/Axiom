@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum ArmorSlot : int{
+    use PacketIntEnumTrait;
 
     case UNKNOWN = -1;
     case HEAD = 0;

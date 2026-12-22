@@ -20,7 +20,7 @@ class UpdateTradeCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : UpdateTradePacket{
         $pk = new UpdateTradePacket();
         $pk->windowId = Byte::readUnsigned($in);
-        $pk->windowType = WindowTypes::safe(Byte::readSigned($in));
+        $pk->windowType = WindowTypes::fromPacket(Byte::readSigned($in));
         $pk->windowSlotCount = VarInt::readSignedInt($in);
         $pk->tradeTier = VarInt::readSignedInt($in);
         $pk->traderActorUniqueId = CodecHelper::readActorUniqueId($in);
@@ -35,7 +35,7 @@ class UpdateTradeCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof UpdateTradePacket);
         Byte::writeUnsigned($out, $pk->windowId);
-        Byte::writeSigned($out, $pk->windowType->value);
+        Byte::writeSigned($out, $pk->windowType->toPacket());
         VarInt::writeSignedInt($out, $pk->windowSlotCount);
         VarInt::writeSignedInt($out, $pk->tradeTier);
         CodecHelper::writeActorUniqueId($out, $pk->traderActorUniqueId);

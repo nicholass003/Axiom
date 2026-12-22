@@ -19,7 +19,7 @@ class AnimateCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : AnimatePacket{
         $pk = new AnimatePacket();
-        $pk->action = AnimateAction::safe(Byte::readUnsigned($in));
+        $pk->action = AnimateAction::fromPacket(Byte::readUnsigned($in));
         $pk->actorRuntimeId = CodecHelper::readActorRuntimeId($in);
         $pk->data = LE::readFloat($in);
         $pk->swingSource = CodecHelper::readOptional($in, CodecHelper::readString(...));
@@ -28,7 +28,7 @@ class AnimateCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof AnimatePacket);
-        Byte::writeUnsigned($out, $pk->action->value);
+        Byte::writeUnsigned($out, $pk->action->toPacket());
         CodecHelper::writeActorRuntimeId($out, $pk->actorRuntimeId);
         LE::writeFloat($out, $pk->data);
         CodecHelper::writeOptional($out, $pk->swingSource, CodecHelper::writeString(...));

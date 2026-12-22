@@ -18,7 +18,7 @@ class SendPartyDestinationCookieCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : Packet{
         $pk = new SendPartyDestinationCookiePacket();
         $pk->cookie = CodecHelper::readString($in);
-        $pk->intent = PartyDestinationCookieIntent::safe(CodecHelper::readString($in));
+        $pk->intent = PartyDestinationCookieIntent::fromPacket(CodecHelper::readString($in));
         $pk->destinationName = CodecHelper::readString($in);
         return $pk;
     }
@@ -26,7 +26,7 @@ class SendPartyDestinationCookieCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof SendPartyDestinationCookiePacket);
         CodecHelper::writeString($out, $pk->cookie);
-        CodecHelper::writeString($out, $pk->intent->value);
+        CodecHelper::writeString($out, $pk->intent->toPacket());
         CodecHelper::writeString($out, $pk->destinationName);
     }
 }

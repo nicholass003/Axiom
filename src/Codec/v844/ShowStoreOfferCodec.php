@@ -19,13 +19,13 @@ class ShowStoreOfferCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : ShowStoreOfferPacket{
         $pk = new ShowStoreOfferPacket();
         $pk->offerId = CodecHelper::readString($in);
-        $pk->redirectType = ShowStoreOfferRedirectType::safe(Byte::readUnsigned($in));
+        $pk->redirectType = ShowStoreOfferRedirectType::fromPacket(Byte::readUnsigned($in));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ShowStoreOfferPacket);
         CodecHelper::writeString($out, $pk->offerId);
-        Byte::writeUnsigned($out, $pk->redirectType->value);
+        Byte::writeUnsigned($out, $pk->redirectType->toPacket());
     }
 }

@@ -18,8 +18,7 @@ class MapTrackedObjectSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : MapTrackedObject{
-		$rawType = LE::readUnsignedInt($in);
-		$type = MapTrackedObjectType::safe($rawType);
+		$type = MapTrackedObjectType::fromPacket(LE::readUnsignedInt($in));
 
 		return match($type){
 			MapTrackedObjectType::ENTITY => new MapTrackedObject(
@@ -29,15 +28,14 @@ class MapTrackedObjectSerializer implements SerializerInterface{
 			MapTrackedObjectType::BLOCK => new MapTrackedObject(
 				type: $type,
 				blockPosition: CodecHelper::readBlockPosition($in)
-			),
-			MapTrackedObjectType::UNKNOWN => throw new \RuntimeException("Unknown map object type $rawType")
+			)
 		};
 	}
 
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof MapTrackedObject);
 
-		LE::writeUnsignedInt($out, $data->type->value);
+		LE::writeUnsignedInt($out, $data->type->toPacket());
 		if($data->type === MapTrackedObjectType::ENTITY){
 			CodecHelper::writeActorUniqueId($out, $data->actorUniqueId ?? throw new \InvalidArgumentException("Entity tracked object requires actor unique ID"));
 		}elseif($data->type === MapTrackedObjectType::BLOCK){

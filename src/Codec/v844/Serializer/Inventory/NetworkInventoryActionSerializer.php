@@ -18,11 +18,7 @@ class NetworkInventoryActionSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : NetworkInventoryAction{
-		$raw = VarInt::readUnsignedInt($in);
-		$sourceType = InventoryActionSourceType::safe($raw);
-		if($sourceType === InventoryActionSourceType::UNKNOWN){
-			throw new \RuntimeException("Unknown inventory action source type $raw");
-		}
+		$sourceType = InventoryActionSourceType::fromPacket(VarInt::readUnsignedInt($in));
 
 		$windowId = null;
 		$sourceFlags = null;
@@ -31,8 +27,7 @@ class NetworkInventoryActionSerializer implements SerializerInterface{
 			InventoryActionSourceType::CONTAINER => $windowId = VarInt::readSignedInt($in),
 			InventoryActionSourceType::WORLD => $sourceFlags = VarInt::readUnsignedInt($in),
 			InventoryActionSourceType::CREATIVE => null,
-			InventoryActionSourceType::TODO => $windowId = VarInt::readSignedInt($in),
-			InventoryActionSourceType::UNKNOWN => throw new \RuntimeException("Unknown inventory action source type")
+			InventoryActionSourceType::TODO => $windowId = VarInt::readSignedInt($in)
 		};
 
 		return new NetworkInventoryAction(
@@ -48,17 +43,13 @@ class NetworkInventoryActionSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof NetworkInventoryAction);
 
-		if($data->sourceType === InventoryActionSourceType::UNKNOWN){
-			throw new \InvalidArgumentException("Unknown inventory action source type");
-		}
-		VarInt::writeUnsignedInt($out, $data->sourceType->value);
+		VarInt::writeUnsignedInt($out, $data->sourceType->toPacket());
 
 		match($data->sourceType){
 			InventoryActionSourceType::CONTAINER => VarInt::writeSignedInt($out, $data->windowId ?? throw new \InvalidArgumentException("Window ID required for source type " . $data->sourceType->name)),
 			InventoryActionSourceType::WORLD => VarInt::writeUnsignedInt($out, $data->sourceFlags ?? 0),
 			InventoryActionSourceType::CREATIVE => null,
-			InventoryActionSourceType::TODO => VarInt::writeSignedInt($out, $data->windowId ?? throw new \InvalidArgumentException("Window ID required for source type " . $data->sourceType->name)),
-			InventoryActionSourceType::UNKNOWN => throw new \InvalidArgumentException("Unknown inventory action source type")
+			InventoryActionSourceType::TODO => VarInt::writeSignedInt($out, $data->windowId ?? throw new \InvalidArgumentException("Window ID required for source type " . $data->sourceType->name))
 		};
 
 		VarInt::writeUnsignedInt($out, $data->inventorySlot);

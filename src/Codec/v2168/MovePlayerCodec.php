@@ -27,7 +27,7 @@ class MovePlayerCodec implements Codec{
         $pk->pitch = LE::readFloat($in);
         $pk->yaw = LE::readFloat($in);
         $pk->headYaw = LE::readFloat($in);
-        $pk->mode = MovePlayerMode::safe(Byte::readUnsigned($in));
+        $pk->mode = MovePlayerMode::fromPacket(Byte::readUnsigned($in));
         $pk->onGround = CodecHelper::readBool($in);
         $pk->ridingActorRuntimeId = CodecHelper::readActorRuntimeId($in);
 
@@ -50,7 +50,7 @@ class MovePlayerCodec implements Codec{
         LE::writeFloat($out, $pk->pitch);
         LE::writeFloat($out, $pk->yaw);
         LE::writeFloat($out, $pk->headYaw);
-        Byte::writeUnsigned($out, $pk->mode->value);
+        Byte::writeUnsigned($out, $pk->mode->toPacket());
         CodecHelper::writeBool($out, $pk->onGround);
         CodecHelper::writeActorRuntimeId($out, $pk->ridingActorRuntimeId);
 

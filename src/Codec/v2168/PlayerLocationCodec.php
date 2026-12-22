@@ -19,7 +19,7 @@ class PlayerLocationCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : PlayerLocationPacket{
         $pk = new PlayerLocationPacket();
         $pk->actorUniqueId = CodecHelper::readActorUniqueId($in);
-        $pk->type = PlayerLocationType::safe(VarInt::readUnsignedInt($in));
+        $pk->type = PlayerLocationType::fromPacket(VarInt::readUnsignedInt($in));
         $innerType = VarInt::readSignedInt($in);
         if($innerType !== $pk->type->value){
             throw new \RuntimeException("Unexpected inner type, expected {$pk->type->value}, got $innerType");
@@ -35,8 +35,8 @@ class PlayerLocationCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof PlayerLocationPacket);
         CodecHelper::writeActorUniqueId($out, $pk->actorUniqueId ?? 0);
-        VarInt::writeUnsignedInt($out, $pk->type->value);
-        VarInt::writeSignedInt($out, $pk->type->value);
+        VarInt::writeUnsignedInt($out, $pk->type->toPacket());
+        VarInt::writeSignedInt($out, $pk->type->toPacket());
 
         if($pk->type === PlayerLocationType::COORDINATES){
             if($pk->position === null){

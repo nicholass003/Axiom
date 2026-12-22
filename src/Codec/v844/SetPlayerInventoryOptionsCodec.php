@@ -20,20 +20,20 @@ class SetPlayerInventoryOptionsCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : SetPlayerInventoryOptionsPacket{
         $pk = new SetPlayerInventoryOptionsPacket();
-        $pk->leftTab = InventoryLeftTab::safe(VarInt::readSignedInt($in));
-        $pk->rightTab = InventoryRightTab::safe(VarInt::readSignedInt($in));
+        $pk->leftTab = InventoryLeftTab::fromPacket(VarInt::readSignedInt($in));
+        $pk->rightTab = InventoryRightTab::fromPacket(VarInt::readSignedInt($in));
         $pk->filtering = CodecHelper::readBool($in);
-        $pk->inventoryLayout = InventoryLayout::safe(VarInt::readSignedInt($in));
-        $pk->craftingLayout = InventoryLayout::safe(VarInt::readSignedInt($in));
+        $pk->inventoryLayout = InventoryLayout::fromPacket(VarInt::readSignedInt($in));
+        $pk->craftingLayout = InventoryLayout::fromPacket(VarInt::readSignedInt($in));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof SetPlayerInventoryOptionsPacket);
-        VarInt::writeSignedInt($out, $pk->leftTab->value);
-        VarInt::writeSignedInt($out, $pk->rightTab->value);
+        VarInt::writeSignedInt($out, $pk->leftTab->toPacket());
+        VarInt::writeSignedInt($out, $pk->rightTab->toPacket());
         CodecHelper::writeBool($out, $pk->filtering);
-        VarInt::writeSignedInt($out, $pk->inventoryLayout->value);
-        VarInt::writeSignedInt($out, $pk->craftingLayout->value);
+        VarInt::writeSignedInt($out, $pk->inventoryLayout->toPacket());
+        VarInt::writeSignedInt($out, $pk->craftingLayout->toPacket());
     }
 }

@@ -20,7 +20,7 @@ class TextCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : TextPacket{
         $pk = new TextPacket();
-        $pk->type = TextType::safe(Byte::readUnsigned($in));
+        $pk->type = TextType::fromPacket(Byte::readUnsigned($in));
         $pk->needsTranslation = CodecHelper::readBool($in);
         switch($pk->type){
             case TextType::CHAT:
@@ -53,7 +53,7 @@ class TextCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof TextPacket);
-        Byte::writeUnsigned($out, $pk->type->value);
+        Byte::writeUnsigned($out, $pk->type->toPacket());
         CodecHelper::writeBool($out, $pk->needsTranslation);
         switch($pk->type){
             case TextType::CHAT:

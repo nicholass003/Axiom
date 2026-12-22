@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum RecipeType : int{
+    use PacketIntEnumTrait;
 
-    case UNKNOWN = -1;
     case SHAPELESS = 0;
     case SHAPED = 1;
     case FURNACE = 2;
@@ -17,8 +17,4 @@ enum RecipeType : int{
     case SHAPED_CHEMISTRY = 7;
     case SMITHING_TRANSFORM = 8;
     case SMITHING_TRIM = 9;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
 }
