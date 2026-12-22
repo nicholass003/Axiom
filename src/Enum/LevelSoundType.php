@@ -162,6 +162,8 @@ enum LevelSoundType : string{
     case IMITATE_EVOCATION_ILLAGER = "imitate.evocation_illager";
     case IMITATE_GHAST = "imitate.ghast";
     case IMITATE_HUSK = "imitate.husk";
+    /** @deprecated v712 */
+    case IMITATE_ILLUSION_ILLAGER = "imitate.illusion_illager";
     case IMITATE_MAGMA_CUBE = "imitate.magma_cube";
     case IMITATE_POLAR_BEAR = "imitate.polar_bear";
     case IMITATE_SHULKER = "imitate.shulker";
@@ -649,7 +651,7 @@ enum LevelSoundType : string{
     case UNKNOWN = "unknown";
 
     // unassigned ordinals: first => count
-    private const ORDINAL_GAPS = [155 => 1, 378 => 1, 391 => 35, 441 => 1, 522 => 1, 535 => 1];
+    private const ORDINAL_GAPS = [378 => 1, 391 => 35, 441 => 1, 522 => 1, 535 => 1];
 
     public static function safe(string $value) : self{
         return self::tryFrom(strtolower($value)) ?? self::UNKNOWN;
