@@ -105,6 +105,12 @@ enum GraphicsOverrideParameterType : int{
     case AMBIENT_COLOR = 47;
     /** @since v944 */
     case AMBIENT_ILLUMINANCE = 48;
+    /** @since v975 */
+    case EMISSIVE_DESATURATION = 49;
+    /** @since v975 */
+    case SKY_INTENSITY = 50;
+    /** @since v975 */
+    case ORBITAL_OFFSET_DEGREES = 51;
 
     public static function safe(int $value) : self{
         return self::tryFrom($value) ?? self::UNKNOWN;
