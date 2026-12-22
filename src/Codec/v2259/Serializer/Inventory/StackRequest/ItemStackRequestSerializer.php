@@ -9,8 +9,8 @@ use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\BeaconPaymentStackRequestAction;
-use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\CraftingConsumeInputStackRequestAction;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\CraftDiscPressStackRequestAction;
+use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\CraftingConsumeInputStackRequestAction;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\CraftingCreateSpecificResultStackRequestAction;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\CraftRecipeAutoStackRequestAction;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\CraftRecipeOptionalStackRequestAction;
@@ -38,29 +38,6 @@ use pmmp\encoding\VarInt;
 class ItemStackRequestSerializer implements SerializerInterface{
 	use StatelessForkable;
 
-	/** @since v2225 wire id 18 is the disc press action, the two deprecated actions follow it */
-	private const WIRE_DISC_PRESS = 18;
-	private const WIRE_NON_IMPLEMENTED = 19;
-	private const WIRE_RESULTS = 20;
-
-	private static function typeFromWire(int $wire) : ItemStackRequestActionType{
-		return match($wire){
-			self::WIRE_DISC_PRESS => ItemStackRequestActionType::CRAFTING_DISC_PRESS,
-			self::WIRE_NON_IMPLEMENTED => ItemStackRequestActionType::CRAFTING_NON_IMPLEMENTED_DEPRECATED_ASK_TY_LAING,
-			self::WIRE_RESULTS => ItemStackRequestActionType::CRAFTING_RESULTS_DEPRECATED_ASK_TY_LAING,
-			default => ItemStackRequestActionType::safe($wire)
-		};
-	}
-
-	private static function wireFromType(ItemStackRequestActionType $type) : int{
-		return match($type){
-			ItemStackRequestActionType::CRAFTING_DISC_PRESS => self::WIRE_DISC_PRESS,
-			ItemStackRequestActionType::CRAFTING_NON_IMPLEMENTED_DEPRECATED_ASK_TY_LAING => self::WIRE_NON_IMPLEMENTED,
-			ItemStackRequestActionType::CRAFTING_RESULTS_DEPRECATED_ASK_TY_LAING => self::WIRE_RESULTS,
-			default => $type->value
-		};
-	}
-
     public function read(ByteBufferReader $in, CodecType $codec) : ItemStackRequest{
         $requestId = VarInt::readSignedInt($in);
 
@@ -70,7 +47,12 @@ class ItemStackRequestSerializer implements SerializerInterface{
         for($i = 0; $i < $size; $i++){
             VarInt::readUnsignedInt($in); // outer type id, implied by the inner one
             $rawType = Byte::readUnsigned($in);
-            $type = self::typeFromWire($rawType);
+            $type = match($rawType){
+                18 => ItemStackRequestActionType::CRAFTING_DISC_PRESS,
+                19 => ItemStackRequestActionType::CRAFTING_NON_IMPLEMENTED_DEPRECATED_ASK_TY_LAING,
+                20 => ItemStackRequestActionType::CRAFTING_RESULTS_DEPRECATED_ASK_TY_LAING,
+                default => ItemStackRequestActionType::safe($rawType)
+            };
             $actions[] = match($type){
                 ItemStackRequestActionType::TAKE => $codec->read(TakeStackRequestAction::class, $in),
                 ItemStackRequestActionType::PLACE => $codec->read(PlaceStackRequestAction::class, $in),
@@ -109,7 +91,12 @@ class ItemStackRequestSerializer implements SerializerInterface{
         VarInt::writeUnsignedInt($out, count($data->actions));
 
         foreach($data->actions as $action){
-            $wire = self::wireFromType($action->type);
+            $wire = match($action->type){
+                ItemStackRequestActionType::CRAFTING_DISC_PRESS => 18,
+                ItemStackRequestActionType::CRAFTING_NON_IMPLEMENTED_DEPRECATED_ASK_TY_LAING => 19,
+                ItemStackRequestActionType::CRAFTING_RESULTS_DEPRECATED_ASK_TY_LAING => 20,
+                default => $action->type->value
+            };
             // outer ids skip the two removed legacy actions (7 and 8)
             VarInt::writeUnsignedInt($out, $wire < 7 ? $wire : $wire - 2);
             Byte::writeUnsigned($out, $wire);

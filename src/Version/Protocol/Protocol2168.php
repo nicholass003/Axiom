@@ -23,9 +23,9 @@ use Nicholass003\Axiom\Codec\v2168\MovePlayerCodec;
 use Nicholass003\Axiom\Codec\v2168\PlayerAuthInputCodec;
 use Nicholass003\Axiom\Codec\v2168\PlayerListCodec;
 use Nicholass003\Axiom\Codec\v2168\PlayerLocationCodec;
-use Nicholass003\Axiom\Codec\v2168\PlaySoundCodec;
 use Nicholass003\Axiom\Codec\v2168\PlayerSkinCodec;
 use Nicholass003\Axiom\Codec\v2168\PlayerUpdateEntityOverridesCodec;
+use Nicholass003\Axiom\Codec\v2168\PlaySoundCodec;
 use Nicholass003\Axiom\Codec\v2168\ResourcePackClientResponseCodec;
 use Nicholass003\Axiom\Codec\v2168\ResourcePacksInfoCodec;
 use Nicholass003\Axiom\Codec\v2168\Serializer\AttributeSerializer;
@@ -46,6 +46,7 @@ use Nicholass003\Axiom\Codec\v2168\Serializer\Inventory\StackRequest\GrindstoneS
 use Nicholass003\Axiom\Codec\v2168\Serializer\Inventory\StackRequest\ItemStackRequestSerializer;
 use Nicholass003\Axiom\Codec\v2168\Serializer\Inventory\StackRequest\ItemStackRequestSlotInfoSerializer;
 use Nicholass003\Axiom\Codec\v2168\Serializer\Inventory\StackRequest\MineBlockStackRequestActionSerializer;
+use Nicholass003\Axiom\Codec\v2168\Serializer\Inventory\StackRequest\StackRequestItemDescriptorSerializer;
 use Nicholass003\Axiom\Codec\v2168\Serializer\Inventory\StackResponse\ItemStackResponseSerializer;
 use Nicholass003\Axiom\Codec\v2168\Serializer\Inventory\StackResponse\ItemStackResponseSlotInfoSerializer;
 use Nicholass003\Axiom\Codec\v2168\Serializer\Inventory\UseItemOnEntityTransactionDataSerializer;
@@ -118,6 +119,7 @@ use Nicholass003\Axiom\Data\Type\MovePlayerTeleportData;
 use Nicholass003\Axiom\Data\Type\PlayerBlockActionData;
 use Nicholass003\Axiom\Data\Type\PlayerListEntry;
 use Nicholass003\Axiom\Data\Type\PresenceConfig;
+use Nicholass003\Axiom\Data\Type\Recipe\ItemDescriptor;
 use Nicholass003\Axiom\Data\Type\Recipe\MolangItemDescriptor;
 use Nicholass003\Axiom\Data\Type\Recipe\RecipeIngredient;
 use Nicholass003\Axiom\Data\Type\Recipe\RecipeUnlockingRequirement;
@@ -155,9 +157,9 @@ use Nicholass003\Axiom\Packet\MovePlayerPacket;
 use Nicholass003\Axiom\Packet\PlayerAuthInputPacket;
 use Nicholass003\Axiom\Packet\PlayerListPacket;
 use Nicholass003\Axiom\Packet\PlayerLocationPacket;
-use Nicholass003\Axiom\Packet\PlaySoundPacket;
 use Nicholass003\Axiom\Packet\PlayerSkinPacket;
 use Nicholass003\Axiom\Packet\PlayerUpdateEntityOverridesPacket;
+use Nicholass003\Axiom\Packet\PlaySoundPacket;
 use Nicholass003\Axiom\Packet\ResourcePackClientResponsePacket;
 use Nicholass003\Axiom\Packet\ResourcePacksInfoPacket;
 use Nicholass003\Axiom\Packet\ServerboundDiagnosticsPacket;
@@ -225,6 +227,7 @@ class Protocol2168 implements ProtocolInterface{
         $codec->override(MolangItemDescriptor::class, new MolangItemDescriptorSerializer());
         $codec->override(TagItemDescriptor::class, new TagItemDescriptorSerializer());
         $codec->override(StringIdMetaItemDescriptor::class, new StringIdMetaItemDescriptorSerializer());
+        $codec->register(ItemDescriptor::class, new StackRequestItemDescriptorSerializer());
         return $codec;
     }
 

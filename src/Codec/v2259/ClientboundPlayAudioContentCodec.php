@@ -19,7 +19,13 @@ class ClientboundPlayAudioContentCodec implements Codec{
         $pk = new ClientboundPlayAudioContentPacket();
         $pk->sharedMetadata = CodecHelper::readString($in);
         $pk->playbackContent = CodecHelper::readString($in);
-        $pk->playbackType = self::typeFromName(CodecHelper::readString($in));
+        $name = CodecHelper::readString($in);
+        $pk->playbackType = match($name){
+            "music" => AudioContentPlaybackType::MUSIC,
+            "sound" => AudioContentPlaybackType::SOUND,
+            "concurrentmusic" => AudioContentPlaybackType::CONCURRENT_MUSIC,
+            default => throw new \RuntimeException("Unknown audio content playback type $name")
+        };
         $pk->playSound = (new PlaySoundCodec())->decode($in, $codec);
         return $pk;
     }
@@ -28,24 +34,11 @@ class ClientboundPlayAudioContentCodec implements Codec{
         assert($pk instanceof ClientboundPlayAudioContentPacket);
         CodecHelper::writeString($out, $pk->sharedMetadata);
         CodecHelper::writeString($out, $pk->playbackContent);
-        CodecHelper::writeString($out, self::nameFromType($pk->playbackType));
-        (new PlaySoundCodec())->encode($out, $pk->playSound, $codec);
-    }
-
-    private static function typeFromName(string $name) : AudioContentPlaybackType{
-        return match($name){
-            "music" => AudioContentPlaybackType::MUSIC,
-            "sound" => AudioContentPlaybackType::SOUND,
-            "concurrentmusic" => AudioContentPlaybackType::CONCURRENT_MUSIC,
-            default => throw new \RuntimeException("Unknown audio content playback type $name")
-        };
-    }
-
-    private static function nameFromType(AudioContentPlaybackType $type) : string{
-        return match($type){
+        CodecHelper::writeString($out, match($pk->playbackType){
             AudioContentPlaybackType::MUSIC => "music",
             AudioContentPlaybackType::SOUND => "sound",
             AudioContentPlaybackType::CONCURRENT_MUSIC => "concurrentmusic"
-        };
+        });
+        (new PlaySoundCodec())->encode($out, $pk->playSound, $codec);
     }
 }

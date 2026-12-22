@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Codec\v2168\Serializer\Inventory\StackRequest;
 
 use Nicholass003\Axiom\Codec\CodecHelper;
+use Nicholass003\Axiom\Codec\CodecType;
+use Nicholass003\Axiom\Codec\SerializerInterface;
+use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Recipe\ItemDescriptor;
 use Nicholass003\Axiom\Data\Type\Recipe\MolangItemDescriptor;
 use Nicholass003\Axiom\Data\Type\Recipe\StringIdMetaItemDescriptor;
@@ -16,13 +19,10 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 use pmmp\encoding\VarInt;
 
-/**
- * Item descriptor layout of stack request actions since protocol 2168. It differs from the one used by recipes in
- * CraftingDataPacket, so it cannot go through the registered descriptor serializers.
- */
-trait StackRequestItemDescriptorTrait{
+class StackRequestItemDescriptorSerializer implements SerializerInterface{
+	use StatelessForkable;
 
-	private static function readDescriptor(ByteBufferReader $in) : ?ItemDescriptor{
+	public function read(ByteBufferReader $in, CodecType $codec) : ?ItemDescriptor{
 		$outer = VarInt::readUnsignedInt($in);
 		$inner = Byte::readUnsigned($in);
 		if($outer !== $inner){
@@ -46,28 +46,27 @@ trait StackRequestItemDescriptorTrait{
 		};
 	}
 
-	/**
-	 * Descriptors that only exist before protocol 2168 (numeric id, complex alias) have no string identifier to send,
-	 * so they are written as empty.
-	 */
-	private static function writeDescriptor(ByteBufferWriter $out, ?ItemDescriptor $descriptor) : void{
+	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
+		assert($data === null || $data instanceof ItemDescriptor);
+
+		// numeric id and complex alias descriptors only exist before v2168, they are written as empty
 		$type = match(true){
-			$descriptor instanceof StringIdMetaItemDescriptor => ItemDescriptorType::STRING_ID_META,
-			$descriptor instanceof MolangItemDescriptor => ItemDescriptorType::MOLANG,
-			$descriptor instanceof TagItemDescriptor => ItemDescriptorType::TAG,
+			$data instanceof StringIdMetaItemDescriptor => ItemDescriptorType::STRING_ID_META,
+			$data instanceof MolangItemDescriptor => ItemDescriptorType::MOLANG,
+			$data instanceof TagItemDescriptor => ItemDescriptorType::TAG,
 			default => ItemDescriptorType::EMPTY
 		};
 		VarInt::writeUnsignedInt($out, $type->toOrdinal());
 		Byte::writeUnsigned($out, $type->toOrdinal());
 
-		if($descriptor instanceof StringIdMetaItemDescriptor){
-			CodecHelper::writeString($out, $descriptor->id);
-			VarInt::writeSignedInt($out, $descriptor->meta);
-		}elseif($descriptor instanceof MolangItemDescriptor){
-			CodecHelper::writeString($out, $descriptor->molangExpression);
-			LE::writeUnsignedShort($out, $descriptor->molangVersion);
-		}elseif($descriptor instanceof TagItemDescriptor){
-			CodecHelper::writeString($out, $descriptor->tag);
+		if($data instanceof StringIdMetaItemDescriptor){
+			CodecHelper::writeString($out, $data->id);
+			VarInt::writeSignedInt($out, $data->meta);
+		}elseif($data instanceof MolangItemDescriptor){
+			CodecHelper::writeString($out, $data->molangExpression);
+			LE::writeUnsignedShort($out, $data->molangVersion);
+		}elseif($data instanceof TagItemDescriptor){
+			CodecHelper::writeString($out, $data->tag);
 		}
 	}
 }

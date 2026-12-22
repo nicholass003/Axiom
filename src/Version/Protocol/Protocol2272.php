@@ -12,16 +12,18 @@ use Nicholass003\Axiom\Codec\v2272\ClientboundShiftCollectionsCodec;
 use Nicholass003\Axiom\Codec\v2272\ClientboundTextureShiftCodec;
 use Nicholass003\Axiom\Codec\v2272\Serializer\Attribute\AttributeValueAtmosphereSerializer;
 use Nicholass003\Axiom\Codec\v2272\Serializer\Attribute\AttributeValueLightingSerializer;
-use Nicholass003\Axiom\Codec\v2272\Serializer\AttributeEnvironmentSerializer;
+use Nicholass003\Axiom\Codec\v2272\Serializer\Attribute\AttributeValueSerializer;
+use Nicholass003\Axiom\Codec\v2272\Serializer\ColorRgbSerializer;
 use Nicholass003\Axiom\Codec\v2272\Serializer\ManagedChatJoinInfoSerializer;
 use Nicholass003\Axiom\Codec\v2272\Serializer\RemotePack\RemotePackDropdownOptionSerializer;
 use Nicholass003\Axiom\Codec\v2272\Serializer\RemotePack\RemotePackSettingSerializer;
 use Nicholass003\Axiom\Codec\v2272\Serializer\RemotePack\RemotePackSettingsLocalizationSerializer;
 use Nicholass003\Axiom\Codec\v2272\Serializer\RemotePack\RemotePackSettingsPackSerializer;
 use Nicholass003\Axiom\Codec\v2272\Serializer\ShiftCollectionSerializer;
-use Nicholass003\Axiom\Data\Type\AttributeEnvironment;
+use Nicholass003\Axiom\Data\Type\AttributeValue;
 use Nicholass003\Axiom\Data\Type\AttributeValueAtmosphere;
 use Nicholass003\Axiom\Data\Type\AttributeValueLighting;
+use Nicholass003\Axiom\Data\Type\ColorRgb;
 use Nicholass003\Axiom\Data\Type\ManagedChatJoinInfo;
 use Nicholass003\Axiom\Data\Type\RemotePack\RemotePackDropdownOption;
 use Nicholass003\Axiom\Data\Type\RemotePack\RemotePackSetting;
@@ -43,7 +45,6 @@ class Protocol2272 implements ProtocolInterface{
 
     public static function buildCodecType() : CodecType{
         $codec = Protocol2259::buildCodecType()->fork();
-        $codec->override(AttributeEnvironment::class, new AttributeEnvironmentSerializer());
         $codec->override(ManagedChatJoinInfo::class, new ManagedChatJoinInfoSerializer());
         $codec->register(AttributeValueLighting::class, new AttributeValueLightingSerializer());
         $codec->register(AttributeValueAtmosphere::class, new AttributeValueAtmosphereSerializer());
@@ -52,6 +53,8 @@ class Protocol2272 implements ProtocolInterface{
         $codec->register(RemotePackSetting::class, new RemotePackSettingSerializer());
         $codec->register(RemotePackSettingsLocalization::class, new RemotePackSettingsLocalizationSerializer());
         $codec->register(RemotePackSettingsPack::class, new RemotePackSettingsPackSerializer());
+        $codec->override(AttributeValue::class, new AttributeValueSerializer());
+        $codec->register(ColorRgb::class, new ColorRgbSerializer());
         return $codec;
     }
 

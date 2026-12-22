@@ -12,12 +12,12 @@ use Nicholass003\Axiom\Codec\v2259\ClientboundOnlineMusicPlaybackResponseCodec;
 use Nicholass003\Axiom\Codec\v2259\ClientboundPlayAudioContentCodec;
 use Nicholass003\Axiom\Codec\v2259\CommandBlockUpdateCodec;
 use Nicholass003\Axiom\Codec\v2259\NetworkSettingsCodec;
-use Nicholass003\Axiom\Codec\v2259\PlaySoundCodec;
 use Nicholass003\Axiom\Codec\v2259\PlayerToggleArmorVisibilityRequestCodec;
+use Nicholass003\Axiom\Codec\v2259\PlaySoundCodec;
 use Nicholass003\Axiom\Codec\v2259\ResourcePackStackCodec;
 use Nicholass003\Axiom\Codec\v2259\Serializer\Attribute\AttributeValueFloatSerializer;
+use Nicholass003\Axiom\Codec\v2259\Serializer\Attribute\AttributeValueSerializer;
 use Nicholass003\Axiom\Codec\v2259\Serializer\Attribute\AttributeValueStringSerializer;
-use Nicholass003\Axiom\Codec\v2259\Serializer\AttributeEnvironmentSerializer;
 use Nicholass003\Axiom\Codec\v2259\Serializer\Chat\ChatFormattingSerializer;
 use Nicholass003\Axiom\Codec\v2259\Serializer\Chat\SignedChatSerializer;
 use Nicholass003\Axiom\Codec\v2259\Serializer\Command\CommandOutputMessageSerializer;
@@ -37,7 +37,7 @@ use Nicholass003\Axiom\Codec\v2259\TextCodec;
 use Nicholass003\Axiom\Codec\v2259\TransferCodec;
 use Nicholass003\Axiom\Codec\v2259\VirtualContainerCloseCodec;
 use Nicholass003\Axiom\Codec\v2259\VirtualContainerOpenCodec;
-use Nicholass003\Axiom\Data\Type\AttributeEnvironment;
+use Nicholass003\Axiom\Data\Type\AttributeValue;
 use Nicholass003\Axiom\Data\Type\AttributeValueFloat;
 use Nicholass003\Axiom\Data\Type\AttributeValueString;
 use Nicholass003\Axiom\Data\Type\Chat\ChatFormatting;
@@ -60,8 +60,8 @@ use Nicholass003\Axiom\Packet\ClientboundPlayAudioContentPacket;
 use Nicholass003\Axiom\Packet\CommandBlockUpdatePacket;
 use Nicholass003\Axiom\Packet\NetworkSettingsPacket;
 use Nicholass003\Axiom\Packet\PacketIds;
-use Nicholass003\Axiom\Packet\PlaySoundPacket;
 use Nicholass003\Axiom\Packet\PlayerToggleArmorVisibilityRequestPacket;
+use Nicholass003\Axiom\Packet\PlaySoundPacket;
 use Nicholass003\Axiom\Packet\ResourcePackStackPacket;
 use Nicholass003\Axiom\Packet\ServerboundRequestOnlineMusicPlaybackPacket;
 use Nicholass003\Axiom\Packet\StructureBlockUpdatePacket;
@@ -79,7 +79,6 @@ class Protocol2259 implements ProtocolInterface{
 
     public static function buildCodecType() : CodecType{
         $codec = Protocol2225::buildCodecType()->fork();
-        $codec->override(AttributeEnvironment::class, new AttributeEnvironmentSerializer());
         $codec->override(AttributeValueFloat::class, new AttributeValueFloatSerializer());
         $codec->override(PassengerOfBlockData::class, new PassengerOfBlockDataSerializer());
         $codec->override(ServerJoinInformation::class, new ServerJoinInformationSerializer());
@@ -95,6 +94,7 @@ class Protocol2259 implements ProtocolInterface{
         $codec->register(SignedChat::class, new SignedChatSerializer());
         $codec->register(ChatFormatting::class, new ChatFormattingSerializer());
         $codec->register(MusicPlaybackFailureEntry::class, new MusicPlaybackFailureEntrySerializer());
+        $codec->override(AttributeValue::class, new AttributeValueSerializer());
         return $codec;
     }
 

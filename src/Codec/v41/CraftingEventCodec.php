@@ -30,8 +30,22 @@ class CraftingEventCodec implements Codec{
         $pk->windowId = Binary::readByte($in);
         $pk->type = Binary::readInt($in);
         $pk->id = Binary::readUUID($in);
-        $pk->input = $this->readItems($in, $codec);
-        $pk->output = $this->readItems($in, $codec);
+        $lists = [];
+        for($list = 0; $list < 2; ++$list){
+            $count = Binary::readInt($in);
+            if($count < 0){
+                throw new DataDecodeException("Negative item count");
+            }
+            $items = [];
+            for($i = 0; $i < $count; ++$i){
+                $item = $codec->read(ItemStack::class, $in);
+                if($i < self::MAX_ITEMS){
+                    $items[] = $item;
+                }
+            }
+            $lists[] = $items;
+        }
+        [$pk->input, $pk->output] = $lists;
         return $pk;
     }
 
@@ -46,21 +60,5 @@ class CraftingEventCodec implements Codec{
                 $codec->write(ItemStack::class, $out, $item);
             }
         }
-    }
-
-    /** @return ItemStack[] */
-    private function readItems(ByteBufferReader $in, CodecType $codec) : array{
-        $count = Binary::readInt($in);
-        if($count < 0){
-            throw new DataDecodeException("Negative item count");
-        }
-        $items = [];
-        for($i = 0; $i < $count; ++$i){
-            $item = $codec->read(ItemStack::class, $in);
-            if($i < self::MAX_ITEMS){
-                $items[] = $item;
-            }
-        }
-        return $items;
     }
 }

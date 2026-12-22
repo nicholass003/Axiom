@@ -11,6 +11,7 @@ use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\DeprecatedCraftingResultsEntry;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\DeprecatedCraftingResultsStackRequestAction;
 use Nicholass003\Axiom\Data\Type\ItemStack;
+use Nicholass003\Axiom\Data\Type\Recipe\ItemDescriptor;
 use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
@@ -18,12 +19,11 @@ use pmmp\encoding\LE;
 use pmmp\encoding\VarInt;
 
 class DeprecatedCraftingResultsStackRequestActionSerializer implements SerializerInterface{
-	use StackRequestItemDescriptorTrait;
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : DeprecatedCraftingResultsStackRequestAction{
-		$entries = CodecHelper::readList($in, static fn(ByteBufferReader $in) => new DeprecatedCraftingResultsEntry(
-			descriptor: self::readDescriptor($in),
+		$entries = CodecHelper::readList($in, fn(ByteBufferReader $in) => new DeprecatedCraftingResultsEntry(
+			descriptor: $codec->read(ItemDescriptor::class, $in),
 			count: LE::readUnsignedShort($in),
 			blockRuntimeId: VarInt::readUnsignedInt($in),
 			rawExtraData: CodecHelper::readString($in)
@@ -47,8 +47,8 @@ class DeprecatedCraftingResultsStackRequestActionSerializer implements Serialize
 			rawExtraData: $item->rawExtraData
 		), $data->results);
 
-		CodecHelper::writeList($out, $entries, static function(ByteBufferWriter $out, DeprecatedCraftingResultsEntry $entry) : void{
-			self::writeDescriptor($out, $entry->descriptor);
+		CodecHelper::writeList($out, $entries, function(ByteBufferWriter $out, DeprecatedCraftingResultsEntry $entry) use ($codec) : void{
+			$codec->write(ItemDescriptor::class, $out, $entry->descriptor);
 			LE::writeUnsignedShort($out, $entry->count);
 			VarInt::writeUnsignedInt($out, $entry->blockRuntimeId);
 			CodecHelper::writeString($out, $entry->rawExtraData);

@@ -19,15 +19,15 @@ class AttributeValueLightingSerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : AttributeValueLighting{
 		$sunIlluminance = CodecHelper::readOptional($in, LE::readFloat(...));
-		$sunColor = CodecHelper::readOptional($in, $this->readColor(...));
+		$sunColor = CodecHelper::readOptional($in, fn(ByteBufferReader $in) => $codec->read(ColorRgb::class, $in));
 		$moonIlluminance = CodecHelper::readOptional($in, LE::readFloat(...));
-		$moonColor = CodecHelper::readOptional($in, $this->readColor(...));
+		$moonColor = CodecHelper::readOptional($in, fn(ByteBufferReader $in) => $codec->read(ColorRgb::class, $in));
 		$orbitalOffsetDegrees = CodecHelper::readOptional($in, LE::readFloat(...));
 		$flashIlluminance = CodecHelper::readOptional($in, LE::readFloat(...));
-		$flashColor = CodecHelper::readOptional($in, $this->readColor(...));
+		$flashColor = CodecHelper::readOptional($in, fn(ByteBufferReader $in) => $codec->read(ColorRgb::class, $in));
 		$emissiveDesaturation = CodecHelper::readOptional($in, LE::readFloat(...));
 		$ambientIlluminance = CodecHelper::readOptional($in, LE::readFloat(...));
-		$ambientColor = CodecHelper::readOptional($in, $this->readColor(...));
+		$ambientColor = CodecHelper::readOptional($in, fn(ByteBufferReader $in) => $codec->read(ColorRgb::class, $in));
 		$skyIntensity = CodecHelper::readOptional($in, LE::readFloat(...));
 
 		return new AttributeValueLighting(
@@ -50,26 +50,16 @@ class AttributeValueLightingSerializer implements SerializerInterface{
 		assert($data instanceof AttributeValueLighting);
 
 		CodecHelper::writeOptional($out, $data->sunIlluminance, LE::writeFloat(...));
-		CodecHelper::writeOptional($out, $data->sunColor, $this->writeColor(...));
+		CodecHelper::writeOptional($out, $data->sunColor, fn(ByteBufferWriter $out, ColorRgb $color) => $codec->write(ColorRgb::class, $out, $color));
 		CodecHelper::writeOptional($out, $data->moonIlluminance, LE::writeFloat(...));
-		CodecHelper::writeOptional($out, $data->moonColor, $this->writeColor(...));
+		CodecHelper::writeOptional($out, $data->moonColor, fn(ByteBufferWriter $out, ColorRgb $color) => $codec->write(ColorRgb::class, $out, $color));
 		CodecHelper::writeOptional($out, $data->orbitalOffsetDegrees, LE::writeFloat(...));
 		CodecHelper::writeOptional($out, $data->flashIlluminance, LE::writeFloat(...));
-		CodecHelper::writeOptional($out, $data->flashColor, $this->writeColor(...));
+		CodecHelper::writeOptional($out, $data->flashColor, fn(ByteBufferWriter $out, ColorRgb $color) => $codec->write(ColorRgb::class, $out, $color));
 		CodecHelper::writeOptional($out, $data->emissiveDesaturation, LE::writeFloat(...));
 		CodecHelper::writeOptional($out, $data->ambientIlluminance, LE::writeFloat(...));
-		CodecHelper::writeOptional($out, $data->ambientColor, $this->writeColor(...));
+		CodecHelper::writeOptional($out, $data->ambientColor, fn(ByteBufferWriter $out, ColorRgb $color) => $codec->write(ColorRgb::class, $out, $color));
 		CodecHelper::writeOptional($out, $data->skyIntensity, LE::writeFloat(...));
 		CodecHelper::writeString($out, $data->operation);
-	}
-
-	private function readColor(ByteBufferReader $in) : ColorRgb{
-		return new ColorRgb(LE::readSignedInt($in), LE::readSignedInt($in), LE::readSignedInt($in));
-	}
-
-	private function writeColor(ByteBufferWriter $out, ColorRgb $color) : void{
-		LE::writeSignedInt($out, $color->r);
-		LE::writeSignedInt($out, $color->g);
-		LE::writeSignedInt($out, $color->b);
 	}
 }
