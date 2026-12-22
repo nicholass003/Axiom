@@ -14,11 +14,7 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use function strlen;
 
-/**
- * Reference: PocketMine-MP bc3dca473, utils/BinaryStream.php getSlot() and putSlot()
- *
- * @since v41
- */
+/** @since v41 */
 class ItemStackSerializer implements SerializerInterface{
     use StatelessForkable;
 

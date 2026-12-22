@@ -16,11 +16,6 @@ class PartyChangedPacket implements Packet{
     /** @since v975 */
     public bool $partyLeader = false;
 
-    /**
-     * Since v2225 the packet carries only this optional value; $partyId / $partyLeader are kept in sync by the v2225
-     * codec (and are used to build it on encode when this is null and $partyId is not empty).
-     *
-     * @since v2225
-     */
+    /** @since v2225 */
     public ?PlayerPartyInfo $partyInfo = null;
 }

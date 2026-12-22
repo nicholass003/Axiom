@@ -23,22 +23,12 @@ use function zlib_decode;
 use function zlib_encode;
 use const ZLIB_ENCODING_DEFLATE;
 
-/**
- * Body: [int32 BE length][zlib data]. The decompressed data is a sequence of
- * [int32 BE length][entry], where an entry is [0x8e][ID][body] when serverbound and
- * [ID][body] when clientbound.
- *
- * Reference: PocketMine-MP bc3dca473, protocol/BatchPacket.php, Server::batchPackets()
- * and Network::processBatch()
- *
- * @since v41
- */
+/** @since v41 */
 class BatchCodec implements Codec{
 
     private const MAX_DECOMPRESSED_SIZE = 64 * 1024 * 1024;
     private const COMPRESSION_LEVEL = 7;
 
-    /** @param ProtocolVersion $protocol whose codecs handle the packets inside the batch */
     public function __construct(private ProtocolVersion $protocol = ProtocolVersion::v41){}
 
     public function decode(ByteBufferReader $in, CodecType $codec) : BatchPacket{

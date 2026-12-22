@@ -16,9 +16,6 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
 
-/**
- * v2168: the filtered name is optional and the redstone save mode is a single byte.
- */
 class StructureEditorDataSerializer implements SerializerInterface{
 	use StatelessForkable;
 

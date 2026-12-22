@@ -15,9 +15,6 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 use pmmp\encoding\VarInt;
 
-/**
- * v2168: signed actor unique id, and the update type is sent as a varint ordinal followed by its name.
- */
 class PlayerUpdateEntityOverridesCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : PlayerUpdateEntityOverridesPacket{

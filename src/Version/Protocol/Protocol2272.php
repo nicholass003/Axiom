@@ -38,9 +38,6 @@ use Nicholass003\Axiom\Packet\PacketIds;
 use Nicholass003\Axiom\Version\MinecraftVersionNetwork;
 use Nicholass003\Axiom\Version\ProtocolVersion;
 
-/**
- * Bedrock 1.27.0 (protocol 2272), based on the protocol docs diff between 1.26.70 and 1.27.0-preview.22.
- */
 class Protocol2272 implements ProtocolInterface{
 
     public static function buildCodecType() : CodecType{

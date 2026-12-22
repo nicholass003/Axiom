@@ -6,7 +6,6 @@ namespace Nicholass003\Axiom\Data\Type;
 
 final class DimensionData{
 
-    /** Placeholder used when the value comes from an older protocol that does not carry it. */
     public const DEFAULT_CLOUD_HEIGHT = 128;
 
     /** @since v2193 */

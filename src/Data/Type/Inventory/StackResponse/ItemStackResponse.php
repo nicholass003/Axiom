@@ -8,9 +8,7 @@ use Nicholass003\Axiom\Enum\ItemStackResponseResult;
 
 class ItemStackResponse{
 
-    /**
-     * @param list<ItemStackResponseContainerInfo>|null $containerInfos null = optional absent on the wire (v2168+)
-     */
+    /** @param list<ItemStackResponseContainerInfo>|null $containerInfos */
     public function __construct(
         public readonly ItemStackResponseResult $result,
         public readonly int $requestId,

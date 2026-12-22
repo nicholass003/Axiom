@@ -22,9 +22,6 @@ use function is_float;
 use function is_int;
 use function is_string;
 
-/**
- * Wire layout of a settings value: VarInt union index (0 float, 1 bool, 2 string, 3 list of strings), then the value.
- */
 class RemotePackSettingsPackSerializer implements SerializerInterface{
 	use StatelessForkable;
 

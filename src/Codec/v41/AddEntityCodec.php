@@ -14,11 +14,7 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use function count;
 
-/**
- * Reference: PocketMine-MP 05530bedc, protocol/AddEntityPacket.php
- *
- * @since v41
- */
+/** @since v41 */
 class AddEntityCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : AddEntityPacket{

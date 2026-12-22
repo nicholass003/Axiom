@@ -12,11 +12,7 @@ use Nicholass003\Axiom\Data\Type\Legacy\EntityMovement;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
-/**
- * Reference: PocketMine-MP 05530bedc, protocol/MoveEntityPacket.php
- *
- * @since v41
- */
+/** @since v41 */
 class EntityMovementSerializer implements SerializerInterface{
     use StatelessForkable;
 

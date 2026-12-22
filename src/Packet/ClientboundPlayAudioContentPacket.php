@@ -13,9 +13,7 @@ class ClientboundPlayAudioContentPacket implements Packet{
     public const ID = PacketIds::CLIENTBOUND_PLAY_AUDIO_CONTENT;
     public const RECIPIENT = PacketRecipient::CLIENT;
 
-    /** Compact JWT in the spec. */
     public string $sharedMetadata;
-    /** Compact JWT in the spec. */
     public string $playbackContent;
     public AudioContentPlaybackType $playbackType;
     public PlaySoundPacket $playSound;

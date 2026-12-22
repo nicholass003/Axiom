@@ -16,10 +16,6 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
 
-/**
- * Wire layout (v2225): requestId, optional<list<changed slots>>, UseItemTransactionData (actions + data).
- * Unlike up to v2193 there are no dummy optionals and no transaction type before the data.
- */
 class ItemInteractionDataSerializer implements SerializerInterface{
 	use StatelessForkable;
 

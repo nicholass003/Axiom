@@ -14,10 +14,6 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 
-/**
- * Since v2225 the packet carries exactly ONE event (a variant) instead of the seven per-type copies.
- * The decoded event is stored in the matching *Event property of the packet; on encode, exactly one of them must be set.
- */
 class ClientboundUpdateSoundDataCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : ClientboundUpdateSoundDataPacket{

@@ -15,9 +15,6 @@ use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
-/**
- * v2168: terrain data and both height maps are optionals, independent of their type bytes.
- */
 class SubChunkPacketEntryCommonSerializer implements SerializerInterface{
 	use StatelessForkable;
 

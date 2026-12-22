@@ -12,7 +12,7 @@ final class TagItemDescriptor implements ItemDescriptor{
 
     public function __construct(
         public readonly string $tag,
-        /** @since v2168 only part of recipe ingredients */
+        /** @since v2168 */
         public readonly int $meta = 32767
         ){}
 }

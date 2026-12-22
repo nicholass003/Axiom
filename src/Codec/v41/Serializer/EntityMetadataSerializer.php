@@ -15,13 +15,7 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\DataDecodeException;
 use pmmp\encoding\LE;
 
-/**
- * Entries of [type << 5 | index][value], ended by 0x7f. Unlike the packets, values are little endian.
- *
- * Reference: PocketMine-MP 05530bedc, utils/Binary.php writeMetadata()
- *
- * @since v41
- */
+/** @since v41 */
 class EntityMetadataSerializer implements SerializerInterface{
     use StatelessForkable;
 

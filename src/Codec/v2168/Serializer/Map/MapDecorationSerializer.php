@@ -14,9 +14,6 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 
-/**
- * v2168: the colour is a little-endian ARGB integer. The DTO keeps RGBA, as in older protocols.
- */
 class MapDecorationSerializer implements SerializerInterface{
 	use StatelessForkable;
 

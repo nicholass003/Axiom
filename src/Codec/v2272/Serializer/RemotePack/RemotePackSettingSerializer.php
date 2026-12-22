@@ -21,10 +21,6 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 use pmmp\encoding\VarInt;
 
-/**
- * Wire layout: VarInt union index (the {@see RemotePackSettingType} ordinal), then the setting, which starts with its
- * type name as a string.
- */
 class RemotePackSettingSerializer implements SerializerInterface{
 	use StatelessForkable;
 

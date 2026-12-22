@@ -15,11 +15,7 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\DataDecodeException;
 use function count;
 
-/**
- * Reference: PocketMine-MP 05530bedc, protocol/CraftingEventPacket.php
- *
- * @since v41
- */
+/** @since v41 */
 class CraftingEventCodec implements Codec{
 
     //PocketMine-MP reads no more than this many items of each list

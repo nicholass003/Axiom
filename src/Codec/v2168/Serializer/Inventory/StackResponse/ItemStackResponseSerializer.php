@@ -15,9 +15,6 @@ use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
-/**
- * v2168: the container list is wrapped in a double optional instead of depending on the result code.
- */
 class ItemStackResponseSerializer implements SerializerInterface{
 	use StatelessForkable;
 

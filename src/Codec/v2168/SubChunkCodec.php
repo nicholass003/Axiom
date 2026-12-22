@@ -18,9 +18,6 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 use pmmp\encoding\VarInt;
 
-/**
- * v2168: fixed-int base position, a varint entry count and a per-entry optional blob hash.
- */
 class SubChunkCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : SubChunkPacket{

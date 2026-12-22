@@ -17,7 +17,7 @@ final class PassengerOfBlockData{
         public readonly EmoteType $emoteType,
         /** @since v2259 */
         public readonly int $blockType = 0,
-        /** @since v2259 raw 16 bytes, an empty string is the nil UUID */
+        /** @since v2259 */
         public readonly string $packUuid = ""
     ){}
 }

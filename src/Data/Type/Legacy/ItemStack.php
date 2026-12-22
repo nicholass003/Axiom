@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Data\Type\Legacy;
 
-/**
- * An ID of zero or less is an empty slot on the wire.
- *
- * @since v41
- */
+/** @since v41 */
 class ItemStack{
 
     public function __construct(

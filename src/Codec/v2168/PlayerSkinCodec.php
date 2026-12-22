@@ -13,9 +13,6 @@ use Nicholass003\Axiom\Packet\PlayerSkinPacket;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
-/**
- * v2168: the trailing "verified" flag is gone (the skin carries a trusted flag instead).
- */
 class PlayerSkinCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : PlayerSkinPacket{

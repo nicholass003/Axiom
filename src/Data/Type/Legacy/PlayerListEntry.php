@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Data\Type\Legacy;
 
-/**
- * An added player of the player list.
- *
- * @since v41
- */
+/** @since v41 */
 class PlayerListEntry{
 
     public function __construct(

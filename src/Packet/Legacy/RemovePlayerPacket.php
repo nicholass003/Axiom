@@ -14,6 +14,5 @@ class RemovePlayerPacket implements Packet{
     public const RECIPIENT = PacketRecipient::CLIENT;
 
     public int $eid;
-    /** the UUID of the player, 16 bytes */
     public string $clientId;
 }

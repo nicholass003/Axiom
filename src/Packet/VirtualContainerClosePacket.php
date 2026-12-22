@@ -14,7 +14,6 @@ class VirtualContainerClosePacket implements Packet{
     public const ID = PacketIds::VIRTUAL_CONTAINER_CLOSE;
     public const RECIPIENT = PacketRecipient::BOTH;
 
-    /** at least 1 */
     public int $sessionId;
     public VirtualContainerCloseRequestKind $kind;
     public VirtualContainerCloseCause $cause;

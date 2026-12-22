@@ -25,19 +25,9 @@ enum ItemStackRequestActionType : int{
     case CRAFTING_LOOM = 17;
     case CRAFTING_NON_IMPLEMENTED_DEPRECATED_ASK_TY_LAING = 18;
     case CRAFTING_RESULTS_DEPRECATED_ASK_TY_LAING = 19;
-    /**
-     * Case values are the wire ids up to v2193. Protocol 2225 inserts CRAFTING_RESERVED at wire id 18 and shifts the two
-     * deprecated actions to 19/20; the v2225 ItemStackRequestSerializer translates between the two numbering schemes,
-     * so the value below is an internal id only and never written to the network.
-     *
-     * @since v2225
-     */
+    /** @since v2225 */
     case CRAFTING_RESERVED = 20;
-    /**
-     * Takes the wire id 18 that {@see self::CRAFTING_RESERVED} had. Internal id only, never written to the network.
-     *
-     * @since v2259
-     */
+    /** @since v2259 */
     case CRAFTING_DISC_PRESS = 21;
 
     public static function safe(int $value) : self{

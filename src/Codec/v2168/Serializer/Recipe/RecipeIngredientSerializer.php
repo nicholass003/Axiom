@@ -21,7 +21,6 @@ use pmmp\encoding\VarInt;
 class RecipeIngredientSerializer implements SerializerInterface{
 	use StatelessForkable;
 
-	/** meta sent along with an empty ingredient */
 	private const EMPTY_META = 32767;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : RecipeIngredient{

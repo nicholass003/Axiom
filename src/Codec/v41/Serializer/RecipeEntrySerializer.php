@@ -17,11 +17,7 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\DataDecodeException;
 
-/**
- * Reference: PocketMine-MP 05530bedc, protocol/CraftingDataPacket.php
- *
- * @since v41
- */
+/** @since v41 */
 class RecipeEntrySerializer implements SerializerInterface{
     use StatelessForkable;
 

@@ -10,8 +10,8 @@ use Nicholass003\Axiom\Enum\ItemStackRequestActionType;
 class DeprecatedCraftingResultsStackRequestAction extends ItemStackRequestAction{
 
     /**
-     * @param list<ItemStack>                           $results used before v2168
-     * @param list<DeprecatedCraftingResultsEntry>|null $entries used since v2168
+     * @param list<ItemStack> $results
+     * @param list<DeprecatedCraftingResultsEntry>|null $entries
      */
     public function __construct(
         public readonly array $results,

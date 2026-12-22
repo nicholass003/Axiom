@@ -24,6 +24,5 @@ class StartGamePacket implements Packet{
     public float $x;
     public float $y;
     public float $z;
-    /** always 0 in PocketMine-MP */
     public int $unknown = 0;
 }

@@ -88,7 +88,7 @@ enum MemoryCategory : int{
 	case SCRIPTING_CONTEXT_RUN = 78;
 	case DATA_DRIVEN_UI = 79;
 	case DATA_DRIVEN_UI_DEFS = 80;
-	/** @since v2225 (ids 81-109 are not defined in this enum yet) */
+	/** @since v2225 */
 	case EXECUTABLE = 110;
 
     public static function safe(int $value) : self{

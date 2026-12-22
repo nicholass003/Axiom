@@ -14,11 +14,7 @@ use pmmp\encoding\BE;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
-/**
- * Reference: PocketMine-MP 05530bedc, protocol/ContainerSetSlotPacket.php
- *
- * @since v41
- */
+/** @since v41 */
 class ContainerSetSlotCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : ContainerSetSlotPacket{

@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Enum;
 
-/**
- * Serialized on the wire by its ordinal (case order), not by its string value.
- *
- * @since v2225
- */
+/** @since v2225 */
 enum MatchmakingState : string{
     use OrdinalEnumTrait;
 

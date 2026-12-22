@@ -12,9 +12,6 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 
-/**
- * Since v2168 integer game rules are little-endian in every packet, so $isStartGame no longer matters.
- */
 class IntGameRuleSerializer implements SerializerInterface{
 	use StatelessForkable;
 

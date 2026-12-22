@@ -12,13 +12,7 @@ use Nicholass003\Axiom\Packet\Packet;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
-/**
- * A real 0.14.0 client sends this packet, although PocketMine-MP 05530bedc still had it commented
- * out. Reference for the layout: PocketMine-MP ac482621a (protocol 60),
- * protocol/RequestChunkRadiusPacket.php
- *
- * @since v45
- */
+/** @since v45 */
 class RequestChunkRadiusCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : RequestChunkRadiusPacket{

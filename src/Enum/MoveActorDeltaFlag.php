@@ -18,9 +18,6 @@ enum MoveActorDeltaFlag : int{
     case TELEPORT = 0x80;
     case FORCE_MOVE_LOCAL_ENTITY = 0x100;
 
-    /**
-     * Builds the pre-2168 flag word from the optional fields and booleans of newer protocols.
-     */
     public static function fromPacket(MoveActorDeltaPacket $packet) : int{
         return ($packet->xPos !== null ? self::HAS_X->value : 0)
             | ($packet->yPos !== null ? self::HAS_Y->value : 0)

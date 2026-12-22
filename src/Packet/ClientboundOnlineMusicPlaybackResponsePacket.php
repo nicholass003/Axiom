@@ -15,8 +15,6 @@ class ClientboundOnlineMusicPlaybackResponsePacket implements Packet{
 
     public int $requestId;
     public MusicPlaybackState $state;
-    /** Compact JWT in the spec. */
     public string $sharedMetadata;
-    /** Compact JWT in the spec. */
     public string $playbackContent;
 }

@@ -18,15 +18,9 @@ class BiomeDefinitionChunkGenData{
      * @var int|null $villageType
      */
     public readonly ?int $villageType;
-    /** 
-     * @since v975
-     * @var BiomeSurfaceBuilderData|null $surfaceBuilderData
-     */
+    /** @since v975 */
     public readonly ?BiomeSurfaceBuilderData $surfaceBuilderData;
-    /** 
-     * @since v975
-     * @var BiomeSurfaceBuilderData|null $subSurfaceBuilderData
-     */
+    /** @since v975 */
     public readonly ?BiomeSurfaceBuilderData $subSurfaceBuilderData;
 
     public function __construct(

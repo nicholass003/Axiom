@@ -12,12 +12,7 @@ use Nicholass003\Axiom\Packet\Packet;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
-/**
- * Reference: PocketMine-MP 05530bedc, protocol/SetTimePacket.php
- * The time is the wire value, where one day is 19200.
- *
- * @since v41
- */
+/** @since v41 */
 class SetTimeCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : SetTimePacket{

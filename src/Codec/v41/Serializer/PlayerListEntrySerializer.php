@@ -12,11 +12,7 @@ use Nicholass003\Axiom\Data\Type\Legacy\PlayerListEntry;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
-/**
- * Reference: PocketMine-MP 05530bedc, protocol/PlayerListPacket.php
- *
- * @since v41
- */
+/** @since v41 */
 class PlayerListEntrySerializer implements SerializerInterface{
     use StatelessForkable;
 

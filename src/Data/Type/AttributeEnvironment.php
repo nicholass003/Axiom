@@ -9,12 +9,7 @@ class AttributeEnvironment{
     /** @since v2193 */
     public readonly ?NoiseAlignment $noiseAlignment;
 
-    /**
-     * Wire representation since v2225 (constant / transition / noise transition). The flat properties above are kept
-     * populated for translation to/from older protocols.
-     *
-     * @since v2225
-     */
+    /** @since v2225 */
     public readonly ?AttributeEnvironmentPayload $payload;
 
     public function __construct(

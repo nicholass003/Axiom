@@ -12,12 +12,7 @@ use Nicholass003\Axiom\Packet\Packet;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
-/**
- * Reference: PocketMine-MP 05530bedc, protocol/MovePlayerPacket.php
- * The y position is at eye height, 1.62 above the feet.
- *
- * @since v41
- */
+/** @since v41 */
 class MovePlayerCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : MovePlayerPacket{

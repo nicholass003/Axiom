@@ -19,9 +19,6 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
 
-/**
- * v2168: every section is an optional; the flag field of older protocols is no longer on the wire.
- */
 class ClientboundMapItemDataCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : ClientboundMapItemDataPacket{

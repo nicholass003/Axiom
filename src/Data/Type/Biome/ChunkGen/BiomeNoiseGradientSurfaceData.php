@@ -8,8 +8,8 @@ namespace Nicholass003\Axiom\Data\Type\Biome\ChunkGen;
 class BiomeNoiseGradientSurfaceData{
 
     /**
-     * @param list<int>   $nonReplaceableBlocks
-     * @param list<int|BiomeNoiseBlockSpecifier> $gradientBlocks block ids before v1001
+     * @param list<int> $nonReplaceableBlocks
+     * @param list<int|BiomeNoiseBlockSpecifier> $gradientBlocks
      * @param list<float> $amplitudes
      */
     public function __construct(

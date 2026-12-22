@@ -8,7 +8,7 @@ namespace Nicholass003\Axiom\Data\Type\Legacy;
 class ShapedRecipe implements RecipeEntry{
 
     /**
-     * @param ItemStack[] $ingredients row by row, width x height entries
+     * @param ItemStack[] $ingredients
      * @param ItemStack[] $results
      */
     public function __construct(

@@ -72,9 +72,6 @@ use Nicholass003\Axiom\Packet\VirtualContainerOpenPacket;
 use Nicholass003\Axiom\Version\MinecraftVersionNetwork;
 use Nicholass003\Axiom\Version\ProtocolVersion;
 
-/**
- * Bedrock 1.26.70 (protocol 2259), based on the axolotl-pm/bedrockprotocol 1.26.60 -> 1.26.70 patch series.
- */
 class Protocol2259 implements ProtocolInterface{
 
     public static function buildCodecType() : CodecType{

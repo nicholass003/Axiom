@@ -18,6 +18,6 @@ class PlayerListPacket implements Packet{
     public const TYPE_REMOVE = 1;
 
     public int $type;
-    /** @var PlayerListEntry[]|string[] entries when adding, UUIDs when removing */
+    /** @var PlayerListEntry[]|string[] */
     public array $entries = [];
 }

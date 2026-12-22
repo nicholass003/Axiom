@@ -14,13 +14,7 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 use function strlen;
 
-/**
- * The length of item NBT is little endian since protocol 45.
- *
- * Reference: PocketMine-MP 05530bedc, utils/BinaryStream.php getSlot() and putSlot()
- *
- * @since v45
- */
+/** @since v45 */
 class ItemStackSerializer implements SerializerInterface{
     use StatelessForkable;
 

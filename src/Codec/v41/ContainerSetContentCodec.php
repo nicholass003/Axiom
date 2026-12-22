@@ -15,12 +15,7 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\DataDecodeException;
 
-/**
- * Reference: PocketMine-MP bc3dca473, protocol/ContainerSetContentPacket.php
- * The item format of each protocol comes from the CodecType registry.
- *
- * @since v41
- */
+/** @since v41 */
 class ContainerSetContentCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : ContainerSetContentPacket{

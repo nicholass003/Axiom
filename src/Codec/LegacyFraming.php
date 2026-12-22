@@ -13,20 +13,13 @@ use function ord;
 use function sprintf;
 use function substr;
 
-/**
- * Packet framing of 0.14: a RakNet payload is [0x8e][packet ID][body].
- *
- * Reference: PocketMine-MP bc3dca473, network/RakLibInterface.php
- *
- * @since v41
- */
+/** @since v41 */
 final class LegacyFraming{
 
     public const PREFIX = 0x8e;
 
     private function __construct(){}
 
-    /** Decodes a whole RakNet payload. */
     public static function decode(string $payload, CodecBuilder $builder) : Packet{
         if($payload === "" || ord($payload[0]) !== self::PREFIX){
             throw new DataDecodeException("Payload does not start with the 0x8e prefix");
@@ -34,12 +27,10 @@ final class LegacyFraming{
         return self::decodeBuffer(substr($payload, 1), $builder, $builder->getCodecType());
     }
 
-    /** Encodes a packet into a whole RakNet payload. */
     public static function encode(Packet $packet, CodecBuilder $builder) : string{
         return chr(self::PREFIX) . self::encodeBuffer($packet, $builder, $builder->getCodecType());
     }
 
-    /** Decodes [packet ID][body] and requires the body to be fully consumed. */
     public static function decodeBuffer(string $buffer, CodecBuilder $builder, CodecType $codecType) : Packet{
         if($buffer === ""){
             throw new DataDecodeException("Missing packet ID");
@@ -55,7 +46,6 @@ final class LegacyFraming{
         return $packet;
     }
 
-    /** Encodes a packet into [packet ID][body]. */
     public static function encodeBuffer(Packet $packet, CodecBuilder $builder, CodecType $codecType) : string{
         $codec = $builder->get($packet::ID) ?? throw new \InvalidArgumentException(sprintf("No codec for packet 0x%02x", $packet::ID));
 

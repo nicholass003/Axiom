@@ -16,6 +16,6 @@ class VirtualContainerOpenPacket implements Packet{
     public int $containerId;
     public int $sessionId;
     public string $title;
-    /** @var ItemStackWrapper[] at least one */
+    /** @var ItemStackWrapper[] */
     public array $slots = [];
 }

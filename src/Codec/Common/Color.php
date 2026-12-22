@@ -15,9 +15,6 @@ final class Color{
 		);
 	}
 
-	/**
-	 * The original string is retained in {@see $source}; text that is not a 1-8 digit hex number has the value 0.
-	 */
 	public static function fromHex(string $hex) : self{
 		$digits = ltrim($hex, '#');
 		if(strlen($digits) === 6){
@@ -44,9 +41,6 @@ final class Color{
 		return strtoupper(sprintf('%02X%02X%02X%02X', $this->a, $this->r, $this->g, $this->b));
 	}
 
-	/**
-	 * Text form used by string-encoded skin colours: the original string when there is one, otherwise #aarrggbb.
-	 */
 	public function toSkinString() : string{
 		return $this->source ?? '#' . strtolower($this->toHex());
 	}

@@ -60,13 +60,11 @@ class CodecHelper{
         $out->writeByteArray(strrev(substr($uuid, 8, 8)));
     }
 
-    /** Reads a binary UUID and returns its canonical text form. */
     public static function readUuidAsText(ByteBufferReader $in) : string{
         $hex = bin2hex(self::readUuid($in));
         return substr($hex, 0, 8) . "-" . substr($hex, 8, 4) . "-" . substr($hex, 12, 4) . "-" . substr($hex, 16, 4) . "-" . substr($hex, 20);
     }
 
-    /** Writes a textual UUID in binary form; anything that is not a UUID becomes the nil UUID. */
     public static function writeUuidAsText(ByteBufferWriter $out, string $uuid) : void{
         $hex = str_replace("-", "", $uuid);
         self::writeUuid($out, preg_match('/^[0-9a-fA-F]{32}$/', $hex) === 1 ? (string) hex2bin($hex) : str_repeat("\0", 16));
@@ -88,10 +86,7 @@ class CodecHelper{
         VarInt::writeUnsignedLong($out, $id);
     }
 
-    /**
-     * @deprecated Legacy block position format (Y written as an unsigned varint). Only valid for
-     *             protocols before v944. Protocol v944+ uses {@see readSignedBlockPosition()} (zigzag X/Y/Z).
-     */
+    /** @deprecated v944 */
     public static function readBlockPosition(ByteBufferReader $in) : BlockPosition{
         $x = VarInt::readSignedInt($in);
         $y = Binary::signInt(VarInt::readUnsignedInt($in));
@@ -99,10 +94,7 @@ class CodecHelper{
         return new BlockPosition($x, $y, $z);
     }
 
-    /**
-     * @deprecated Legacy block position format (Y written as an unsigned varint). Only valid for
-     *             protocols before v944. Protocol v944+ uses {@see writeSignedBlockPosition()} (zigzag X/Y/Z).
-     */
+    /** @deprecated v944 */
     public static function writeBlockPosition(ByteBufferWriter $out, BlockPosition $pos) : void{
         VarInt::writeSignedInt($out, $pos->x);
         VarInt::writeUnsignedInt($out, Binary::unsignInt($pos->y));
@@ -312,9 +304,6 @@ class CodecHelper{
         }
     }
 
-    /**
-     * Reads a nameless compound without a root header. The returned bytes are written back with {@see writeNbt()}.
-     */
     public static function readHeadlessCompoundNbt(ByteBufferReader $in) : string{
         $offset = $in->getOffset();
         try{

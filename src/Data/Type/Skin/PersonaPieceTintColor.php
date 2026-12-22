@@ -9,9 +9,7 @@ use Nicholass003\Axiom\Enum\PersonaSkinPieceType;
 
 class PersonaPieceTintColor{
 
-    /**
-     * @param list<Color> $colors length-prefixed on the wire, usually 4
-     */
+    /** @param list<Color> $colors */
     public function __construct(
         public readonly PersonaSkinPieceType $pieceType,
         public readonly array $colors

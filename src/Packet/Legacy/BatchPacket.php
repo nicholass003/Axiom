@@ -13,10 +13,6 @@ class BatchPacket implements Packet{
     public const ID = PacketIds::BATCH;
     public const RECIPIENT = PacketRecipient::BOTH;
 
-    /**
-     * Who receives the inner packets. Serverbound entries carry the 0x8e prefix, clientbound
-     * entries start directly with the packet ID. Must be CLIENT or SERVER when encoding.
-     */
     public PacketRecipient $recipient = PacketRecipient::CLIENT;
 
     /** @var Packet[] */

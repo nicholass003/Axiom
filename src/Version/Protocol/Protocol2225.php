@@ -87,9 +87,6 @@ use Nicholass003\Axiom\Packet\SetPassengerOfBlockPacket;
 use Nicholass003\Axiom\Version\MinecraftVersionNetwork;
 use Nicholass003\Axiom\Version\ProtocolVersion;
 
-/**
- * Bedrock 1.26.60 (protocol 2225), based on the axolotl-pm/bedrockprotocol 1.26.50 -> 1.26.60 patch series.
- */
 class Protocol2225 implements ProtocolInterface{
 
     public static function buildCodecType() : CodecType{

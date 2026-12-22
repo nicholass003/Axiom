@@ -12,9 +12,6 @@ use Nicholass003\Axiom\Data\Type\PresenceConfig;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
-/**
- * v2168: only the optional rich presence id remains.
- */
 class PresenceConfigSerializer implements SerializerInterface{
 	use StatelessForkable;
 

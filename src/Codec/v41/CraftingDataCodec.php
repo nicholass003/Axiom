@@ -15,11 +15,7 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\DataDecodeException;
 use function count;
 
-/**
- * Reference: PocketMine-MP 05530bedc, protocol/CraftingDataPacket.php
- *
- * @since v41
- */
+/** @since v41 */
 class CraftingDataCodec implements Codec{
 
     private const MAX_ENTRIES = 4096;

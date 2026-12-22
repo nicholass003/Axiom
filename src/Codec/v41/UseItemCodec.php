@@ -13,11 +13,7 @@ use Nicholass003\Axiom\Packet\Packet;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
-/**
- * Reference: PocketMine-MP 05530bedc, protocol/UseItemPacket.php
- *
- * @since v41
- */
+/** @since v41 */
 class UseItemCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : UseItemPacket{

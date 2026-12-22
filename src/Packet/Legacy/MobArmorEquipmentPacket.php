@@ -17,6 +17,6 @@ class MobArmorEquipmentPacket implements Packet{
     public const SLOT_COUNT = 4;
 
     public int $eid;
-    /** @var ItemStack[] SLOT_COUNT entries */
+    /** @var ItemStack[] */
     public array $slots = [];
 }

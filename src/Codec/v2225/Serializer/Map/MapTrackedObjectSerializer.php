@@ -14,10 +14,6 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 
-/**
- * Since v2225 the entity id and the block position are two independent optionals that are always present on the wire,
- * regardless of the object type.
- */
 class MapTrackedObjectSerializer implements SerializerInterface{
 	use StatelessForkable;
 

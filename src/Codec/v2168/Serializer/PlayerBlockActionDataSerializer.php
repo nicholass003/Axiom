@@ -14,9 +14,6 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
 
-/**
- * Since v2168 every block action, stop-break included, carries a block position and a face.
- */
 class PlayerBlockActionDataSerializer implements SerializerInterface{
 	use StatelessForkable;
 

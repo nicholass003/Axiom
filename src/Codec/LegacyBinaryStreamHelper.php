@@ -99,7 +99,6 @@ final class LegacyBinaryStreamHelper{
         LE::writeUnsignedTriad($out, $value);
     }
 
-    /** A byte array prefixed with its int32 length. */
     public static function readByteArray(ByteBufferReader $in) : string{
         $length = self::readInt($in);
         if($length < 0){

@@ -12,9 +12,7 @@ class MetadataProperty{
     public const TYPE_INT = 2;
     public const TYPE_FLOAT = 3;
     public const TYPE_STRING = 4;
-    /** value is [id, count, damage] */
     public const TYPE_SLOT = 5;
-    /** value is [x, y, z] */
     public const TYPE_POSITION = 6;
 
     public function __construct(

@@ -7,9 +7,9 @@ namespace Nicholass003\Axiom\Data\Type;
 /** @since v975 */
 class EntityDiagnosticTimingInfo{
 
-    /** @since v2193 (nullable since v2225) */
+    /** @since v2193 */
     public readonly ?Vec3 $position;
-    /** @since v2193 (nullable since v2225) */
+    /** @since v2193 */
     public readonly ?string $dimension;
 
     public function __construct(

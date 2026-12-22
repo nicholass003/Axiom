@@ -13,12 +13,7 @@ use pmmp\encoding\BE;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
-/**
- * Reference: PocketMine-MP 05530bedc, protocol/MoveEntityPacket.php
- * The y position of a player is at eye height.
- *
- * @since v41
- */
+/** @since v41 */
 class MoveEntityCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : MoveEntityPacket{

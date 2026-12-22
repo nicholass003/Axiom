@@ -9,9 +9,7 @@ use Nicholass003\Axiom\Data\Type\Inventory\UseItemTransactionData;
 
 class ItemInteractionData{
 
-    /**
-     * @param list<InventoryTransactionChangedSlotsHack>|null $requestChangedSlots (null = optional absent on the wire since v2225)
-     */
+    /** @param list<InventoryTransactionChangedSlotsHack>|null $requestChangedSlots */
     public function __construct(
         public readonly int $requestId,
         public readonly ?array $requestChangedSlots,

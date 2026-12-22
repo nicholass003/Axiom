@@ -14,11 +14,6 @@ use Nicholass003\Axiom\Packet\Legacy\PacketIds;
 use Nicholass003\Axiom\Version\MinecraftVersionNetwork;
 use Nicholass003\Axiom\Version\ProtocolVersion;
 
-/**
- * 0.14.0.7. Compared with protocol 41 (PocketMine-MP bc3dca473 -> 05530bedc) the packet IDs are
- * unchanged. The only layout change is the length of item NBT, from big endian to little endian.
- * RequestChunkRadius is registered here, a real client of this version sends it.
- */
 class Protocol45 implements ProtocolInterface{
 
     public static function buildCodecType() : CodecType{

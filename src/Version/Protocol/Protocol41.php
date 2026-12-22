@@ -64,10 +64,6 @@ use Nicholass003\Axiom\Packet\Legacy\PacketIds;
 use Nicholass003\Axiom\Version\MinecraftVersionNetwork;
 use Nicholass003\Axiom\Version\ProtocolVersion;
 
-/**
- * 0.14.0.1 alpha. This is a separate root: it shares nothing with the modern protocols,
- * so it must not be forked from or into them.
- */
 class Protocol41 implements ProtocolInterface{
 
     public static function buildCodecType() : CodecType{
