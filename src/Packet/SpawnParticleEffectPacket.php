@@ -14,6 +14,7 @@ class SpawnParticleEffectPacket implements Packet{
     public const RECIPIENT = PacketRecipient::CLIENT;
 
     public DimensionIds $dimensionId = DimensionIds::OVERWORLD;
+    public ?int $rawDimensionId = null;
     public int $actorUniqueId;
     public Vec3 $position;
     public string $particleName;

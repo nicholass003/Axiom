@@ -8,7 +8,6 @@ use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\MemoryCategoryCounter;
-use Nicholass003\Axiom\Enum\MemoryCategory;
 use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
@@ -19,7 +18,7 @@ class MemoryCategoryCounterSerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : MemoryCategoryCounter{
 		return new MemoryCategoryCounter(
-			category: MemoryCategory::safe(Byte::readUnsigned($in)),
+			category: Byte::readUnsigned($in),
 			bytes: LE::readUnsignedLong($in)
 		);
 	}
@@ -27,7 +26,7 @@ class MemoryCategoryCounterSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof MemoryCategoryCounter);
 
-		Byte::writeUnsigned($out, $data->category->value);
+		Byte::writeUnsigned($out, $data->category);
 		LE::writeUnsignedLong($out, $data->bytes);
 	}
 }

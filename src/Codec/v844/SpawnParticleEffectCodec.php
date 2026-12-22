@@ -18,7 +18,8 @@ class SpawnParticleEffectCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : SpawnParticleEffectPacket{
         $pk = new SpawnParticleEffectPacket();
-        $pk->dimensionId = DimensionIds::safe(Byte::readUnsigned($in));
+        $pk->rawDimensionId = Byte::readUnsigned($in);
+        $pk->dimensionId = DimensionIds::safe($pk->rawDimensionId);
         $pk->actorUniqueId = CodecHelper::readActorUniqueId($in);
         $pk->position = CodecHelper::readVec3($in);
         $pk->particleName = CodecHelper::readString($in);
@@ -28,7 +29,8 @@ class SpawnParticleEffectCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof SpawnParticleEffectPacket);
-        Byte::writeUnsigned($out, $pk->dimensionId->value);
+        $dimensionId = $pk->rawDimensionId !== null && DimensionIds::safe($pk->rawDimensionId) === $pk->dimensionId ? $pk->rawDimensionId : $pk->dimensionId->value;
+        Byte::writeUnsigned($out, $dimensionId);
         CodecHelper::writeActorUniqueId($out, $pk->actorUniqueId);
         CodecHelper::writeVec3($out, $pk->position);
         CodecHelper::writeString($out, $pk->particleName);

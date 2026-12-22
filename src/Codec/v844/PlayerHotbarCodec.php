@@ -20,7 +20,8 @@ class PlayerHotbarCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : PlayerHotbarPacket{
         $pk = new PlayerHotbarPacket();
         $pk->selectedHotbarSlot = VarInt::readUnsignedInt($in);
-        $pk->windowId = ContainerIds::safe(Byte::readUnsigned($in));
+        $pk->rawWindowId = Byte::readUnsigned($in);
+        $pk->windowId = ContainerIds::safe($pk->rawWindowId);
         $pk->selectHotbarSlot = CodecHelper::readBool($in);
         return $pk;
     }
@@ -28,7 +29,8 @@ class PlayerHotbarCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof PlayerHotbarPacket);
         VarInt::writeUnsignedInt($out, $pk->selectedHotbarSlot);
-        Byte::writeUnsigned($out, $pk->windowId->value);
+        $windowId = $pk->rawWindowId !== null && ContainerIds::safe($pk->rawWindowId) === $pk->windowId ? $pk->rawWindowId : $pk->windowId->value;
+        Byte::writeUnsigned($out, $windowId);
         CodecHelper::writeBool($out, $pk->selectHotbarSlot);
     }
 }
