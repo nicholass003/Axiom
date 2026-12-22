@@ -6,7 +6,7 @@ namespace Nicholass003\Axiom\Enum;
 
 /** @since v2225 */
 enum EmoteType : int{
-    use OrdinalEnumTrait;
+    use PacketIntEnumTrait;
 
     case STANDING = 0;
     case RIDING = 1;

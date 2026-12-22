@@ -37,7 +37,7 @@ class AttributeEnvironmentSerializer implements SerializerInterface{
 				toAttribute: null,
 				currentTransitionTicks: 0,
 				totalTransitionTicks: 0,
-				easeType: CameraSetInstructionEaseType::LINEAR->toString(),
+				easeType: CameraSetInstructionEaseType::LINEAR->toPacket(),
 				payload: $payload
 			);
 		}
@@ -51,7 +51,7 @@ class AttributeEnvironmentSerializer implements SerializerInterface{
 			toAttribute: $payload->toAttribute,
 			currentTransitionTicks: $payload->settings->currentTransitionTicks,
 			totalTransitionTicks: $payload->settings->totalTransitionTicks,
-			easeType: $payload->settings->easeType->toString(),
+			easeType: $payload->settings->easeType->toPacket(),
 			localTransitionTicks: $noiseSettings?->localTransitionTicks ?? 0,
 			noiseTransition: $noiseSettings !== null,
 			noiseAlignment: $noiseSettings?->noiseAlignment,
@@ -72,7 +72,7 @@ class AttributeEnvironmentSerializer implements SerializerInterface{
 				$data->noiseTransition => new AttributeEnvironmentNoiseTransition($from, $to, new AttributeEnvironmentNoiseTransitionSettings(
 					totalTransitionTicks: $data->totalTransitionTicks,
 					currentTransitionTicks: $data->currentTransitionTicks,
-					easeType: CameraSetInstructionEaseType::fromString($data->easeType),
+					easeType: CameraSetInstructionEaseType::fromPacket($data->easeType),
 					clockName: "",
 					localTransitionTicks: $data->localTransitionTicks,
 					noiseName: "",
@@ -81,7 +81,7 @@ class AttributeEnvironmentSerializer implements SerializerInterface{
 				default => new AttributeEnvironmentTransition($from, $to, new AttributeEnvironmentTransitionSettings(
 					totalTransitionTicks: $data->totalTransitionTicks,
 					currentTransitionTicks: $data->currentTransitionTicks,
-					easeType: CameraSetInstructionEaseType::fromString($data->easeType),
+					easeType: CameraSetInstructionEaseType::fromPacket($data->easeType),
 					clockName: ""
 				))
 			};

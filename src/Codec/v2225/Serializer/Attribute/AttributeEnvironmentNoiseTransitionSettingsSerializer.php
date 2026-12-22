@@ -19,18 +19,10 @@ class AttributeEnvironmentNoiseTransitionSettingsSerializer implements Serialize
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : AttributeEnvironmentNoiseTransitionSettings{
-		$totalTransitionTicks = VarInt::readUnsignedInt($in);
-		$currentTransitionTicks = VarInt::readUnsignedInt($in);
-		$rawEaseType = VarInt::readSignedInt($in);
-		$easeType = CameraSetInstructionEaseType::safe($rawEaseType);
-		if($easeType === CameraSetInstructionEaseType::UNKNOWN){
-			throw new \RuntimeException("Unknown ease type $rawEaseType");
-		}
-
 		return new AttributeEnvironmentNoiseTransitionSettings(
-			totalTransitionTicks: $totalTransitionTicks,
-			currentTransitionTicks: $currentTransitionTicks,
-			easeType: $easeType,
+			totalTransitionTicks: VarInt::readUnsignedInt($in),
+			currentTransitionTicks: VarInt::readUnsignedInt($in),
+			easeType: CameraSetInstructionEaseType::fromOrdinal(VarInt::readSignedInt($in)),
 			clockName: CodecHelper::readString($in),
 			localTransitionTicks: VarInt::readUnsignedInt($in),
 			noiseName: CodecHelper::readString($in),
@@ -43,7 +35,7 @@ class AttributeEnvironmentNoiseTransitionSettingsSerializer implements Serialize
 
 		VarInt::writeUnsignedInt($out, $data->totalTransitionTicks);
 		VarInt::writeUnsignedInt($out, $data->currentTransitionTicks);
-		VarInt::writeSignedInt($out, $data->easeType->value);
+		VarInt::writeSignedInt($out, $data->easeType->toOrdinal());
 		CodecHelper::writeString($out, $data->clockName);
 		VarInt::writeUnsignedInt($out, $data->localTransitionTicks);
 		CodecHelper::writeString($out, $data->noiseName);

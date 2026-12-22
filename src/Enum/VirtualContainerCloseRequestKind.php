@@ -6,6 +6,7 @@ namespace Nicholass003\Axiom\Enum;
 
 /** @since v2259 */
 enum VirtualContainerCloseRequestKind : int{
+    use PacketIntEnumTrait;
 
     case REQUEST = 0;
     case CLOSED = 1;

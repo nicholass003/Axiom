@@ -4,35 +4,12 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Enum;
 
-enum CommandOutputType : int{
+enum CommandOutputType : string{
+    use OrdinalEnumTrait;
 
-    case NONE = 0;
-    case LAST = 1;
-    case SILENT = 2;
-    case ALL = 3;
-    case DATA_SET = 4;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::NONE;
-    }
-
-    public static function fromString(string $value) : self{
-        return match($value){
-            "lastoutput" => self::LAST,
-            "silent" => self::SILENT,
-            "alloutput" => self::ALL,
-            "dataset" => self::DATA_SET,
-            default => self::NONE,
-        };
-    }
-
-    public function toString() : string{
-        return match($this){
-            self::LAST => "lastoutput",
-            self::SILENT => "silent",
-            self::ALL => "alloutput",
-            self::DATA_SET => "dataset",
-            self::NONE => "none",
-        };
-    }
+    case NONE = "none";
+    case LAST = "lastoutput";
+    case SILENT = "silent";
+    case ALL = "alloutput";
+    case DATA_SET = "dataset";
 }

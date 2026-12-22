@@ -23,11 +23,9 @@ class AttributeLayerSettingsSerializer implements SerializerInterface{
 	public function read(ByteBufferReader $in, CodecType $codec) : AttributeLayerSettings{
 		$priority = LE::readSignedInt($in);
 
-		$weightType = AttributeLayerSettingsWeightType::tryFrom(VarInt::readUnsignedInt($in));
-		$weight = match($weightType){
+		$weight = match(AttributeLayerSettingsWeightType::fromPacket(VarInt::readUnsignedInt($in))){
 			AttributeLayerSettingsWeightType::FLOAT => $codec->read(AttributeLayerSettingsWeightFloat::class, $in),
 			AttributeLayerSettingsWeightType::STRING => $codec->read(AttributeLayerSettingsWeightString::class, $in),
-			default => throw new \RuntimeException("Unknown AttributeLayerSettingsWeight type"),
 		};
 
 		$enabled = CodecHelper::readBool($in);
@@ -45,7 +43,7 @@ class AttributeLayerSettingsSerializer implements SerializerInterface{
 		assert($data instanceof AttributeLayerSettings);
 
 		LE::writeSignedInt($out, $data->priority);
-		VarInt::writeUnsignedInt($out, $data->weight->type->value);
+		VarInt::writeUnsignedInt($out, $data->weight->type->toPacket());
 		$codec->write($data->weight::class, $out, $data->weight);
 		CodecHelper::writeBool($out, $data->enabled);
 		CodecHelper::writeBool($out, $data->transitionsPaused);

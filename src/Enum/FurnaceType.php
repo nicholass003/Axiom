@@ -2,9 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nicholass003\Axiom\Data\Type\Furnace;
-
-use Nicholass003\Axiom\Enum\PacketIntEnumTrait;
+namespace Nicholass003\Axiom\Enum;
 
 enum FurnaceType : int{
     use PacketIntEnumTrait;

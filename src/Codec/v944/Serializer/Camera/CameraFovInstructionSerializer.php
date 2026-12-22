@@ -21,7 +21,7 @@ class CameraFovInstructionSerializer implements SerializerInterface{
 		return new CameraFovInstruction(
 			fieldOfView: LE::readFloat($in),
 			easeTime: LE::readFloat($in),
-			easeType: CameraSetInstructionEaseType::fromString(CodecHelper::readString($in)),
+			easeType: CameraSetInstructionEaseType::fromPacket(CodecHelper::readString($in)),
 			clear: CodecHelper::readBool($in)
 		);
 	}
@@ -31,7 +31,7 @@ class CameraFovInstructionSerializer implements SerializerInterface{
 
 		LE::writeFloat($out, $data->fieldOfView);
 		LE::writeFloat($out, $data->easeTime);
-		CodecHelper::writeString($out, $data->easeType->toString());
+		CodecHelper::writeString($out, $data->easeType->toPacket());
 		CodecHelper::writeBool($out, $data->clear);
 	}
 }

@@ -4,14 +4,12 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Enum;
 
-/**
- * Trait for packet-based integer enums.
- * Provides fromPacket/toPacket helpers.
- */
+use InvalidArgumentException;
+
 trait PacketIntEnumTrait{
 
     public static function fromPacket(int $value) : self{
-        return self::tryFrom($value) ?? throw new \UnexpectedValueException("Invalid raw value $value for " . static::class);
+        return self::tryFrom($value) ?? throw new InvalidArgumentException("Invalid value $value for " . static::class);
     }
 
     public function toPacket() : int{

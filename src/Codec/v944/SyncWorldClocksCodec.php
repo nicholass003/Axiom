@@ -21,20 +21,18 @@ class SyncWorldClocksCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : SyncWorldClocksPacket{
         $pk = new SyncWorldClocksPacket();
-        $typeId = VarInt::readUnsignedInt($in);
-        $pk->payload = match(SyncWorldClocksType::tryFrom($typeId)){
+        $pk->payload = match(SyncWorldClocksType::fromPacket(VarInt::readUnsignedInt($in))){
             SyncWorldClocksType::SYNC_STATE => $codec->read(SyncWorldClocksSyncState::class, $in),
             SyncWorldClocksType::INITIALIZE_REGISTRY => $codec->read(SyncWorldClocksInitializeRegistry::class, $in),
             SyncWorldClocksType::ADD_TIME_MARKER => $codec->read(SyncWorldClocksAddTimeMarker::class, $in),
             SyncWorldClocksType::REMOVE_TIME_MARKER => $codec->read(SyncWorldClocksRemoveTimeMarker::class, $in),
-            default => throw new \RuntimeException("Unknown SyncWorldClocks type: $typeId"),
         };
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof SyncWorldClocksPacket);
-        VarInt::writeUnsignedInt($out, $pk->payload->type->value);
+        VarInt::writeUnsignedInt($out, $pk->payload->type->toPacket());
         match(true){
             $pk->payload instanceof SyncWorldClocksSyncState => $codec->write(SyncWorldClocksSyncState::class, $out, $pk->payload),
             $pk->payload instanceof SyncWorldClocksInitializeRegistry => $codec->write(SyncWorldClocksInitializeRegistry::class, $out, $pk->payload),

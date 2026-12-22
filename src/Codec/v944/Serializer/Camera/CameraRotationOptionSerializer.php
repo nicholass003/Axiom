@@ -21,7 +21,7 @@ class CameraRotationOptionSerializer implements SerializerInterface{
 		return new CameraRotationOption(
 			value: CodecHelper::readVec3($in),
 			time: LE::readFloat($in),
-			easeType: CameraSetInstructionEaseType::fromString(CodecHelper::readString($in))
+			easeType: CameraSetInstructionEaseType::fromPacket(CodecHelper::readString($in))
 		);
 	}
 
@@ -30,6 +30,6 @@ class CameraRotationOptionSerializer implements SerializerInterface{
 
 		CodecHelper::writeVec3($out, $data->value);
 		LE::writeFloat($out, $data->time);
-		CodecHelper::writeString($out, $data->easeType->toString());
+		CodecHelper::writeString($out, $data->easeType->toPacket());
 	}
 }

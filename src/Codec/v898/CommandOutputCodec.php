@@ -21,7 +21,7 @@ class CommandOutputCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : CommandOutputPacket{
         $pk = new CommandOutputPacket();
         $pk->originData = $codec->read(CommandOriginData::class, $in);
-        $pk->outputType = CommandOutputType::fromString(CodecHelper::readString($in));
+        $pk->outputType = CommandOutputType::fromPacket(CodecHelper::readString($in));
         $pk->successCount = LE::readUnsignedInt($in);
         $pk->messages = CodecHelper::readList($in, fn($i) => $codec->read(CommandOutputMessage::class, $i));
         $pk->data = CodecHelper::readOptional($in, CodecHelper::readString(...));
@@ -31,7 +31,7 @@ class CommandOutputCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof CommandOutputPacket);
         $codec->write(CommandOriginData::class, $out, $pk->originData);
-        CodecHelper::writeString($out, $pk->outputType->toString());
+        CodecHelper::writeString($out, $pk->outputType->toPacket());
         LE::writeUnsignedInt($out, $pk->successCount);
         CodecHelper::writeList($out, $pk->messages, fn($out, $m) => $codec->write(CommandOutputMessage::class, $out, $m));
         CodecHelper::writeOptional($out, $pk->data, CodecHelper::writeString(...));

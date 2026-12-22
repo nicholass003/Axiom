@@ -42,8 +42,7 @@ class LegacyTelemetryDataSerializer implements SerializerInterface{
     use StatelessForkable;
 
     public function read(ByteBufferReader $in, CodecType $codec) : LegacyTelemetryData{
-        $typeId = VarInt::readUnsignedInt($in);
-        return match(LegacyTelemetryDataType::tryFrom($typeId)){
+        return match(LegacyTelemetryDataType::fromPacket(VarInt::readUnsignedInt($in))){
             LegacyTelemetryDataType::ACHIEVEMENT => new LegacyTelemetryAchievement(
                 achievementId: Byte::readUnsigned($in)
             ),
@@ -139,13 +138,12 @@ class LegacyTelemetryDataSerializer implements SerializerInterface{
                 count: LE::readSignedInt($in)
             ),
             LegacyTelemetryDataType::EMPTY => new LegacyTelemetryEmpty(),
-            null => throw new \RuntimeException("Unknown legacy telemetry data type: $typeId"),
         };
     }
 
     public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
         assert($data instanceof LegacyTelemetryData);
-        VarInt::writeUnsignedInt($out, $data->type->value);
+        VarInt::writeUnsignedInt($out, $data->type->toPacket());
         if($data instanceof LegacyTelemetryAchievement){
             Byte::writeUnsigned($out, $data->achievementId);
         }elseif($data instanceof LegacyTelemetryInteraction){

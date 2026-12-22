@@ -17,7 +17,7 @@ class SoundDataEventSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : SoundDataEvent{
-		$type = SoundDataEventType::from(LE::readUnsignedInt($in));
+		$type = SoundDataEventType::fromPacket(LE::readUnsignedInt($in));
 
 		return match($type){
 			SoundDataEventType::STOP => new SoundDataEvent(type: $type),
@@ -37,7 +37,7 @@ class SoundDataEventSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof SoundDataEvent);
 
-		LE::writeUnsignedInt($out, $data->type->value);
+		LE::writeUnsignedInt($out, $data->type->toPacket());
 
 		match($data->type){
 			SoundDataEventType::SET_VOLUME => LE::writeFloat($out, $data->volume ?? 0.0),

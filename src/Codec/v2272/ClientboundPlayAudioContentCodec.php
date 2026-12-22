@@ -21,13 +21,7 @@ class ClientboundPlayAudioContentCodec implements Codec{
         $pk = new ClientboundPlayAudioContentPacket();
         $pk->sharedMetadata = CodecHelper::readString($in);
         $pk->playbackContent = CodecHelper::readString($in);
-        $name = CodecHelper::readString($in);
-        $pk->playbackType = match($name){
-            "music" => AudioContentPlaybackType::MUSIC,
-            "sound" => AudioContentPlaybackType::SOUND,
-            "concurrentmusic" => AudioContentPlaybackType::CONCURRENT_MUSIC,
-            default => throw new \RuntimeException("Unknown audio content playback type $name")
-        };
+        $pk->playbackType = AudioContentPlaybackType::fromPacket(CodecHelper::readString($in));
         $pk->playSound = (new PlaySoundCodec())->decode($in, $codec);
         $pk->fadeOutSeconds = LE::readFloat($in);
         return $pk;
@@ -37,11 +31,7 @@ class ClientboundPlayAudioContentCodec implements Codec{
         assert($pk instanceof ClientboundPlayAudioContentPacket);
         CodecHelper::writeString($out, $pk->sharedMetadata);
         CodecHelper::writeString($out, $pk->playbackContent);
-        CodecHelper::writeString($out, match($pk->playbackType){
-            AudioContentPlaybackType::MUSIC => "music",
-            AudioContentPlaybackType::SOUND => "sound",
-            AudioContentPlaybackType::CONCURRENT_MUSIC => "concurrentmusic"
-        });
+        CodecHelper::writeString($out, $pk->playbackType->toPacket());
         (new PlaySoundCodec())->encode($out, $pk->playSound, $codec);
         LE::writeFloat($out, $pk->fadeOutSeconds);
     }

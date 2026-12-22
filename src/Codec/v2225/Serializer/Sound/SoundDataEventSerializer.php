@@ -21,7 +21,7 @@ class SoundDataEventSerializer implements SerializerInterface{
 	public function read(ByteBufferReader $in, CodecType $codec) : SoundDataEvent{
 		// Since v2225 the event is a variant: VarInt variant index followed by the Byte event type.
 		$variantIndex = VarInt::readUnsignedInt($in);
-		$type = SoundDataEventType::from(Byte::readUnsigned($in));
+		$type = SoundDataEventType::fromPacket(Byte::readUnsigned($in));
 		if($variantIndex !== $type->value){
 			throw new \RuntimeException("Sound data event type mismatch: variant index $variantIndex, type " . $type->value);
 		}
@@ -44,8 +44,8 @@ class SoundDataEventSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof SoundDataEvent);
 
-		VarInt::writeUnsignedInt($out, $data->type->value);
-		Byte::writeUnsigned($out, $data->type->value);
+		VarInt::writeUnsignedInt($out, $data->type->toPacket());
+		Byte::writeUnsigned($out, $data->type->toPacket());
 
 		match($data->type){
 			SoundDataEventType::SET_VOLUME => LE::writeFloat($out, $data->volume ?? 0.0),

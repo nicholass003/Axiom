@@ -18,7 +18,7 @@ class CommandOriginDataSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : CommandOriginData{
-		$type = CommandOriginType::safe(VarInt::readUnsignedInt($in));
+		$type = CommandOriginType::fromOrdinal(VarInt::readUnsignedInt($in));
 		$uuid = CodecHelper::readUuid($in);
 		$requestId = CodecHelper::readString($in);
 
@@ -38,7 +38,7 @@ class CommandOriginDataSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof CommandOriginData);
 
-		VarInt::writeUnsignedInt($out, $data->type->value);
+		VarInt::writeUnsignedInt($out, $data->type->toOrdinal());
 		CodecHelper::writeUuid($out, $data->uuid);
 		CodecHelper::writeString($out, $data->requestId);
 

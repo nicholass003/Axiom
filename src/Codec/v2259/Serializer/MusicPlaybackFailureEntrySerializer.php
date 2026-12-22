@@ -18,7 +18,7 @@ class MusicPlaybackFailureEntrySerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : MusicPlaybackFailureEntry{
 		return new MusicPlaybackFailureEntry(
-			state: MusicPlaybackState::from(CodecHelper::readString($in)),
+			state: MusicPlaybackState::fromPacket(CodecHelper::readString($in)),
 			description: CodecHelper::readString($in)
 		);
 	}
@@ -26,7 +26,7 @@ class MusicPlaybackFailureEntrySerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof MusicPlaybackFailureEntry);
 
-		CodecHelper::writeString($out, $data->state->value);
+		CodecHelper::writeString($out, $data->state->toPacket());
 		CodecHelper::writeString($out, $data->description);
 	}
 }

@@ -21,7 +21,7 @@ class ClientboundPlayAudioContentCodec implements Codec{
         $pk = new ClientboundPlayAudioContentPacket();
         $pk->sharedMetadata = CodecHelper::readString($in);
         $pk->playbackContent = CodecHelper::readString($in);
-        $pk->playbackType = AudioContentPlaybackType::fromPacket(Byte::readUnsigned($in));
+        $pk->playbackType = AudioContentPlaybackType::fromOrdinal(Byte::readUnsigned($in));
         // The embedded PlaySound payload is unchanged from v2193.
         $pk->playSound = (new PlaySoundCodec())->decode($in, $codec);
         return $pk;
@@ -31,7 +31,7 @@ class ClientboundPlayAudioContentCodec implements Codec{
         assert($pk instanceof ClientboundPlayAudioContentPacket);
         CodecHelper::writeString($out, $pk->sharedMetadata);
         CodecHelper::writeString($out, $pk->playbackContent);
-        Byte::writeUnsigned($out, $pk->playbackType->toPacket());
+        Byte::writeUnsigned($out, $pk->playbackType->toOrdinal());
         (new PlaySoundCodec())->encode($out, $pk->playSound, $codec);
     }
 }

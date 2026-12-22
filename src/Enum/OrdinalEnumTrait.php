@@ -6,51 +6,30 @@ namespace Nicholass003\Axiom\Enum;
 
 use InvalidArgumentException;
 
-/**
- * Trait for enums serialized in packets with ordinal-based case resolution.
- * Provides helpers to read ordinal, validate and write ordinal.
- */
 trait OrdinalEnumTrait{
 
-    /**
-     * @throws InvalidArgumentException
-     */
     public static function fromOrdinal(int $ordinal) : self{
-        $cases = self::cases();
-        if(!isset($cases[$ordinal])){
-            throw new InvalidArgumentException("Invalid ordinal value $ordinal for " . static::class);
-        }
-        return $cases[$ordinal];
-    }
-
-    /**
-     * Alias for fromOrdinal, used in packet decoding.
-     *
-     * @throws InvalidArgumentException
-     */
-    public static function fromPacket(int $value) : self{
-        return self::fromOrdinal($value);
+        return self::cases()[$ordinal] ?? throw new InvalidArgumentException("Invalid ordinal value $ordinal for " . static::class);
     }
 
     public function toOrdinal() : int{
         /** @var array<string, int> $ordinals */
         static $ordinals = [];
 
-        $class = static::class;
-        if(!isset($ordinals[$class])){
-            $ordinals[$class] = [];
-            foreach(self::cases() as $i => $case){
-                $ordinals[$class][$case->name] = $i;
+        if($ordinals === []){
+            foreach(self::cases() as $ordinal => $case){
+                $ordinals[$case->name] = $ordinal;
             }
         }
 
-        return $ordinals[$class][$this->name] ?? throw new InvalidArgumentException("Unknown case: " . $this->name);
+        return $ordinals[$this->name];
     }
 
-    /**
-     * Alias for toOrdinal, used in packet encoding.
-     */
-    public function toPacket() : int{
-        return $this->toOrdinal();
+    public static function fromPacket(int|string $value) : self{
+        return self::tryFrom($value) ?? throw new InvalidArgumentException("Invalid value $value for " . static::class);
+    }
+
+    public function toPacket() : int|string{
+        return $this->value;
     }
 }

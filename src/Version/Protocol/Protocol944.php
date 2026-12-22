@@ -38,6 +38,7 @@ use Nicholass003\Axiom\Codec\v944\Serializer\Attribute\AttributeValueColorArrayS
 use Nicholass003\Axiom\Codec\v944\Serializer\Attribute\AttributeValueColorSerializer;
 use Nicholass003\Axiom\Codec\v944\Serializer\Attribute\AttributeValueColorStringSerializer;
 use Nicholass003\Axiom\Codec\v944\Serializer\Attribute\AttributeValueFloatSerializer;
+use Nicholass003\Axiom\Codec\v944\Serializer\Attribute\AttributeValueSerializer;
 use Nicholass003\Axiom\Codec\v944\Serializer\Camera\CameraFovInstructionSerializer;
 use Nicholass003\Axiom\Codec\v944\Serializer\Camera\CameraProgressOptionSerializer;
 use Nicholass003\Axiom\Codec\v944\Serializer\Camera\CameraRotationOptionSerializer;
@@ -78,6 +79,7 @@ use Nicholass003\Axiom\Data\Type\AttributesRemoveEnvironment;
 use Nicholass003\Axiom\Data\Type\AttributesUpdateEnvironment;
 use Nicholass003\Axiom\Data\Type\AttributeUpdateLayers;
 use Nicholass003\Axiom\Data\Type\AttributeUpdateLayerSettings;
+use Nicholass003\Axiom\Data\Type\AttributeValue;
 use Nicholass003\Axiom\Data\Type\AttributeValueBool;
 use Nicholass003\Axiom\Data\Type\AttributeValueColor;
 use Nicholass003\Axiom\Data\Type\AttributeValueColorArray;
@@ -164,6 +166,7 @@ class Protocol944 implements ProtocolInterface{
         $codec->register(AttributeEnvironment::class, new AttributeEnvironmentSerializer());
         $codec->register(AttributeUpdateLayerSettings::class, new AttributeUpdateLayerSettingsSerializer());
         $codec->register(AttributeUpdateLayers::class, new AttributeUpdateLayersSerializer());
+        $codec->register(AttributeValue::class, new AttributeValueSerializer());
         $codec->register(AttributeValueBool::class, new AttributeValueBoolSerializer());
         $codec->register(AttributeValueColor::class, new AttributeValueColorSerializer());
         $codec->register(AttributeValueColorArray::class, new AttributeValueColorArraySerializer());

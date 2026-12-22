@@ -26,11 +26,11 @@ class PlayerListCodec implements Codec{
         $count = VarInt::readUnsignedInt($in);
 
         for($i = 0; $i < $count; ++$i){
-            $type = PlayerListType::from(VarInt::readUnsignedInt($in));
+            $type = PlayerListType::fromPacket(VarInt::readUnsignedInt($in));
             $innerType = PlayerListType::fromOrdinal(Byte::readUnsigned($in));
 
             if($innerType !== $type){
-                throw new \RuntimeException("Unexpected inner type $innerType for player list entry type $type, expected $type");
+                throw new \RuntimeException("Expected inner type {$type->name} for player list entry, got {$innerType->name}");
             }
 
             // older protocols carry a single type per packet
@@ -72,7 +72,7 @@ class PlayerListCodec implements Codec{
                     $playFabId
                 );
             }else{
-                throw new \RuntimeException("Unknown player list entry type $type");
+                throw new \RuntimeException("Unknown player list entry type {$type->name}");
             }
         }
 
@@ -85,11 +85,11 @@ class PlayerListCodec implements Codec{
 
         foreach($pk->entries as $entry){
             if($entry->type === PlayerListType::REMOVE){
-                VarInt::writeUnsignedInt($out, $entry->type->value);
+                VarInt::writeUnsignedInt($out, $entry->type->toPacket());
                 Byte::writeUnsigned($out, $entry->type->toOrdinal());
                 CodecHelper::writeUUID($out, $entry->uuid);
             }elseif($entry->type === PlayerListType::ADD){
-                VarInt::writeUnsignedInt($out, $entry->type->value);
+                VarInt::writeUnsignedInt($out, $entry->type->toPacket());
                 Byte::writeUnsigned($out, $entry->type->toOrdinal());
                 CodecHelper::writeUUID($out, $entry->uuid);
                 CodecHelper::writeActorUniqueId($out, $entry->actorUniqueId ?? 0);

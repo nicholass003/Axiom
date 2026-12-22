@@ -28,8 +28,7 @@ final class TextCodec implements Codec{
 
         $category = Byte::readUnsigned($in);
 
-        $type = Byte::readUnsigned($in);
-        $pk->type = TextType::from($type);
+        $pk->type = TextType::safe(Byte::readUnsigned($in));
 
         switch($pk->type){
             case TextType::CHAT:

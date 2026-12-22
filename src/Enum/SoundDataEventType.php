@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum SoundDataEventType : int{
+    use PacketIntEnumTrait;
+
     case STOP = 0;
     case SET_VOLUME = 1;
     case SET_PITCH = 2;

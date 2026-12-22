@@ -6,7 +6,7 @@ namespace Nicholass003\Axiom\Enum;
 
 /** @since v2225 */
 enum CursorItemDragState : int{
-    use OrdinalEnumTrait;
+    use PacketIntEnumTrait;
 
     case START = 0;
     case STOP = 1;

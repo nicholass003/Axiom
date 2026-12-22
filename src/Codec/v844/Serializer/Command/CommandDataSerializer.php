@@ -24,7 +24,7 @@ class CommandDataSerializer implements SerializerInterface{
 			name: CodecHelper::readString($in),
 			description: CodecHelper::readString($in),
 			flags: LE::readUnsignedShort($in),
-			permission: CommandPermissions::safe(Byte::readUnsigned($in)),
+			permission: CommandPermissions::fromOrdinal(Byte::readUnsigned($in)),
 			aliasEnumIndex: LE::readSignedInt($in),
 			chainedSubCommandDataIndexes: CodecHelper::readList($in, fn($in) => LE::readUnsignedShort($in)),
 			overloads: CodecHelper::readList($in, fn($in) => $codec->read(CommandOverloadRawData::class, $in))
@@ -37,7 +37,7 @@ class CommandDataSerializer implements SerializerInterface{
 		CodecHelper::writeString($out, $data->name);
 		CodecHelper::writeString($out, $data->description);
 		LE::writeUnsignedShort($out, $data->flags);
-		Byte::writeUnsigned($out, $data->permission->value);
+		Byte::writeUnsigned($out, $data->permission->toOrdinal());
 		LE::writeSignedInt($out, $data->aliasEnumIndex);
 		CodecHelper::writeList($out, $data->chainedSubCommandDataIndexes, fn($out, $idx) => LE::writeUnsignedShort($out, $idx));
 		CodecHelper::writeList($out, $data->overloads, fn($out, $v) => $codec->write(CommandOverloadRawData::class, $out, $v));

@@ -20,23 +20,15 @@ use pmmp\encoding\VarInt;
  */
 class PlayerUpdateEntityOverridesCodec implements Codec{
 
-    private const NAMES = [
-    	0 => "clearoverrides",
-    	1 => "removeoverride",
-    	2 => "setintoverride",
-    	3 => "setfloatoverride",
-    ];
-
     public function decode(ByteBufferReader $in, CodecType $codec) : PlayerUpdateEntityOverridesPacket{
         $pk = new PlayerUpdateEntityOverridesPacket();
         $pk->actorRuntimeId = CodecHelper::readActorUniqueId($in);
         $pk->propertyIndex = VarInt::readUnsignedInt($in);
-        $ordinal = VarInt::readUnsignedInt($in);
-        $name = CodecHelper::readString($in);
-        if((self::NAMES[$ordinal] ?? null) !== $name){
-            throw new \RuntimeException("Unexpected override update type $ordinal ($name)");
+        $pk->updateType = OverrideUpdateType::fromOrdinal(VarInt::readUnsignedInt($in));
+        $innerType = CodecHelper::readString($in);
+        if($pk->updateType->value !== $innerType){
+            throw new \RuntimeException("Expected inner type {$pk->updateType->value} for override update ordinal {$pk->updateType->toOrdinal()}, got $innerType");
         }
-        $pk->updateType = OverrideUpdateType::safe($ordinal);
 
         if($pk->updateType === OverrideUpdateType::SET_INT_OVERRIDE){
             $pk->overrideValue = LE::readSignedInt($in);
@@ -51,9 +43,8 @@ class PlayerUpdateEntityOverridesCodec implements Codec{
         assert($pk instanceof PlayerUpdateEntityOverridesPacket);
         CodecHelper::writeActorUniqueId($out, $pk->actorRuntimeId);
         VarInt::writeUnsignedInt($out, $pk->propertyIndex);
-        $name = self::NAMES[$pk->updateType->value] ?? throw new \InvalidArgumentException("Unknown override update type {$pk->updateType->name}");
-        VarInt::writeUnsignedInt($out, $pk->updateType->value);
-        CodecHelper::writeString($out, $name);
+        VarInt::writeUnsignedInt($out, $pk->updateType->toOrdinal());
+        CodecHelper::writeString($out, $pk->updateType->value);
 
         if($pk->updateType === OverrideUpdateType::SET_INT_OVERRIDE){
             if(!is_int($pk->overrideValue)){

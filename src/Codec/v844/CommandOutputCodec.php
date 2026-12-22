@@ -22,7 +22,7 @@ class CommandOutputCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : CommandOutputPacket{
         $pk = new CommandOutputPacket();
         $pk->originData = $codec->read(CommandOriginData::class, $in);
-        $pk->outputType = CommandOutputType::safe(Byte::readUnsigned($in));
+        $pk->outputType = CommandOutputType::fromOrdinal(Byte::readUnsigned($in));
         $pk->successCount = VarInt::readUnsignedInt($in);
         $pk->messages = CodecHelper::readList($in, fn($i) => $codec->read(CommandOutputMessage::class, $i));
 
@@ -36,7 +36,7 @@ class CommandOutputCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof CommandOutputPacket);
         $codec->write(CommandOriginData::class, $out, $pk->originData);
-        Byte::writeUnsigned($out, $pk->outputType->value);
+        Byte::writeUnsigned($out, $pk->outputType->toOrdinal());
         VarInt::writeUnsignedInt($out, $pk->successCount);
         CodecHelper::writeList($out, $pk->messages, fn($out, $m) => $codec->write(CommandOutputMessage::class, $out, $m));
 

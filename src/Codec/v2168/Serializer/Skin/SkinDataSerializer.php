@@ -70,7 +70,7 @@ class SkinDataSerializer implements SerializerInterface{
 		$tintColorCount = VarInt::readUnsignedInt($in);
 		for($i = 0; $i < $tintColorCount; ++$i){
 			$rawPieceType = CodecHelper::readString($in);
-			$pieceType = PersonaSkinPieceType::tryFrom($rawPieceType) ?? PersonaSkinPieceType::UNKNOWN;
+			$pieceType = PersonaSkinPieceType::safe($rawPieceType);
 			$colors = [];
 			for($j = 0; $j < 4; ++$j){
 				$colors[] = CodecHelper::readColor($in);

@@ -22,7 +22,7 @@ class PlayerUpdateEntityOverridesCodec implements Codec{
         $pk = new PlayerUpdateEntityOverridesPacket();
         $pk->actorRuntimeId = CodecHelper::readActorRuntimeId($in);
         $pk->propertyIndex = VarInt::readUnsignedInt($in);
-        $pk->updateType = OverrideUpdateType::safe(Byte::readUnsigned($in));
+        $pk->updateType = OverrideUpdateType::fromOrdinal(Byte::readUnsigned($in));
 
         if($pk->updateType === OverrideUpdateType::SET_INT_OVERRIDE){
             $pk->overrideValue = LE::readSignedInt($in);
@@ -37,7 +37,7 @@ class PlayerUpdateEntityOverridesCodec implements Codec{
         assert($pk instanceof PlayerUpdateEntityOverridesPacket);
         CodecHelper::writeActorRuntimeId($out, $pk->actorRuntimeId);
         VarInt::writeUnsignedInt($out, $pk->propertyIndex);
-        Byte::writeUnsigned($out, $pk->updateType->value);
+        Byte::writeUnsigned($out, $pk->updateType->toOrdinal());
 
         if($pk->updateType === OverrideUpdateType::SET_INT_OVERRIDE){
             if(!is_int($pk->overrideValue)){

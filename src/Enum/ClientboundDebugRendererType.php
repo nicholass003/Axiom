@@ -4,32 +4,10 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Enum;
 
-enum ClientboundDebugRendererType : int{
+enum ClientboundDebugRendererType : string{
+    use OrdinalEnumTrait;
 
-    case UNKNOWN = -1;
-    case INVALID = 0;
-    case CLEAR = 1;
-    case ADD_CUBE = 2;
-
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
-
-    public static function fromString(string $value) : self{
-        return match($value){
-            "invalid" => self::INVALID,
-            "cleardebugmarkers" => self::CLEAR,
-            "adddebugmarkercube" => self::ADD_CUBE,
-            default => self::UNKNOWN,
-        };
-    }
-
-    public function toString() : string{
-        return match($this){
-            self::INVALID => "invalid",
-            self::CLEAR => "cleardebugmarkers",
-            self::ADD_CUBE => "adddebugmarkercube",
-            self::UNKNOWN => "unknown",
-        };
-    }
+    case INVALID = "invalid";
+    case CLEAR = "cleardebugmarkers";
+    case ADD_CUBE = "adddebugmarkercube";
 }

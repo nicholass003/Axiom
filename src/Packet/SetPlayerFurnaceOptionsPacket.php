@@ -6,7 +6,7 @@ namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
 use Nicholass003\Axiom\Data\Type\Furnace\FurnaceOptions;
-use Nicholass003\Axiom\Data\Type\Furnace\FurnaceType;
+use Nicholass003\Axiom\Enum\FurnaceType;
 
 /** @since v2193 */
 class SetPlayerFurnaceOptionsPacket implements Packet{

@@ -18,14 +18,14 @@ class ClientboundDebugRendererCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : ClientboundDebugRendererPacket{
         $pk = new ClientboundDebugRendererPacket();
-        $pk->type = ClientboundDebugRendererType::fromString(CodecHelper::readString($in));
+        $pk->type = ClientboundDebugRendererType::fromPacket(CodecHelper::readString($in));
         $pk->data = CodecHelper::readOptional($in, fn($i) => $codec->read(DebugMarkerData::class, $i));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ClientboundDebugRendererPacket);
-        CodecHelper::writeString($out, $pk->type->toString());
+        CodecHelper::writeString($out, $pk->type->toPacket());
         CodecHelper::writeOptional($out, $pk->data, fn($o, $v) => $codec->write(DebugMarkerData::class, $o, $v));
     }
 }

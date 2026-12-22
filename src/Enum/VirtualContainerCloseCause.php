@@ -6,6 +6,7 @@ namespace Nicholass003\Axiom\Enum;
 
 /** @since v2259 */
 enum VirtualContainerCloseCause : int{
+    use PacketIntEnumTrait;
 
     case UNKNOWN = 0;
     case USER_CLOSED = 1;

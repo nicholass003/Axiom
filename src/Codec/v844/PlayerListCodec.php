@@ -21,17 +21,9 @@ use pmmp\encoding\VarInt;
 
 class PlayerListCodec implements Codec{
 
-    private const WIRE_ADD = 0;
-    private const WIRE_REMOVE = 1;
-
     public function decode(ByteBufferReader $in, CodecType $codec) : PlayerListPacket{
         $pk = new PlayerListPacket();
-        $rawType = Byte::readUnsigned($in);
-        $pk->type = match($rawType){
-            self::WIRE_ADD => PlayerListType::ADD,
-            self::WIRE_REMOVE => PlayerListType::REMOVE,
-            default => throw new \RuntimeException("Unknown player list type $rawType")
-        };
+        $pk->type = PlayerListType::fromOrdinal(Byte::readUnsigned($in));
         $count = VarInt::readUnsignedInt($in);
         for($i = 0; $i < $count; ++$i){
             if($pk->type === PlayerListType::ADD){
@@ -96,10 +88,7 @@ class PlayerListCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof PlayerListPacket);
-        Byte::writeUnsigned($out, match($pk->type){
-            PlayerListType::ADD => self::WIRE_ADD,
-            PlayerListType::REMOVE => self::WIRE_REMOVE
-        });
+        Byte::writeUnsigned($out, $pk->type->toOrdinal());
         VarInt::writeUnsignedInt($out, count($pk->entries));
         foreach($pk->entries as $entry){
             if($pk->type === PlayerListType::ADD){

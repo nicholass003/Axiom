@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum LegacyTelemetryDataType : int{
+    use PacketIntEnumTrait;
 
     case ACHIEVEMENT = 0;
     case INTERACTION = 1;

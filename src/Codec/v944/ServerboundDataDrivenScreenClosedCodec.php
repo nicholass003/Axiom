@@ -19,13 +19,13 @@ class ServerboundDataDrivenScreenClosedCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : ServerboundDataDrivenScreenClosedPacket{
         $pk = new ServerboundDataDrivenScreenClosedPacket();
         $pk->formId = LE::readUnsignedInt($in);
-        $pk->closeReason = ScreenCloseReason::from(CodecHelper::readString($in));
+        $pk->closeReason = ScreenCloseReason::fromPacket(CodecHelper::readString($in));
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ServerboundDataDrivenScreenClosedPacket);
         LE::writeUnsignedInt($out, $pk->formId);
-        CodecHelper::writeString($out, $pk->closeReason->value);
+        CodecHelper::writeString($out, $pk->closeReason->toPacket());
     }
 }

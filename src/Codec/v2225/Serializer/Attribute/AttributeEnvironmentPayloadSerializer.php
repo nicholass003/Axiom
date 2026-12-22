@@ -23,8 +23,7 @@ class AttributeEnvironmentPayloadSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : AttributeEnvironmentPayload{
-		$rawType = VarInt::readUnsignedInt($in);
-		return match(AttributeEnvironmentPayloadType::tryFrom($rawType)){
+		return match(AttributeEnvironmentPayloadType::fromPacket(VarInt::readUnsignedInt($in))){
 			AttributeEnvironmentPayloadType::CONSTANT => new AttributeEnvironmentConstant(
 				$codec->read(AttributeValue::class, $in)
 			),
@@ -37,8 +36,7 @@ class AttributeEnvironmentPayloadSerializer implements SerializerInterface{
 				$codec->read(AttributeValue::class, $in),
 				$codec->read(AttributeValue::class, $in),
 				$codec->read(AttributeEnvironmentNoiseTransitionSettings::class, $in)
-			),
-			default => throw new \RuntimeException("Unknown AttributeEnvironmentPayload type $rawType")
+			)
 		};
 	}
 
@@ -46,15 +44,15 @@ class AttributeEnvironmentPayloadSerializer implements SerializerInterface{
 		assert($data instanceof AttributeEnvironmentPayload);
 
 		if($data instanceof AttributeEnvironmentConstant){
-			VarInt::writeUnsignedInt($out, AttributeEnvironmentPayloadType::CONSTANT->value);
+			VarInt::writeUnsignedInt($out, AttributeEnvironmentPayloadType::CONSTANT->toPacket());
 			$codec->write(AttributeValue::class, $out, $data->attribute);
 		}elseif($data instanceof AttributeEnvironmentTransition){
-			VarInt::writeUnsignedInt($out, AttributeEnvironmentPayloadType::TRANSITION->value);
+			VarInt::writeUnsignedInt($out, AttributeEnvironmentPayloadType::TRANSITION->toPacket());
 			$codec->write(AttributeValue::class, $out, $data->fromAttribute);
 			$codec->write(AttributeValue::class, $out, $data->toAttribute);
 			$codec->write(AttributeEnvironmentTransitionSettings::class, $out, $data->settings);
 		}elseif($data instanceof AttributeEnvironmentNoiseTransition){
-			VarInt::writeUnsignedInt($out, AttributeEnvironmentPayloadType::NOISE_TRANSITION->value);
+			VarInt::writeUnsignedInt($out, AttributeEnvironmentPayloadType::NOISE_TRANSITION->toPacket());
 			$codec->write(AttributeValue::class, $out, $data->fromAttribute);
 			$codec->write(AttributeValue::class, $out, $data->toAttribute);
 			$codec->write(AttributeEnvironmentNoiseTransitionSettings::class, $out, $data->settings);

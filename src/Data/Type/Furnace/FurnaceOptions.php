@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Data\Type\Furnace;
 
+use Nicholass003\Axiom\Enum\FurnaceLayout;
+use Nicholass003\Axiom\Enum\FurnaceLeftTab;
+
 final class FurnaceOptions{
 
     public function __construct(

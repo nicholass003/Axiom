@@ -23,8 +23,8 @@ class VirtualContainerCloseCodec implements Codec{
         if($pk->sessionId === 0){
             throw new \RuntimeException("The session ID of a virtual container is at least 1");
         }
-        $pk->kind = VirtualContainerCloseRequestKind::from(Byte::readUnsigned($in));
-        $pk->cause = VirtualContainerCloseCause::from(Byte::readUnsigned($in));
+        $pk->kind = VirtualContainerCloseRequestKind::fromPacket(Byte::readUnsigned($in));
+        $pk->cause = VirtualContainerCloseCause::fromPacket(Byte::readUnsigned($in));
         return $pk;
     }
 
@@ -34,7 +34,7 @@ class VirtualContainerCloseCodec implements Codec{
             throw new \InvalidArgumentException("The session ID of a virtual container is at least 1");
         }
         VarInt::writeUnsignedLong($out, $pk->sessionId);
-        Byte::writeUnsigned($out, $pk->kind->value);
-        Byte::writeUnsigned($out, $pk->cause->value);
+        Byte::writeUnsigned($out, $pk->kind->toPacket());
+        Byte::writeUnsigned($out, $pk->cause->toPacket());
     }
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nicholass003\Axiom\Codec\v2225\Serializer\Attribute;
+namespace Nicholass003\Axiom\Codec\v944\Serializer\Attribute;
 
 use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
@@ -20,19 +20,19 @@ class AttributeValueSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : AttributeValue{
-		$type = VarInt::readUnsignedInt($in);
-		return match(AttributeValueType::fromWireId($type)){
+		$type = AttributeValueType::fromPacket(VarInt::readUnsignedInt($in));
+		return match($type){
 			AttributeValueType::BOOL => $codec->read(AttributeValueBool::class, $in),
 			AttributeValueType::FLOAT => $codec->read(AttributeValueFloat::class, $in),
 			AttributeValueType::COLOR => $codec->read(AttributeValueColor::class, $in),
-			default => throw new \RuntimeException("Unknown AttributeValue type $type")
+			default => throw new \RuntimeException("Unknown AttributeValue type {$type->name}")
 		};
 	}
 
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof AttributeValue);
 
-		VarInt::writeUnsignedInt($out, $data->type->toWireId());
+		VarInt::writeUnsignedInt($out, $data->type->toPacket());
 		match($data->type){
 			AttributeValueType::BOOL => $codec->write(AttributeValueBool::class, $out, $data),
 			AttributeValueType::FLOAT => $codec->write(AttributeValueFloat::class, $out, $data),

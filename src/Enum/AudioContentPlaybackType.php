@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 /** @since v2225 */
-enum AudioContentPlaybackType : int{
+enum AudioContentPlaybackType : string{
     use OrdinalEnumTrait;
 
-    case MUSIC = 0;
-    case SOUND = 1;
+    case MUSIC = "music";
+    case SOUND = "sound";
     /** @since v2259 */
-    case CONCURRENT_MUSIC = 2;
+    case CONCURRENT_MUSIC = "concurrentmusic";
 }

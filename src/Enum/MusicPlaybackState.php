@@ -6,6 +6,7 @@ namespace Nicholass003\Axiom\Enum;
 
 /** @since v2259 */
 enum MusicPlaybackState : string{
+    use OrdinalEnumTrait;
 
     case LOCAL = "local";
     case ONLINE = "online";

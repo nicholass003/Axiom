@@ -19,7 +19,7 @@ class ClientboundOnlineMusicPlaybackResponseCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : ClientboundOnlineMusicPlaybackResponsePacket{
         $pk = new ClientboundOnlineMusicPlaybackResponsePacket();
         $pk->requestId = LE::readUnsignedInt($in);
-        $pk->state = MusicPlaybackState::from(CodecHelper::readString($in));
+        $pk->state = MusicPlaybackState::fromPacket(CodecHelper::readString($in));
         $pk->sharedMetadata = CodecHelper::readString($in);
         $pk->playbackContent = CodecHelper::readString($in);
         return $pk;
@@ -28,7 +28,7 @@ class ClientboundOnlineMusicPlaybackResponseCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ClientboundOnlineMusicPlaybackResponsePacket);
         LE::writeUnsignedInt($out, $pk->requestId);
-        CodecHelper::writeString($out, $pk->state->value);
+        CodecHelper::writeString($out, $pk->state->toPacket());
         CodecHelper::writeString($out, $pk->sharedMetadata);
         CodecHelper::writeString($out, $pk->playbackContent);
     }

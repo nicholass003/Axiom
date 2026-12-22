@@ -34,7 +34,7 @@ class RecipeIngredientSerializer implements SerializerInterface{
 			}
 		}elseif($variant === 1){
 			$name = CodecHelper::readString($in);
-			$descriptor = match(ItemDescriptorType::tryFrom($name)){
+			$descriptor = match(ItemDescriptorType::fromPacket($name)){
 				ItemDescriptorType::MOLANG => $codec->read(MolangItemDescriptor::class, $in),
 				ItemDescriptorType::TAG => $codec->read(TagItemDescriptor::class, $in),
 				ItemDescriptorType::STRING_ID_META => $codec->read(StringIdMetaItemDescriptor::class, $in),

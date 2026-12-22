@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Enum;
 
 enum SyncWorldClocksType : int{
+    use PacketIntEnumTrait;
 
     case SYNC_STATE = 0;
     case INITIALIZE_REGISTRY = 1;

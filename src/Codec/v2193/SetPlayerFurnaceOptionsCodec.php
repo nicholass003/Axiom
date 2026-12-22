@@ -7,7 +7,7 @@ namespace Nicholass003\Axiom\Codec\v2193;
 use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Data\Type\Furnace\FurnaceOptions;
-use Nicholass003\Axiom\Data\Type\Furnace\FurnaceType;
+use Nicholass003\Axiom\Enum\FurnaceType;
 use Nicholass003\Axiom\Packet\Packet;
 use Nicholass003\Axiom\Packet\SetPlayerFurnaceOptionsPacket;
 use pmmp\encoding\Byte;

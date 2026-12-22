@@ -18,7 +18,7 @@ class ClientboundDebugRendererCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : ClientboundDebugRendererPacket{
         $pk = new ClientboundDebugRendererPacket();
-        $pk->type = ClientboundDebugRendererType::safe(LE::readUnsignedInt($in));
+        $pk->type = ClientboundDebugRendererType::fromOrdinal(LE::readUnsignedInt($in));
         if($pk->type === ClientboundDebugRendererType::ADD_CUBE){
             $pk->text = CodecHelper::readString($in);
             $pk->position = CodecHelper::readVec3($in);
@@ -33,7 +33,7 @@ class ClientboundDebugRendererCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof ClientboundDebugRendererPacket);
-        LE::writeUnsignedInt($out, $pk->type->value);
+        LE::writeUnsignedInt($out, $pk->type->toOrdinal());
         if($pk->type === ClientboundDebugRendererType::ADD_CUBE){
             CodecHelper::writeString($out, $pk->text);
             CodecHelper::writeVec3($out, $pk->position);

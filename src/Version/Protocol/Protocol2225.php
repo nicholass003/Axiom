@@ -23,7 +23,6 @@ use Nicholass003\Axiom\Codec\v2225\Serializer\Attribute\AttributeLayerSerializer
 use Nicholass003\Axiom\Codec\v2225\Serializer\Attribute\AttributesRemoveEnvironmentSerializer;
 use Nicholass003\Axiom\Codec\v2225\Serializer\Attribute\AttributesUpdateEnvironmentSerializer;
 use Nicholass003\Axiom\Codec\v2225\Serializer\Attribute\AttributeUpdateLayerSettingsSerializer;
-use Nicholass003\Axiom\Codec\v2225\Serializer\Attribute\AttributeValueSerializer;
 use Nicholass003\Axiom\Codec\v2225\Serializer\AttributeEnvironmentSerializer;
 use Nicholass003\Axiom\Codec\v2225\Serializer\DimensionDataSerializer;
 use Nicholass003\Axiom\Codec\v2225\Serializer\EntityDiagnosticTimingInfoSerializer;
@@ -54,7 +53,6 @@ use Nicholass003\Axiom\Data\Type\AttributeLayer;
 use Nicholass003\Axiom\Data\Type\AttributesRemoveEnvironment;
 use Nicholass003\Axiom\Data\Type\AttributesUpdateEnvironment;
 use Nicholass003\Axiom\Data\Type\AttributeUpdateLayerSettings;
-use Nicholass003\Axiom\Data\Type\AttributeValue;
 use Nicholass003\Axiom\Data\Type\DimensionData;
 use Nicholass003\Axiom\Data\Type\EntityDiagnosticTimingInfo;
 use Nicholass003\Axiom\Data\Type\Inventory\ReleaseItemTransactionData;
@@ -116,7 +114,6 @@ class Protocol2225 implements ProtocolInterface{
         $codec->register(PlayerPartyInfo::class, new PlayerPartyInfoSerializer());
         $codec->register(MatchmakingStateOptions::class, new MatchmakingStateOptionsSerializer());
         $codec->register(AudioContentRegistrationEntry::class, new AudioContentRegistrationEntrySerializer());
-        $codec->register(AttributeValue::class, new AttributeValueSerializer());
         $codec->register(AttributeEnvironmentPayload::class, new AttributeEnvironmentPayloadSerializer());
         $codec->register(AttributeEnvironmentTransitionSettings::class, new AttributeEnvironmentTransitionSettingsSerializer());
         $codec->register(AttributeEnvironmentNoiseTransitionSettings::class, new AttributeEnvironmentNoiseTransitionSettingsSerializer());

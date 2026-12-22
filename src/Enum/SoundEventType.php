@@ -4,27 +4,12 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Enum;
 
-enum SoundEventType : int{
+enum SoundEventType : string{
 
-    case UNKNOWN = -1;
-    case STOP = 0;
+    case UNKNOWN = "Unknown";
+    case STOP = "Stop";
 
-    public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
-    }
-
-    public static function fromString(string $value) : self{
-        return match(strtolower($value)){
-            "stop" => self::STOP,
-            default => self::UNKNOWN,
-        };
-    }
-
-    public function toString() : string{
-        $value = match($this){
-            self::STOP => "stop",
-            self::UNKNOWN => "unknown",
-        };
-        return ucwords($value);
+    public static function safe(string $value) : self{
+        return self::tryFrom(ucwords(strtolower($value))) ?? self::UNKNOWN;
     }
 }

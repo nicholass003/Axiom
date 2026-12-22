@@ -21,7 +21,7 @@ class CameraProgressOptionSerializer implements SerializerInterface{
 		return new CameraProgressOption(
 			value: LE::readFloat($in),
 			time: LE::readFloat($in),
-			easeType: CameraSetInstructionEaseType::fromString(CodecHelper::readString($in))
+			easeType: CameraSetInstructionEaseType::fromPacket(CodecHelper::readString($in))
 		);
 	}
 
@@ -30,6 +30,6 @@ class CameraProgressOptionSerializer implements SerializerInterface{
 
 		LE::writeFloat($out, $data->value);
 		LE::writeFloat($out, $data->time);
-		CodecHelper::writeString($out, $data->easeType->toString());
+		CodecHelper::writeString($out, $data->easeType->toPacket());
 	}
 }

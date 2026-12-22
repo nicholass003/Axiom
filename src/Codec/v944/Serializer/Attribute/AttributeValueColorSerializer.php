@@ -20,12 +20,9 @@ class AttributeValueColorSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : AttributeValueColor{
-		$type = AttributeValueColorType::fromWireId(VarInt::readUnsignedInt($in));
-
-		$value = match($type){
+		$value = match(AttributeValueColorType::fromPacket(VarInt::readUnsignedInt($in))){
 			AttributeValueColorType::HEX => $codec->read(AttributeValueColorString::class, $in),
 			AttributeValueColorType::RGB => $codec->read(AttributeValueColorArray::class, $in),
-			default => throw new \RuntimeException("Unknown AttributeValueColor type"),
 		};
 
 		$operation = CodecHelper::readString($in);
@@ -39,7 +36,7 @@ class AttributeValueColorSerializer implements SerializerInterface{
     public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
         assert($data instanceof AttributeValueColor);
 
-        VarInt::writeUnsignedInt($out, $data->value->type->toWireId());
+        VarInt::writeUnsignedInt($out, $data->value->type->toPacket());
         match(true){
             $data->value instanceof AttributeValueColorString => $codec->write(AttributeValueColorString::class, $out, $data->value),
             $data->value instanceof AttributeValueColorArray => $codec->write(AttributeValueColorArray::class, $out, $data->value),

@@ -19,7 +19,7 @@ class CommandOriginDataSerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : CommandOriginData{
 		return new CommandOriginData(
-			type: CommandOriginType::fromString(CodecHelper::readString($in)),
+			type: CommandOriginType::fromPacket(CodecHelper::readString($in)),
 			uuid: CodecHelper::readUuid($in),
 			requestId: CodecHelper::readString($in),
 			playerActorUniqueId: LE::readSignedLong($in)
@@ -29,7 +29,7 @@ class CommandOriginDataSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof CommandOriginData);
 
-		CodecHelper::writeString($out, $data->type->toString());
+		CodecHelper::writeString($out, $data->type->toPacket());
 		CodecHelper::writeUuid($out, $data->uuid);
 		CodecHelper::writeString($out, $data->requestId);
 		LE::writeSignedLong($out, $data->playerActorUniqueId);
