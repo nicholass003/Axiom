@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Codec\v2168\Serializer\Inventory\StackRequest;
 
-use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;

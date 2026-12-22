@@ -42,13 +42,13 @@ class ClientboundUpdateSoundDataCodec implements Codec{
         assert($pk instanceof ClientboundUpdateSoundDataPacket);
 
         $events = array_values(array_filter([
-            $pk->stopEvent,
-            $pk->volumeEvent,
-            $pk->pitchEvent,
-            $pk->fadeEvent,
-            $pk->seekToEvent,
-            $pk->pauseEvent,
-            $pk->resumeEvent
+        	$pk->stopEvent,
+        	$pk->volumeEvent,
+        	$pk->pitchEvent,
+        	$pk->fadeEvent,
+        	$pk->seekToEvent,
+        	$pk->pauseEvent,
+        	$pk->resumeEvent
         ], static fn(?SoundDataEvent $e) : bool => $e !== null));
 
         if(count($events) !== 1){

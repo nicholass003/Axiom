@@ -21,10 +21,10 @@ use pmmp\encoding\VarInt;
 class PlayerUpdateEntityOverridesCodec implements Codec{
 
     private const NAMES = [
-        0 => "clearoverrides",
-        1 => "removeoverride",
-        2 => "setintoverride",
-        3 => "setfloatoverride",
+    	0 => "clearoverrides",
+    	1 => "removeoverride",
+    	2 => "setintoverride",
+    	3 => "setfloatoverride",
     ];
 
     public function decode(ByteBufferReader $in, CodecType $codec) : PlayerUpdateEntityOverridesPacket{

@@ -9,9 +9,9 @@ use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\LoomStackRequestAction;
+use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
-use pmmp\encoding\Byte;
 
 class LoomStackRequestActionSerializer implements SerializerInterface{
 	use StatelessForkable;

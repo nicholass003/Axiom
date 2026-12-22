@@ -7,11 +7,11 @@ namespace Nicholass003\Axiom\Codec\v2259;
 use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
+use Nicholass003\Axiom\Data\Type\MusicPlaybackFailureEntry;
+use Nicholass003\Axiom\Packet\ClientboundMusicPlaybackFailurePacket;
 use Nicholass003\Axiom\Packet\Packet;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
-use Nicholass003\Axiom\Data\Type\MusicPlaybackFailureEntry;
-use Nicholass003\Axiom\Packet\ClientboundMusicPlaybackFailurePacket;
 
 class ClientboundMusicPlaybackFailureCodec implements Codec{
 

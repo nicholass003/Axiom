@@ -7,12 +7,12 @@ namespace Nicholass003\Axiom\Codec\v2259;
 use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
-use Nicholass003\Axiom\Packet\Packet;
-use pmmp\encoding\ByteBufferReader;
-use pmmp\encoding\ByteBufferWriter;
 use Nicholass003\Axiom\Data\Type\ItemStackWrapper;
+use Nicholass003\Axiom\Packet\Packet;
 use Nicholass003\Axiom\Packet\VirtualContainerOpenPacket;
 use pmmp\encoding\Byte;
+use pmmp\encoding\ByteBufferReader;
+use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
 
 class VirtualContainerOpenCodec implements Codec{

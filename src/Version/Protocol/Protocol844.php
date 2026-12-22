@@ -245,9 +245,9 @@ use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\DeprecatedCr
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\DestroyStackRequestActionSerializer;
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\DropStackRequestActionSerializer;
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\GrindstoneStackRequestActionSerializer;
+use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\ItemStackRequestSerializer;
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\ItemStackRequestSlotInfoSerializer;
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\LabTableCombineStackRequestActionSerializer;
-use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\ItemStackRequestSerializer;
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\LoomStackRequestActionSerializer;
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\MineBlockStackRequestActionSerializer;
 use Nicholass003\Axiom\Codec\v844\Serializer\Inventory\StackRequest\PlaceStackRequestActionSerializer;
@@ -462,9 +462,9 @@ use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\DeprecatedCraftingResult
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\DestroyStackRequestAction;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\DropStackRequestAction;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\GrindstoneStackRequestAction;
+use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\ItemStackRequest;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\ItemStackRequestSlotInfo;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\LabTableCombineStackRequestAction;
-use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\ItemStackRequest;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\LoomStackRequestAction;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\MineBlockStackRequestAction;
 use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\PlaceStackRequestAction;

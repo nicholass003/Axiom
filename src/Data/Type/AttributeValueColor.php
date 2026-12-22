@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Data\Type;
 
-use Nicholass003\Axiom\Enum\AttributeValueColorType;
 use Nicholass003\Axiom\Enum\AttributeValueType;
 
 class AttributeValueColor extends AttributeValue{

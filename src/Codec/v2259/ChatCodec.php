@@ -7,12 +7,12 @@ namespace Nicholass003\Axiom\Codec\v2259;
 use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
-use Nicholass003\Axiom\Packet\Packet;
-use pmmp\encoding\ByteBufferReader;
-use pmmp\encoding\ByteBufferWriter;
 use Nicholass003\Axiom\Data\Type\Chat\ChatFormatting;
 use Nicholass003\Axiom\Data\Type\Chat\SignedChat;
 use Nicholass003\Axiom\Packet\ChatPacket;
+use Nicholass003\Axiom\Packet\Packet;
+use pmmp\encoding\ByteBufferReader;
+use pmmp\encoding\ByteBufferWriter;
 
 class ChatCodec implements Codec{
 

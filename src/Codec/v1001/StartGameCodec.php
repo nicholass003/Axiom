@@ -11,7 +11,6 @@ use Nicholass003\Axiom\Data\Type\BlockPaletteEntry;
 use Nicholass003\Axiom\Data\Type\LevelSettingsData;
 use Nicholass003\Axiom\Data\Type\NetworkPermissionsData;
 use Nicholass003\Axiom\Data\Type\PlayerMovementSettingsData;
-use Nicholass003\Axiom\Data\Type\PresenceConfig;
 use Nicholass003\Axiom\Data\Type\ServerJoinInformation;
 use Nicholass003\Axiom\Data\Type\ServerTelemetryData;
 use Nicholass003\Axiom\Packet\Packet;

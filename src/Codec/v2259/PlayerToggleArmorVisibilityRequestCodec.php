@@ -8,9 +8,9 @@ use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Packet\Packet;
+use Nicholass003\Axiom\Packet\PlayerToggleArmorVisibilityRequestPacket;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
-use Nicholass003\Axiom\Packet\PlayerToggleArmorVisibilityRequestPacket;
 
 class PlayerToggleArmorVisibilityRequestCodec implements Codec{
 

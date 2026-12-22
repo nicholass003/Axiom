@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Codec\v2225;
 
-use Nicholass003\Axiom\Enum\HandSlot;
 use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Enum\AnimateAction;
+use Nicholass003\Axiom\Enum\HandSlot;
 use Nicholass003\Axiom\Packet\AnimatePacket;
 use Nicholass003\Axiom\Packet\Packet;
 use pmmp\encoding\Byte;

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Data\Type;
 
 use Nicholass003\Axiom\Codec\Common\BitSet;
+use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\ItemStackRequest;
 use Nicholass003\Axiom\Enum\InputMode;
 use Nicholass003\Axiom\Enum\PlayMode;
-use Nicholass003\Axiom\Data\Type\Inventory\StackRequest\ItemStackRequest;
 
 class PlayerAuthInputData{
 

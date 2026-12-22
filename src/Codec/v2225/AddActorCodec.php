@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Codec\v2225;
 
-use Nicholass003\Axiom\Data\Type\PassengerOfBlockData;
 use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Data\Type\Attribute;
 use Nicholass003\Axiom\Data\Type\MetadataEntry;
+use Nicholass003\Axiom\Data\Type\PassengerOfBlockData;
 use Nicholass003\Axiom\Data\Type\PropertySyncData;
 use Nicholass003\Axiom\Packet\AddActorPacket;
 use Nicholass003\Axiom\Packet\Packet;

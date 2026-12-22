@@ -8,7 +8,6 @@ use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Data\Type\BlockPaletteEntry;
-use Nicholass003\Axiom\Data\Type\GatheringJoinInfo;
 use Nicholass003\Axiom\Data\Type\LevelSettingsData;
 use Nicholass003\Axiom\Data\Type\NetworkPermissionsData;
 use Nicholass003\Axiom\Data\Type\PlayerMovementSettingsData;

@@ -14,7 +14,6 @@ use Nicholass003\Axiom\Packet\ResourcePackStackPacket;
 use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
-use pmmp\encoding\VarInt;
 
 class ResourcePackStackCodec implements Codec{
 

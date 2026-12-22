@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Codec\v2225;
 
-use Nicholass003\Axiom\Data\Type\PassengerOfBlockData;
-use Nicholass003\Axiom\Codec\v844\UpdateAbilitiesCodec;
 use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
+use Nicholass003\Axiom\Codec\v844\UpdateAbilitiesCodec;
 use Nicholass003\Axiom\Data\Type\ItemStackWrapper;
 use Nicholass003\Axiom\Data\Type\MetadataEntry;
+use Nicholass003\Axiom\Data\Type\PassengerOfBlockData;
 use Nicholass003\Axiom\Data\Type\PropertySyncData;
 use Nicholass003\Axiom\Packet\AddPlayerPacket;
 use Nicholass003\Axiom\Packet\Packet;

@@ -13,7 +13,6 @@ use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
-use pmmp\encoding\VarInt;
 
 class StructureSettingsSerializer implements SerializerInterface{
 	use StatelessForkable;

@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Codec\v944\Serializer\SyncWorldClock;
 
-use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
-use Nicholass003\Axiom\Data\Type\SyncWorldClockStateData;
 use Nicholass003\Axiom\Data\Type\SyncWorldClocksSyncState;
+use Nicholass003\Axiom\Data\Type\SyncWorldClockStateData;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;

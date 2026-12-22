@@ -6,7 +6,6 @@ namespace Nicholass003\Axiom\Codec\v41;
 
 use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecType;
-use Nicholass003\Axiom\Codec\LegacyBinaryStreamHelper as Binary;
 use Nicholass003\Axiom\Data\Type\Legacy\EntityMovement;
 use Nicholass003\Axiom\Packet\Legacy\MoveEntityPacket;
 use Nicholass003\Axiom\Packet\Packet;

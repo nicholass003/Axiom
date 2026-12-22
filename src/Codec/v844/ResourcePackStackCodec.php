@@ -13,7 +13,6 @@ use Nicholass003\Axiom\Packet\Packet;
 use Nicholass003\Axiom\Packet\ResourcePackStackPacket;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
-use pmmp\encoding\VarInt;
 
 class ResourcePackStackCodec implements Codec{
 
