@@ -26,7 +26,7 @@ class NetworkInventoryActionSerializer implements SerializerInterface{
 		match($sourceType){
 			InventoryActionSourceType::CONTAINER => $windowId = VarInt::readSignedInt($in),
 			InventoryActionSourceType::WORLD => $sourceFlags = VarInt::readUnsignedInt($in),
-			InventoryActionSourceType::CREATIVE => null,
+			InventoryActionSourceType::GLOBAL, InventoryActionSourceType::CREATIVE => null,
 			InventoryActionSourceType::TODO => $windowId = VarInt::readSignedInt($in)
 		};
 
@@ -48,7 +48,7 @@ class NetworkInventoryActionSerializer implements SerializerInterface{
 		match($data->sourceType){
 			InventoryActionSourceType::CONTAINER => VarInt::writeSignedInt($out, $data->windowId ?? throw new \InvalidArgumentException("Window ID required for source type " . $data->sourceType->name)),
 			InventoryActionSourceType::WORLD => VarInt::writeUnsignedInt($out, $data->sourceFlags ?? 0),
-			InventoryActionSourceType::CREATIVE => null,
+			InventoryActionSourceType::GLOBAL, InventoryActionSourceType::CREATIVE => null,
 			InventoryActionSourceType::TODO => VarInt::writeSignedInt($out, $data->windowId ?? throw new \InvalidArgumentException("Window ID required for source type " . $data->sourceType->name))
 		};
 
