@@ -28,20 +28,20 @@ class ScorePacketEntrySerializer implements SerializerInterface{
 		$actorUniqueId = null;
 		$customName = null;
 
-        if(!$isRemove){
-            $type = ScorePacketEntryType::fromOrdinal(Byte::readUnsigned($in));
-            switch($type){
-                case ScorePacketEntryType::CHANGE_PLAYER:
-                case ScorePacketEntryType::CHANGE_ENTITY:
-                    $actorUniqueId = CodecHelper::readActorUniqueId($in);
-                    break;
-                case ScorePacketEntryType::CHANGE_FAKE_PLAYER:
-                    $customName = CodecHelper::readString($in);
-                    break;
-                default:
-                    throw new \RuntimeException("Unknown score entry type {$type->value}");
-            }
-        }
+		if(!$isRemove){
+			$type = ScorePacketEntryType::fromOrdinal(Byte::readUnsigned($in));
+			switch($type){
+				case ScorePacketEntryType::CHANGE_PLAYER:
+				case ScorePacketEntryType::CHANGE_ENTITY:
+					$actorUniqueId = CodecHelper::readActorUniqueId($in);
+					break;
+				case ScorePacketEntryType::CHANGE_FAKE_PLAYER:
+					$customName = CodecHelper::readString($in);
+					break;
+				default:
+					throw new \RuntimeException("Unknown score entry type {$type->value}");
+			}
+		}
 
 		return new ScorePacketEntry(
 			scoreboardId: $scoreboardId,
@@ -56,29 +56,29 @@ class ScorePacketEntrySerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec, bool $isRemove = false) : void{
 		assert($data instanceof ScorePacketEntry);
 
-        VarInt::writeSignedLong($out, $data->scoreboardId);
-        CodecHelper::writeString($out, $data->objectiveName);
-        LE::writeSignedInt($out, $data->score);
+		VarInt::writeSignedLong($out, $data->scoreboardId);
+		CodecHelper::writeString($out, $data->objectiveName);
+		LE::writeSignedInt($out, $data->score);
 
-        if(!$isRemove){
-            Byte::writeUnsigned($out, $data->type->toOrdinal());
-            switch($data->type){
-                case ScorePacketEntryType::CHANGE_PLAYER:
-                case ScorePacketEntryType::CHANGE_ENTITY:
-                    if($data->actorUniqueId === null){
-                        throw new \InvalidArgumentException("ActorUniqueId required for player/entity type");
-                    }
-                    CodecHelper::writeActorUniqueId($out, $data->actorUniqueId);
-                    break;
-                case ScorePacketEntryType::CHANGE_FAKE_PLAYER:
-                    if($data->customName === null){
-                        throw new \InvalidArgumentException("CustomName required for fake player type");
-                    }
-                    CodecHelper::writeString($out, $data->customName);
-                    break;
-                default:
-                    throw new \InvalidArgumentException("Unknown score entry type {$data->type->value}");
-            }
-        }
+		if(!$isRemove){
+			Byte::writeUnsigned($out, $data->type->toOrdinal());
+			switch($data->type){
+				case ScorePacketEntryType::CHANGE_PLAYER:
+				case ScorePacketEntryType::CHANGE_ENTITY:
+					if($data->actorUniqueId === null){
+						throw new \InvalidArgumentException("ActorUniqueId required for player/entity type");
+					}
+					CodecHelper::writeActorUniqueId($out, $data->actorUniqueId);
+					break;
+				case ScorePacketEntryType::CHANGE_FAKE_PLAYER:
+					if($data->customName === null){
+						throw new \InvalidArgumentException("CustomName required for fake player type");
+					}
+					CodecHelper::writeString($out, $data->customName);
+					break;
+				default:
+					throw new \InvalidArgumentException("Unknown score entry type {$data->type->value}");
+			}
+		}
 	}
 }

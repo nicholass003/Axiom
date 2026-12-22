@@ -33,15 +33,15 @@ class AttributeValueColorSerializer implements SerializerInterface{
 		);
 	}
 
-    public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
-        assert($data instanceof AttributeValueColor);
+	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
+		assert($data instanceof AttributeValueColor);
 
-        VarInt::writeUnsignedInt($out, $data->value->type->toPacket());
-        match(true){
-            $data->value instanceof AttributeValueColorString => $codec->write(AttributeValueColorString::class, $out, $data->value),
-            $data->value instanceof AttributeValueColorArray => $codec->write(AttributeValueColorArray::class, $out, $data->value),
-            default => throw new \RuntimeException("Unknown AttributeValueColor type"),
-        };
-        CodecHelper::writeString($out, $data->operation);
-    }
+		VarInt::writeUnsignedInt($out, $data->value->type->toPacket());
+		match(true){
+			$data->value instanceof AttributeValueColorString => $codec->write(AttributeValueColorString::class, $out, $data->value),
+			$data->value instanceof AttributeValueColorArray => $codec->write(AttributeValueColorArray::class, $out, $data->value),
+			default => throw new \RuntimeException("Unknown AttributeValueColor type"),
+		};
+		CodecHelper::writeString($out, $data->operation);
+	}
 }

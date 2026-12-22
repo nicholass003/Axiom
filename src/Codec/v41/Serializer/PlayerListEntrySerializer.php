@@ -14,18 +14,18 @@ use pmmp\encoding\ByteBufferWriter;
 
 /** @since v41 */
 class PlayerListEntrySerializer implements SerializerInterface{
-    use StatelessForkable;
+	use StatelessForkable;
 
-    public function read(ByteBufferReader $in, CodecType $codec) : PlayerListEntry{
-        return new PlayerListEntry(Binary::readUUID($in), Binary::readLong($in), Binary::readString($in), Binary::readString($in), Binary::readString($in));
-    }
+	public function read(ByteBufferReader $in, CodecType $codec) : PlayerListEntry{
+		return new PlayerListEntry(Binary::readUUID($in), Binary::readLong($in), Binary::readString($in), Binary::readString($in), Binary::readString($in));
+	}
 
-    public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
-        assert($data instanceof PlayerListEntry);
-        Binary::writeUUID($out, $data->uuid);
-        Binary::writeLong($out, $data->eid);
-        Binary::writeString($out, $data->username);
-        Binary::writeString($out, $data->skinName);
-        Binary::writeString($out, $data->skin);
-    }
+	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
+		assert($data instanceof PlayerListEntry);
+		Binary::writeUUID($out, $data->uuid);
+		Binary::writeLong($out, $data->eid);
+		Binary::writeString($out, $data->username);
+		Binary::writeString($out, $data->skinName);
+		Binary::writeString($out, $data->skin);
+	}
 }

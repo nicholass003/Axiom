@@ -40,7 +40,7 @@ class DeprecatedCraftingResultsStackRequestActionSerializer implements Serialize
 		assert($data instanceof DeprecatedCraftingResultsStackRequestAction);
 
 		//actions from older protocols only know numeric item ids, which cannot be expressed as a descriptor here
-		$entries = $data->entries ?? array_map(static fn(ItemStack $item) => new DeprecatedCraftingResultsEntry(
+		$entries = $data->entries ?? array_map(fn(ItemStack $item) => new DeprecatedCraftingResultsEntry(
 			descriptor: null,
 			count: $item->count,
 			blockRuntimeId: $item->blockRuntimeId & 0xffffffff,

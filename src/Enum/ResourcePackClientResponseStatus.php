@@ -7,10 +7,10 @@ namespace Nicholass003\Axiom\Enum;
 enum ResourcePackClientResponseStatus : string{
     use OrdinalEnumTrait;
 
-	case STATUS_REFUSED = "cancel";
-	case STATUS_SEND_PACKS = "downloading";
-	case STATUS_HAVE_ALL_PACKS = "downloadingfinished";
-	case STATUS_COMPLETED = "resourcepackstackfinished";
+    case STATUS_REFUSED = "cancel";
+    case STATUS_SEND_PACKS = "downloading";
+    case STATUS_HAVE_ALL_PACKS = "downloadingfinished";
+    case STATUS_COMPLETED = "resourcepackstackfinished";
 
     public static function fromLegacyIndex(int $index) : self{
         return match($index){

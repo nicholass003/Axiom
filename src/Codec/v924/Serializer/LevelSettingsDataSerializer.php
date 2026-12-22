@@ -75,9 +75,9 @@ class LevelSettingsDataSerializer implements SerializerInterface{
 			$isPlayerModifiable = CodecHelper::readBool($in);
 			$type = GameRuleType::safe(VarInt::readUnsignedInt($in));
 			$gameRules[$name] = match($type){
-                GameRuleType::BOOL => $codec->get(BoolGameRule::class)->read($in, $codec, $isPlayerModifiable),
-                GameRuleType::INT => $codec->get(IntGameRule::class)->read($in, $codec, true, $isPlayerModifiable),
-                GameRuleType::FLOAT => $codec->get(FloatGameRule::class)->read($in, $codec, $isPlayerModifiable),
+				GameRuleType::BOOL => $codec->get(BoolGameRule::class)->read($in, $codec, $isPlayerModifiable),
+				GameRuleType::INT => $codec->get(IntGameRule::class)->read($in, $codec, true, $isPlayerModifiable),
+				GameRuleType::FLOAT => $codec->get(FloatGameRule::class)->read($in, $codec, $isPlayerModifiable),
 				default => throw new \RuntimeException("Unknown game rule type")
 			};
 		}

@@ -6,14 +6,14 @@ namespace Nicholass003\Axiom\Data\Type\Biome;
 
 class BiomeReplacementData{
 
-	/**
-	 * @param list<int> $targetBiomes
-	 */
-	public function __construct(
-		public readonly int $biome,
-		public readonly int $dimension,
-		public readonly array $targetBiomes,
-		public readonly float $amount,
-		public readonly int $replacementIndex
-	){}
+    /**
+     * @param list<int> $targetBiomes
+     */
+    public function __construct(
+        public readonly int $biome,
+        public readonly int $dimension,
+        public readonly array $targetBiomes,
+        public readonly float $amount,
+        public readonly int $replacementIndex
+    ){}
 }

@@ -14,25 +14,25 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 
 class WhiskerScopeDataSummarySerializer implements SerializerInterface{
-    use StatelessForkable;
+	use StatelessForkable;
 
-    public function read(ByteBufferReader $in, CodecType $codec) : WhiskerScopeDataSummary{
-        return new WhiskerScopeDataSummary(
-            label: CodecHelper::readString($in),
-            identation: CodecHelper::readString($in),
-            totalHighCostNS: LE::readUnsignedLong($in),
-            totalMidCostNS: LE::readUnsignedLong($in),
-            totalLowCostNS: LE::readUnsignedLong($in)
-        );
-    }
+	public function read(ByteBufferReader $in, CodecType $codec) : WhiskerScopeDataSummary{
+		return new WhiskerScopeDataSummary(
+			label: CodecHelper::readString($in),
+			identation: CodecHelper::readString($in),
+			totalHighCostNS: LE::readUnsignedLong($in),
+			totalMidCostNS: LE::readUnsignedLong($in),
+			totalLowCostNS: LE::readUnsignedLong($in)
+		);
+	}
 
-    public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
-        assert($data instanceof WhiskerScopeDataSummary);
+	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
+		assert($data instanceof WhiskerScopeDataSummary);
 
-        CodecHelper::writeString($out, $data->label);
-        CodecHelper::writeString($out, $data->identation);
-        LE::writeUnsignedLong($out, $data->totalHighCostNS);
-        LE::writeUnsignedLong($out, $data->totalMidCostNS);
-        LE::writeUnsignedLong($out, $data->totalLowCostNS);
-    }
+		CodecHelper::writeString($out, $data->label);
+		CodecHelper::writeString($out, $data->identation);
+		LE::writeUnsignedLong($out, $data->totalHighCostNS);
+		LE::writeUnsignedLong($out, $data->totalMidCostNS);
+		LE::writeUnsignedLong($out, $data->totalLowCostNS);
+	}
 }

@@ -15,23 +15,23 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 
 class EntityDiagnosticTimingInfoSerializer implements SerializerInterface{
-    use StatelessForkable;
+	use StatelessForkable;
 
-    public function read(ByteBufferReader $in, CodecType $codec) : EntityDiagnosticTimingInfo{
-        return new EntityDiagnosticTimingInfo(
-            displayName: CodecHelper::readString($in),
-            entity: CodecHelper::readString($in),
-            timeInNS: LE::readUnsignedLong($in),
-            percentOfTotal: Byte::readUnsigned($in)
-        );
-    }
+	public function read(ByteBufferReader $in, CodecType $codec) : EntityDiagnosticTimingInfo{
+		return new EntityDiagnosticTimingInfo(
+			displayName: CodecHelper::readString($in),
+			entity: CodecHelper::readString($in),
+			timeInNS: LE::readUnsignedLong($in),
+			percentOfTotal: Byte::readUnsigned($in)
+		);
+	}
 
-    public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
-        assert($data instanceof EntityDiagnosticTimingInfo);
+	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
+		assert($data instanceof EntityDiagnosticTimingInfo);
 
-        CodecHelper::writeString($out, $data->displayName);
-        CodecHelper::writeString($out, $data->entity);
-        LE::writeUnsignedLong($out, $data->timeInNS);
-        Byte::writeUnsigned($out, $data->percentOfTotal);
-    }
+		CodecHelper::writeString($out, $data->displayName);
+		CodecHelper::writeString($out, $data->entity);
+		LE::writeUnsignedLong($out, $data->timeInNS);
+		Byte::writeUnsigned($out, $data->percentOfTotal);
+	}
 }

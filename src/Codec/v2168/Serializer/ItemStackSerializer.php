@@ -18,21 +18,21 @@ class ItemStackSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : ItemStack{
-        $id = VarInt::readSignedInt($in);
-        $count = LE::readUnsignedShort($in);
-        $meta = VarInt::readUnsignedInt($in);
-        $blockRuntimeId = VarInt::readSignedInt($in);
-        $rawExtraData = CodecHelper::readString($in);
-        return new ItemStack($id, $meta, $count, $blockRuntimeId, $rawExtraData);
+		$id = VarInt::readSignedInt($in);
+		$count = LE::readUnsignedShort($in);
+		$meta = VarInt::readUnsignedInt($in);
+		$blockRuntimeId = VarInt::readSignedInt($in);
+		$rawExtraData = CodecHelper::readString($in);
+		return new ItemStack($id, $meta, $count, $blockRuntimeId, $rawExtraData);
 	}
 
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof ItemStack);
 
-        VarInt::writeSignedInt($out, $data->id);
-        LE::writeUnsignedShort($out, $data->count);
-        VarInt::writeUnsignedInt($out, $data->meta);
-        VarInt::writeSignedInt($out, $data->blockRuntimeId);
-        CodecHelper::writeString($out, $data->rawExtraData);
+		VarInt::writeSignedInt($out, $data->id);
+		LE::writeUnsignedShort($out, $data->count);
+		VarInt::writeUnsignedInt($out, $data->meta);
+		VarInt::writeSignedInt($out, $data->blockRuntimeId);
+		CodecHelper::writeString($out, $data->rawExtraData);
 	}
 }

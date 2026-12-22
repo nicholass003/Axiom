@@ -28,10 +28,10 @@ class MobEquipmentCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof MobEquipmentPacket);
-		CodecHelper::writeActorRuntimeId($out, $pk->actorRuntimeId);
-		$codec->write(ItemStackWrapper::class, $out, $pk->item);
-		Byte::writeUnsigned($out, $pk->inventorySlot);
-		Byte::writeUnsigned($out, $pk->hotbarSlot);
-		Byte::writeUnsigned($out, $pk->windowId);
+        CodecHelper::writeActorRuntimeId($out, $pk->actorRuntimeId);
+        $codec->write(ItemStackWrapper::class, $out, $pk->item);
+        Byte::writeUnsigned($out, $pk->inventorySlot);
+        Byte::writeUnsigned($out, $pk->hotbarSlot);
+        Byte::writeUnsigned($out, $pk->windowId);
     }
 }

@@ -12,11 +12,11 @@ class MobArmorEquipmentPacket implements Packet{
     public const ID = PacketIds::MOB_ARMOR_EQUIPMENT;
     public const RECIPIENT = PacketRecipient::BOTH;
 
-	public int $actorRuntimeId;
+    public int $actorRuntimeId;
 
-	public ItemStackWrapper $head;
-	public ItemStackWrapper $chest;
-	public ItemStackWrapper $legs;
-	public ItemStackWrapper $feet;
-	public ItemStackWrapper $body;
+    public ItemStackWrapper $head;
+    public ItemStackWrapper $chest;
+    public ItemStackWrapper $legs;
+    public ItemStackWrapper $feet;
+    public ItemStackWrapper $body;
 }

@@ -9,26 +9,26 @@ use Nicholass003\Axiom\Data\Type\Vec3;
 /** @since v859 */
 class CameraSplineInstruction{
 
-	/** @since v944 */
-	public readonly string $splineIdentifier;
-	/** @since v944 */
-	public readonly bool $loadFromJson;
+    /** @since v944 */
+    public readonly string $splineIdentifier;
+    /** @since v944 */
+    public readonly bool $loadFromJson;
 
     /**
      * @param list<Vec3> $curve
      * @param list<CameraProgressOption> $progressKeyFrames
      * @param list<CameraRotationOption> $rotationOptions
      */
-	public function __construct(
-		public readonly float $totalTime,
-		public readonly int $easeType,
-		public readonly array $curve,
-		public readonly array $progressKeyFrames,
-		public readonly array $rotationOptions,
-		string $splineIdentifier = '',
-		bool $loadFromJson = false,
-	){
-		$this->splineIdentifier = $splineIdentifier;
-		$this->loadFromJson = $loadFromJson;
-	}
+    public function __construct(
+        public readonly float $totalTime,
+        public readonly int $easeType,
+        public readonly array $curve,
+        public readonly array $progressKeyFrames,
+        public readonly array $rotationOptions,
+        string $splineIdentifier = '',
+        bool $loadFromJson = false,
+    ){
+        $this->splineIdentifier = $splineIdentifier;
+        $this->loadFromJson = $loadFromJson;
+    }
 }

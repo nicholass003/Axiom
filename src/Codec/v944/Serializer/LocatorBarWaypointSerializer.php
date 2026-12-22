@@ -14,31 +14,31 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 
 class LocatorBarWaypointSerializer implements SerializerInterface{
-    use StatelessForkable;
+	use StatelessForkable;
 
-    public function read(ByteBufferReader $in, CodecType $codec) : LocatorBarWaypoint{
-        return new LocatorBarWaypoint(
-            updateFlag: LE::readUnsignedInt($in),
-            visible: CodecHelper::readOptional($in, CodecHelper::readBool(...)),
-            worldPosition: CodecHelper::readOptional($in, CodecHelper::readWorldPosition(...)),
-            textureId: CodecHelper::readOptional($in, LE::readUnsignedInt(...)),
-            texturePath: null,
-            iconSize: null,
-            color: CodecHelper::readOptional($in, LE::readUnsignedInt(...)),
-            clientPositionAuthority: CodecHelper::readOptional($in, CodecHelper::readBool(...)),
-            actorUniqueId: CodecHelper::readOptional($in, CodecHelper::readActorUniqueId(...))
-        );
-    }
+	public function read(ByteBufferReader $in, CodecType $codec) : LocatorBarWaypoint{
+		return new LocatorBarWaypoint(
+			updateFlag: LE::readUnsignedInt($in),
+			visible: CodecHelper::readOptional($in, CodecHelper::readBool(...)),
+			worldPosition: CodecHelper::readOptional($in, CodecHelper::readWorldPosition(...)),
+			textureId: CodecHelper::readOptional($in, LE::readUnsignedInt(...)),
+			texturePath: null,
+			iconSize: null,
+			color: CodecHelper::readOptional($in, LE::readUnsignedInt(...)),
+			clientPositionAuthority: CodecHelper::readOptional($in, CodecHelper::readBool(...)),
+			actorUniqueId: CodecHelper::readOptional($in, CodecHelper::readActorUniqueId(...))
+		);
+	}
 
-    public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
-        assert($data instanceof LocatorBarWaypoint);
+	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
+		assert($data instanceof LocatorBarWaypoint);
 
-        LE::writeUnsignedInt($out, $data->updateFlag);
-        CodecHelper::writeOptional($out, $data->visible, CodecHelper::writeBool(...));
-        CodecHelper::writeOptional($out, $data->worldPosition, CodecHelper::writeWorldPosition(...));
-        CodecHelper::writeOptional($out, $data->textureId, LE::writeUnsignedInt(...));
-        CodecHelper::writeOptional($out, $data->color, LE::writeUnsignedInt(...));
-        CodecHelper::writeOptional($out, $data->clientPositionAuthority, CodecHelper::writeBool(...));
-        CodecHelper::writeOptional($out, $data->actorUniqueId, CodecHelper::writeActorUniqueId(...));
-    }
+		LE::writeUnsignedInt($out, $data->updateFlag);
+		CodecHelper::writeOptional($out, $data->visible, CodecHelper::writeBool(...));
+		CodecHelper::writeOptional($out, $data->worldPosition, CodecHelper::writeWorldPosition(...));
+		CodecHelper::writeOptional($out, $data->textureId, LE::writeUnsignedInt(...));
+		CodecHelper::writeOptional($out, $data->color, LE::writeUnsignedInt(...));
+		CodecHelper::writeOptional($out, $data->clientPositionAuthority, CodecHelper::writeBool(...));
+		CodecHelper::writeOptional($out, $data->actorUniqueId, CodecHelper::writeActorUniqueId(...));
+	}
 }

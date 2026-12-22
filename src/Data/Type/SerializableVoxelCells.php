@@ -7,9 +7,9 @@ namespace Nicholass003\Axiom\Data\Type;
 class SerializableVoxelCells{
 
     public function __construct(
-		public readonly int $xSize,
-		public readonly int $ySize,
-		public readonly int $zSize,
-		public readonly array $storage
+        public readonly int $xSize,
+        public readonly int $ySize,
+        public readonly int $zSize,
+        public readonly array $storage
     ){}
 }

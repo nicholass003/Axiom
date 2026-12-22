@@ -15,17 +15,17 @@ use pmmp\encoding\ByteBufferWriter;
 
 class PlayerArmorDamageCodec implements Codec{
 
-	public function decode(ByteBufferReader $in, CodecType $codec) : PlayerArmorDamagePacket{
-		$pk = new PlayerArmorDamagePacket();
+    public function decode(ByteBufferReader $in, CodecType $codec) : PlayerArmorDamagePacket{
+        $pk = new PlayerArmorDamagePacket();
 
-		$pk->armorSlotAndDamagePairs = CodecHelper::readList($in, fn($i) => $codec->read(ArmorSlotAndDamagePair::class, $i));
+        $pk->armorSlotAndDamagePairs = CodecHelper::readList($in, fn($i) => $codec->read(ArmorSlotAndDamagePair::class, $i));
 
-		return $pk;
-	}
+        return $pk;
+    }
 
-	public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
-		assert($pk instanceof PlayerArmorDamagePacket);
+    public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
+        assert($pk instanceof PlayerArmorDamagePacket);
 
-		CodecHelper::writeList($out, $pk->armorSlotAndDamagePairs, fn($o, $v) => $codec->write(ArmorSlotAndDamagePair::class, $o, $v));
-	}
+        CodecHelper::writeList($out, $pk->armorSlotAndDamagePairs, fn($o, $v) => $codec->write(ArmorSlotAndDamagePair::class, $o, $v));
+    }
 }

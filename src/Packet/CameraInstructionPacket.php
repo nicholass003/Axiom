@@ -22,7 +22,7 @@ class CameraInstructionPacket implements Packet{
     public ?CameraTargetInstruction $target = null;
     public ?bool $removeTarget = null;
     public ?CameraFovInstruction $fieldOfView = null;
-	public ?CameraSplineInstruction $spline = null;
-	public ?int $attachToEntity = null;
-	public ?bool $detachFromEntity = null;
+    public ?CameraSplineInstruction $spline = null;
+    public ?int $attachToEntity = null;
+    public ?bool $detachFromEntity = null;
 }

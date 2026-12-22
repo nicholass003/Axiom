@@ -14,17 +14,17 @@ use pmmp\encoding\ByteBufferWriter;
 
 /** @since v41 */
 class EntityMovementSerializer implements SerializerInterface{
-    use StatelessForkable;
+	use StatelessForkable;
 
-    public function read(ByteBufferReader $in, CodecType $codec) : EntityMovement{
-        return new EntityMovement(Binary::readLong($in), Binary::readFloat($in), Binary::readFloat($in), Binary::readFloat($in), Binary::readFloat($in), Binary::readFloat($in), Binary::readFloat($in));
-    }
+	public function read(ByteBufferReader $in, CodecType $codec) : EntityMovement{
+		return new EntityMovement(Binary::readLong($in), Binary::readFloat($in), Binary::readFloat($in), Binary::readFloat($in), Binary::readFloat($in), Binary::readFloat($in), Binary::readFloat($in));
+	}
 
-    public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
-        assert($data instanceof EntityMovement);
-        Binary::writeLong($out, $data->eid);
-        foreach([$data->x, $data->y, $data->z, $data->yaw, $data->headYaw, $data->pitch] as $value){
-            Binary::writeFloat($out, $value);
-        }
-    }
+	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
+		assert($data instanceof EntityMovement);
+		Binary::writeLong($out, $data->eid);
+		foreach([$data->x, $data->y, $data->z, $data->yaw, $data->headYaw, $data->pitch] as $value){
+			Binary::writeFloat($out, $value);
+		}
+	}
 }

@@ -50,7 +50,7 @@ class PlayerAuthInputCodec implements Codec{
 
         $itemInteraction = CodecHelper::readOptional($in, fn($i) => $codec->read(ItemInteractionData::class, $i));
         $itemStackRequest = CodecHelper::readOptional($in, fn($i) => $codec->read(ItemStackRequest::class, $i));
-        $blockActions = CodecHelper::readOptional($in, static fn($in) => CodecHelper::readList($in, fn($i) => $codec->read(PlayerBlockActionData::class, $i)));
+        $blockActions = CodecHelper::readOptional($in, fn($in) => CodecHelper::readList($in, fn($i) => $codec->read(PlayerBlockActionData::class, $i)));
 
         $vehicleRotation = CodecHelper::readOptional($in, CodecHelper::readVec2(...));
         $vehicleActorUniqueId = CodecHelper::readOptional($in, CodecHelper::readActorUniqueId(...));
@@ -120,9 +120,9 @@ class PlayerAuthInputCodec implements Codec{
         VarInt::writeUnsignedLong($out, $d->tick);
         CodecHelper::writeVec3($out, $d->delta);
 
-        CodecHelper::writeOptional($out, $d->itemInteractionData, static fn($out, $data) => $codec->write(ItemInteractionData::class, $out, $data));
-        CodecHelper::writeOptional($out, $d->itemStackRequest, static fn($out, $request) => $codec->write(ItemStackRequest::class, $out, $request));
-        CodecHelper::writeOptional($out, $d->blockActions, static fn($out, $actions) => CodecHelper::writeList($out, $actions, static fn($out, $action) => $codec->write(PlayerBlockActionData::class, $out, $action)));
+        CodecHelper::writeOptional($out, $d->itemInteractionData, fn($out, $data) => $codec->write(ItemInteractionData::class, $out, $data));
+        CodecHelper::writeOptional($out, $d->itemStackRequest, fn($out, $request) => $codec->write(ItemStackRequest::class, $out, $request));
+        CodecHelper::writeOptional($out, $d->blockActions, fn($out, $actions) => CodecHelper::writeList($out, $actions, static fn($out, $action) => $codec->write(PlayerBlockActionData::class, $out, $action)));
 
         $vehicleRotation = $d->vehicleInfo !== null ? new Vec2($d->vehicleInfo->vehicleRotationX, $d->vehicleInfo->vehicleRotationZ) : null;
         CodecHelper::writeOptional($out, $vehicleRotation, CodecHelper::writeVec2(...));

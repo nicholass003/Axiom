@@ -23,11 +23,11 @@ final class ClientMovementPredictionSyncPacket implements Packet{
     public float $health;
     public float $hunger;
     /** @since v975 */
-	public float $frictionModifier = 0.0;
+    public float $frictionModifier = 0.0;
     /** @since v975 */
-	public float $bounciness = 0.0;
+    public float $bounciness = 0.0;
     /** @since v975 */
-	public float $airDragModifier = 0.0;
+    public float $airDragModifier = 0.0;
 
     public int $actorUniqueId;
     public bool $actorFlyingState;

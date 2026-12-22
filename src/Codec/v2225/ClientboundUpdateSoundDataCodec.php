@@ -45,7 +45,7 @@ class ClientboundUpdateSoundDataCodec implements Codec{
         	$pk->seekToEvent,
         	$pk->pauseEvent,
         	$pk->resumeEvent
-        ], static fn(?SoundDataEvent $e) : bool => $e !== null));
+        ], fn(?SoundDataEvent $e) : bool => $e !== null));
 
         if(count($events) !== 1){
             throw new \InvalidArgumentException("ClientboundUpdateSoundDataPacket (v2225) requires exactly one sound data event, got " . count($events));

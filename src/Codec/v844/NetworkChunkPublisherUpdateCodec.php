@@ -25,20 +25,20 @@ class NetworkChunkPublisherUpdateCodec implements Codec{
         if($count > NetworkChunkPublisherUpdatePacket::MAX_SAVED_CHUNKS){
             throw new \RuntimeException("Expected at most " . NetworkChunkPublisherUpdatePacket::MAX_SAVED_CHUNKS . " saved chunks, got " . $count);
         }
-		for($i = 0, $pk->savedChunks = []; $i < $count; $i++){
-			$pk->savedChunks[] = CodecHelper::readChunkPosition($in);
-		}
+        for($i = 0, $pk->savedChunks = []; $i < $count; $i++){
+            $pk->savedChunks[] = CodecHelper::readChunkPosition($in);
+        }
         return $pk;
     }
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof NetworkChunkPublisherUpdatePacket);
-		CodecHelper::writeSignedBlockPosition($out, $pk->blockPosition);
-		VarInt::writeUnsignedInt($out, $pk->radius);
+        CodecHelper::writeSignedBlockPosition($out, $pk->blockPosition);
+        VarInt::writeUnsignedInt($out, $pk->radius);
 
-		LE::writeUnsignedInt($out, count($pk->savedChunks));
-		foreach($pk->savedChunks as $chunk){
-			CodecHelper::writeChunkPosition($out, $chunk);
-		}
+        LE::writeUnsignedInt($out, count($pk->savedChunks));
+        foreach($pk->savedChunks as $chunk){
+            CodecHelper::writeChunkPosition($out, $chunk);
+        }
     }
 }

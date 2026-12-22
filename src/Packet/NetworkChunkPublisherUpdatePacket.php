@@ -13,10 +13,10 @@ class NetworkChunkPublisherUpdatePacket implements Packet{
     public const ID = PacketIds::NETWORK_CHUNK_PUBLISHER_UPDATE;
     public const RECIPIENT = PacketRecipient::CLIENT;
 
-	public BlockPosition $blockPosition;
-	public int $radius;
-	/** @var ChunkPosition[] */
-	public array $savedChunks = [];
+    public BlockPosition $blockPosition;
+    public int $radius;
+    /** @var ChunkPosition[] */
+    public array $savedChunks = [];
 
-	public const MAX_SAVED_CHUNKS = 9216;
+    public const MAX_SAVED_CHUNKS = 9216;
 }

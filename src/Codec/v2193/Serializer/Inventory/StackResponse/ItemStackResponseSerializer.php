@@ -21,7 +21,7 @@ class ItemStackResponseSerializer implements SerializerInterface{
 	public function read(ByteBufferReader $in, CodecType $codec) : ItemStackResponse{
 		$result = ItemStackResponseResult::safe(Byte::readUnsigned($in));
 		$requestId = CodecHelper::readItemStackRequestId($in);
-		$containerInfos = CodecHelper::readOptional($in, static fn($i) => CodecHelper::readList($i, static fn($i) => $codec->read(ItemStackResponseContainerInfo::class, $i)));
+		$containerInfos = CodecHelper::readOptional($in, fn($i) => CodecHelper::readList($i, static fn($i) => $codec->read(ItemStackResponseContainerInfo::class, $i)));
 
 		return new ItemStackResponse(
 			$result,
@@ -36,6 +36,6 @@ class ItemStackResponseSerializer implements SerializerInterface{
 		Byte::writeUnsigned($out, $data->result->value);
 		CodecHelper::writeItemStackRequestId($out, $data->requestId);
 		$containerInfos = $data->result === ItemStackResponseResult::OK ? $data->containerInfos : null;
-		CodecHelper::writeOptional($out, $containerInfos, static fn($out, $list) => CodecHelper::writeList($out, $list, static fn($o, $v) => $codec->write(ItemStackResponseContainerInfo::class, $o, $v)));
+		CodecHelper::writeOptional($out, $containerInfos, fn($out, $list) => CodecHelper::writeList($out, $list, static fn($o, $v) => $codec->write(ItemStackResponseContainerInfo::class, $o, $v)));
 	}
 }

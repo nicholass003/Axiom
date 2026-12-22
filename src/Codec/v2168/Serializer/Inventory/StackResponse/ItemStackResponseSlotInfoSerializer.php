@@ -43,7 +43,7 @@ class ItemStackResponseSlotInfoSerializer implements SerializerInterface{
 		Byte::writeUnsigned($out, $data->slot);
 		Byte::writeUnsigned($out, $data->hotbarSlot);
 		Byte::writeUnsigned($out, $data->count);
-		CodecHelper::writeDoubleOptional($out, $data->itemStackId, static fn($out, $v) => VarInt::writeSignedInt($out, $v));
+		CodecHelper::writeDoubleOptional($out, $data->itemStackId, fn($out, $v) => VarInt::writeSignedInt($out, $v));
 		CodecHelper::writeString($out, $data->customName);
 		CodecHelper::writeString($out, $data->filteredCustomName ?? "");
 		VarInt::writeSignedInt($out, $data->durabilityCorrection);

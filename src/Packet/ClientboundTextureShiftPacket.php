@@ -22,7 +22,7 @@ class ClientboundTextureShiftPacket implements Packet{
      * @var list<string>
      */
     public array $allSteps = [];
-	public int $currentLengthTicks;
-	public int $totalLengthTicks;
-	public bool $enabled;
+    public int $currentLengthTicks;
+    public int $totalLengthTicks;
+    public bool $enabled;
 }

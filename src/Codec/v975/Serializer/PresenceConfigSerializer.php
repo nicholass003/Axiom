@@ -13,19 +13,19 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
 class PresenceConfigSerializer implements SerializerInterface{
-    use StatelessForkable;
+	use StatelessForkable;
 
-    public function read(ByteBufferReader $in, CodecType $codec) : PresenceConfig{
-        return new PresenceConfig(
-            experienceName: CodecHelper::readString($in),
-            worldName: CodecHelper::readString($in)
-        );
-    }
+	public function read(ByteBufferReader $in, CodecType $codec) : PresenceConfig{
+		return new PresenceConfig(
+			experienceName: CodecHelper::readString($in),
+			worldName: CodecHelper::readString($in)
+		);
+	}
 
-    public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
-        assert($data instanceof PresenceConfig);
+	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
+		assert($data instanceof PresenceConfig);
 
-        CodecHelper::writeString($out, $data->experienceName ?? "");
-        CodecHelper::writeString($out, $data->worldName ?? "");
-    }
+		CodecHelper::writeString($out, $data->experienceName ?? "");
+		CodecHelper::writeString($out, $data->worldName ?? "");
+	}
 }

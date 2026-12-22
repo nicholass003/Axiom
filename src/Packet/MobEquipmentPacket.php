@@ -12,9 +12,9 @@ class MobEquipmentPacket implements Packet{
     public const ID = PacketIds::MOB_EQUIPMENT;
     public const RECIPIENT = PacketRecipient::BOTH;
 
-	public int $actorRuntimeId;
-	public ItemStackWrapper $item;
-	public int $inventorySlot;
-	public int $hotbarSlot;
-	public int $windowId = 0;
+    public int $actorRuntimeId;
+    public ItemStackWrapper $item;
+    public int $inventorySlot;
+    public int $hotbarSlot;
+    public int $windowId = 0;
 }

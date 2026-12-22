@@ -12,22 +12,22 @@ class LevelChunkPacket implements Packet{
     public const ID = PacketIds::LEVEL_CHUNK;
     public const RECIPIENT = PacketRecipient::CLIENT;
 
-	public ChunkPosition $position;
-	public int $dimensionId;
-	public int $subChunkCount;
-	public bool $clientSubChunkRequestsEnabled = false;
+    public ChunkPosition $position;
+    public int $dimensionId;
+    public int $subChunkCount;
+    public bool $clientSubChunkRequestsEnabled = false;
 
-	// v2168: New field replaces clientSubChunkRequestsEnabled logic
-	/** @since v2168 */
-	public ?int $subChunkRequestLimit = null;
+    // v2168: New field replaces clientSubChunkRequestsEnabled logic
+    /** @since v2168 */
+    public ?int $subChunkRequestLimit = null;
 
-	public ?array $usedBlobHashes = null;
-	// v2168: New field, cacheEnabled is now separate from usedBlobHashes
-	/** @since v2168 */
-	public bool $cacheEnabled = false;
+    public ?array $usedBlobHashes = null;
+    // v2168: New field, cacheEnabled is now separate from usedBlobHashes
+    /** @since v2168 */
+    public bool $cacheEnabled = false;
 
-	public string $payload;
+    public string $payload;
 
-	/** @since v2225 */
-	public bool $clientBiomeUpdate = false;
+    /** @since v2225 */
+    public bool $clientBiomeUpdate = false;
 }

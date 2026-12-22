@@ -16,24 +16,24 @@ use pmmp\encoding\VarInt;
 class UpdateSubChunkBlocksPacketEntrySerializer implements SerializerInterface{
 	use StatelessForkable;
 
-    public function read(ByteBufferReader $in, CodecType $codec) : UpdateSubChunkBlocksPacketEntry{
-        return new UpdateSubChunkBlocksPacketEntry(
-            blockPosition: CodecHelper::readSignedBlockPosition($in),
-            blockRuntimeId: VarInt::readUnsignedInt($in),
-            flags: VarInt::readUnsignedInt($in),
-            //note: the synced update actor unique ID is unsigned here, unlike the usual signed actor unique ID
-            actorUniqueId: VarInt::readUnsignedLong($in),
-            syncedUpdateType: VarInt::readUnsignedInt($in)
-        );
-    }
+	public function read(ByteBufferReader $in, CodecType $codec) : UpdateSubChunkBlocksPacketEntry{
+		return new UpdateSubChunkBlocksPacketEntry(
+			blockPosition: CodecHelper::readSignedBlockPosition($in),
+			blockRuntimeId: VarInt::readUnsignedInt($in),
+			flags: VarInt::readUnsignedInt($in),
+			//note: the synced update actor unique ID is unsigned here, unlike the usual signed actor unique ID
+			actorUniqueId: VarInt::readUnsignedLong($in),
+			syncedUpdateType: VarInt::readUnsignedInt($in)
+		);
+	}
 
-    public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
-        assert($data instanceof UpdateSubChunkBlocksPacketEntry);
+	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
+		assert($data instanceof UpdateSubChunkBlocksPacketEntry);
 
-        CodecHelper::writeSignedBlockPosition($out, $data->blockPosition);
-        VarInt::writeUnsignedInt($out, $data->blockRuntimeId);
-        VarInt::writeUnsignedInt($out, $data->flags);
-        VarInt::writeUnsignedLong($out, $data->actorUniqueId);
-        VarInt::writeUnsignedInt($out, $data->syncedUpdateType);
-    }
+		CodecHelper::writeSignedBlockPosition($out, $data->blockPosition);
+		VarInt::writeUnsignedInt($out, $data->blockRuntimeId);
+		VarInt::writeUnsignedInt($out, $data->flags);
+		VarInt::writeUnsignedLong($out, $data->actorUniqueId);
+		VarInt::writeUnsignedInt($out, $data->syncedUpdateType);
+	}
 }

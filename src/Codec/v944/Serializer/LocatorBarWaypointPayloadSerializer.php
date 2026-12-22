@@ -15,21 +15,21 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
 class LocatorBarWaypointPayloadSerializer implements SerializerInterface{
-    use StatelessForkable;
+	use StatelessForkable;
 
-    public function read(ByteBufferReader $in, CodecType $codec) : LocatorBarWaypointPayload{
-        return new LocatorBarWaypointPayload(
-            uuid: CodecHelper::readUuid($in),
-            waypoint: $codec->read(LocatorBarWaypoint::class, $in),
-            action: Byte::readUnsigned($in)
-        );
-    }
+	public function read(ByteBufferReader $in, CodecType $codec) : LocatorBarWaypointPayload{
+		return new LocatorBarWaypointPayload(
+			uuid: CodecHelper::readUuid($in),
+			waypoint: $codec->read(LocatorBarWaypoint::class, $in),
+			action: Byte::readUnsigned($in)
+		);
+	}
 
-    public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
-        assert($data instanceof LocatorBarWaypointPayload);
+	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
+		assert($data instanceof LocatorBarWaypointPayload);
 
-        CodecHelper::writeUuid($out, $data->uuid);
-        $codec->write(LocatorBarWaypoint::class, $out, $data->waypoint);
-        Byte::writeUnsigned($out, $data->action);
-    }
+		CodecHelper::writeUuid($out, $data->uuid);
+		$codec->write(LocatorBarWaypoint::class, $out, $data->waypoint);
+		Byte::writeUnsigned($out, $data->action);
+	}
 }

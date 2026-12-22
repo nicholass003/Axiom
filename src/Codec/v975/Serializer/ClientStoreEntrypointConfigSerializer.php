@@ -13,19 +13,19 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 
 class ClientStoreEntrypointConfigSerializer implements SerializerInterface{
-    use StatelessForkable;
+	use StatelessForkable;
 
-    public function read(ByteBufferReader $in, CodecType $codec) : ClientStoreEntrypointConfig{
-        return new ClientStoreEntrypointConfig(
-            id: CodecHelper::readString($in),
-            name: CodecHelper::readString($in)
-        );
-    }
+	public function read(ByteBufferReader $in, CodecType $codec) : ClientStoreEntrypointConfig{
+		return new ClientStoreEntrypointConfig(
+			id: CodecHelper::readString($in),
+			name: CodecHelper::readString($in)
+		);
+	}
 
-    public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
-        assert($data instanceof ClientStoreEntrypointConfig);
+	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
+		assert($data instanceof ClientStoreEntrypointConfig);
 
-        CodecHelper::writeString($out, $data->id);
-        CodecHelper::writeString($out, $data->name);
-    }
+		CodecHelper::writeString($out, $data->id);
+		CodecHelper::writeString($out, $data->name);
+	}
 }
