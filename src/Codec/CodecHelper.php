@@ -375,23 +375,27 @@ class CodecHelper{
         $length = $bitSet->length;
         $currentIndex = 0;
         $currentShift = 0;
+        $bytes = [];
 
         for($i = 0; $i < $length; $i += self::SHIFT){
             $bits = ($parts[$currentIndex] ?? 0) >> $currentShift;
             $nextShift = $currentShift + self::SHIFT;
             if($nextShift >= self::INT_BITS){
+                $bits &= (1 << (self::INT_BITS - $currentShift)) - 1;
                 $nextShift -= self::INT_BITS;
                 $bits |= ($parts[++$currentIndex] ?? 0) << (self::SHIFT - $nextShift);
             }
             $currentShift = $nextShift;
+            $bytes[] = $bits & 0x7f;
+        }
 
-            $last = $i + self::SHIFT >= $length;
-            $bits |= $last ? 0 : 0x80;
+        while(count($bytes) > 1 && $bytes[count($bytes) - 1] === 0){
+            array_pop($bytes);
+        }
 
-            Byte::writeUnsigned($out, $bits);
-            if($last){
-                break;
-            }
+        $last = count($bytes) - 1;
+        foreach($bytes as $i => $bits){
+            Byte::writeUnsigned($out, $i === $last ? $bits : $bits | 0x80);
         }
     }
 
