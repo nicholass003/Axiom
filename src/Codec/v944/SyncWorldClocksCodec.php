@@ -22,7 +22,7 @@ class SyncWorldClocksCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : SyncWorldClocksPacket{
         $pk = new SyncWorldClocksPacket();
         $typeId = VarInt::readUnsignedInt($in);
-        $pk->payload = match($typeId){
+        $pk->payload = match(SyncWorldClocksType::tryFrom($typeId)){
             SyncWorldClocksType::SYNC_STATE => $codec->read(SyncWorldClocksSyncState::class, $in),
             SyncWorldClocksType::INITIALIZE_REGISTRY => $codec->read(SyncWorldClocksInitializeRegistry::class, $in),
             SyncWorldClocksType::ADD_TIME_MARKER => $codec->read(SyncWorldClocksAddTimeMarker::class, $in),
