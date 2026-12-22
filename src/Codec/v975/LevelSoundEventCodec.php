@@ -20,7 +20,7 @@ class LevelSoundEventCodec implements Codec{
 
     public function decode(ByteBufferReader $in, CodecType $codec) : LevelSoundEventPacket{
         $pk = new LevelSoundEventPacket();
-        $pk->sound = LevelSoundType::safe(VarInt::readUnsignedInt($in));
+        $pk->sound = LevelSoundType::fromOrdinal(VarInt::readUnsignedInt($in));
         $pk->position = CodecHelper::readVec3($in);
         $pk->extraData = VarInt::readSignedInt($in);
         $pk->rawEntityType = CodecHelper::readString($in);
@@ -34,7 +34,7 @@ class LevelSoundEventCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof LevelSoundEventPacket);
-        VarInt::writeUnsignedInt($out, $pk->sound->value);
+        VarInt::writeUnsignedInt($out, $pk->sound->toOrdinal());
         CodecHelper::writeVec3($out, $pk->position);
         VarInt::writeSignedInt($out, $pk->extraData);
         $entityType = $pk->rawEntityType !== null && EntityIds::safe($pk->rawEntityType) === $pk->entityType ? $pk->rawEntityType : $pk->entityType->value;

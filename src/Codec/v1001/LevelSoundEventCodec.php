@@ -8,9 +8,9 @@ use Nicholass003\Axiom\Codec\Codec;
 use Nicholass003\Axiom\Codec\CodecHelper;
 use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Enum\EntityIds;
+use Nicholass003\Axiom\Enum\LevelSoundType;
 use Nicholass003\Axiom\Packet\LevelSoundEventPacket;
 use Nicholass003\Axiom\Packet\Packet;
-use Nicholass003\Axiom\Registry\LevelSoundTypeRegistry;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
@@ -21,7 +21,7 @@ class LevelSoundEventCodec implements Codec{
     public function decode(ByteBufferReader $in, CodecType $codec) : LevelSoundEventPacket{
         $pk = new LevelSoundEventPacket();
         $pk->rawSound = CodecHelper::readString($in);
-        $pk->sound = LevelSoundTypeRegistry::fromString($pk->rawSound);
+        $pk->sound = LevelSoundType::safe($pk->rawSound);
         $pk->position = CodecHelper::readVec3($in);
         $pk->extraData = VarInt::readSignedInt($in);
         $pk->rawEntityType = CodecHelper::readString($in);
@@ -35,7 +35,7 @@ class LevelSoundEventCodec implements Codec{
 
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof LevelSoundEventPacket);
-        $sound = $pk->rawSound !== null && LevelSoundTypeRegistry::fromString($pk->rawSound) === $pk->sound ? $pk->rawSound : LevelSoundTypeRegistry::toString($pk->sound);
+        $sound = $pk->rawSound !== null && LevelSoundType::safe($pk->rawSound) === $pk->sound ? $pk->rawSound : $pk->sound->value;
         CodecHelper::writeString($out, $sound);
         CodecHelper::writeVec3($out, $pk->position);
         VarInt::writeSignedInt($out, $pk->extraData);
