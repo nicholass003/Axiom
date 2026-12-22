@@ -7,6 +7,7 @@ namespace Nicholass003\Axiom\Enum;
 enum StructureTemplateRequestType : int{
 
     case UNKNOWN = -1;
+    case NONE = 0;
     case EXPORT_FROM_SAVE_MODE = 1;
     case EXPORT_FROM_LOAD_MODE = 2;
     case QUERY_SAVED_STRUCTURE = 3;

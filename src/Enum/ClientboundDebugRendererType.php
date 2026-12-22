@@ -7,6 +7,7 @@ namespace Nicholass003\Axiom\Enum;
 enum ClientboundDebugRendererType : int{
 
     case UNKNOWN = -1;
+    case INVALID = 0;
     case CLEAR = 1;
     case ADD_CUBE = 2;
 
@@ -16,6 +17,7 @@ enum ClientboundDebugRendererType : int{
 
     public static function fromString(string $value) : self{
         return match($value){
+            "invalid" => self::INVALID,
             "cleardebugmarkers" => self::CLEAR,
             "adddebugmarkercube" => self::ADD_CUBE,
             default => self::UNKNOWN,
@@ -24,6 +26,7 @@ enum ClientboundDebugRendererType : int{
 
     public function toString() : string{
         return match($this){
+            self::INVALID => "invalid",
             self::CLEAR => "cleardebugmarkers",
             self::ADD_CUBE => "adddebugmarkercube",
             self::UNKNOWN => "unknown",

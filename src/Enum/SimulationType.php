@@ -10,6 +10,7 @@ enum SimulationType : int{
 	case GAME = 0;
 	case EDITOR = 1;
 	case TEST = 2;
+	case INVALID = 3;
 
     public static function safe(int $value) : self{
         return self::tryFrom($value) ?? self::UNKNOWN;

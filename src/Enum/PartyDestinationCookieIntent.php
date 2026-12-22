@@ -7,11 +7,11 @@ namespace Nicholass003\Axiom\Enum;
 enum PartyDestinationCookieIntent : string{
 
     case UNKNOWN = "";
-    case NOTIFY = "Notify";
-    case OPT_IN = "OptIn";
-    case OPT_OUT = "OptOut";
+    case NOTIFY = "notify";
+    case OPT_IN = "optin";
+    case OPT_OUT = "optout";
 
     public static function safe(string $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
+        return self::tryFrom(strtolower($value)) ?? self::UNKNOWN;
     }
 }

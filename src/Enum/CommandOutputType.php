@@ -6,14 +6,14 @@ namespace Nicholass003\Axiom\Enum;
 
 enum CommandOutputType : int{
 
-    case UNKNOWN = 0;
+    case NONE = 0;
     case LAST = 1;
     case SILENT = 2;
     case ALL = 3;
     case DATA_SET = 4;
 
     public static function safe(int $value) : self{
-        return self::tryFrom($value) ?? self::UNKNOWN;
+        return self::tryFrom($value) ?? self::NONE;
     }
 
     public static function fromString(string $value) : self{
@@ -22,7 +22,7 @@ enum CommandOutputType : int{
             "silent" => self::SILENT,
             "alloutput" => self::ALL,
             "dataset" => self::DATA_SET,
-            default => self::UNKNOWN,
+            default => self::NONE,
         };
     }
 
@@ -32,7 +32,7 @@ enum CommandOutputType : int{
             self::SILENT => "silent",
             self::ALL => "alloutput",
             self::DATA_SET => "dataset",
-            self::UNKNOWN => "unknown",
+            self::NONE => "none",
         };
     }
 }
