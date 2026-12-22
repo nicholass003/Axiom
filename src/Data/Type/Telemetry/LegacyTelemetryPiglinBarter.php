@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Nicholass003\Axiom\Data\Type\Telemetry;
+
+use Nicholass003\Axiom\Enum\LegacyTelemetryDataType;
+
+/** @since v898 */
+final class LegacyTelemetryPiglinBarter extends LegacyTelemetryData{
+
+    public function __construct(
+        public readonly int $itemId,
+        public readonly bool $wasTargetingBarteringPlayer
+    ){
+        parent::__construct(LegacyTelemetryDataType::PIGLIN_BARTER);
+    }
+}

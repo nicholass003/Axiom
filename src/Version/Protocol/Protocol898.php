@@ -14,6 +14,7 @@ use Nicholass003\Axiom\Codec\v898\ClientboundDebugRendererCodec;
 use Nicholass003\Axiom\Codec\v898\CommandOutputCodec;
 use Nicholass003\Axiom\Codec\v898\CommandRequestCodec;
 use Nicholass003\Axiom\Codec\v898\InteractCodec;
+use Nicholass003\Axiom\Codec\v898\LegacyTelemetryEventCodec;
 use Nicholass003\Axiom\Codec\v898\MobEffectCodec;
 use Nicholass003\Axiom\Codec\v898\ResourcePackStackCodec;
 use Nicholass003\Axiom\Codec\v898\Serializer\Camera\CameraAimAssistCategorySerializer;
@@ -32,6 +33,7 @@ use Nicholass003\Axiom\Codec\v898\Serializer\DataStore\DataStoreUpdateSerializer
 use Nicholass003\Axiom\Codec\v898\Serializer\DataStore\DoubleDataStoreValueSerializer;
 use Nicholass003\Axiom\Codec\v898\Serializer\DataStore\StringDataStoreValueSerializer;
 use Nicholass003\Axiom\Codec\v898\Serializer\Debug\DebugMarkerDataSerializer;
+use Nicholass003\Axiom\Codec\v898\Serializer\Telemetry\LegacyTelemetryDataSerializer;
 use Nicholass003\Axiom\Codec\v898\ServerboundDataStoreCodec;
 use Nicholass003\Axiom\Codec\v898\StartGameCodec;
 use Nicholass003\Axiom\Codec\v898\TextCodec;
@@ -51,6 +53,7 @@ use Nicholass003\Axiom\Data\Type\DataStore\DataStoreUpdate;
 use Nicholass003\Axiom\Data\Type\DataStore\DoubleDataStoreValue;
 use Nicholass003\Axiom\Data\Type\DataStore\StringDataStoreValue;
 use Nicholass003\Axiom\Data\Type\Debug\DebugMarkerData;
+use Nicholass003\Axiom\Data\Type\Telemetry\LegacyTelemetryData;
 use Nicholass003\Axiom\Packet\AnimatePacket;
 use Nicholass003\Axiom\Packet\AvailableCommandsPacket;
 use Nicholass003\Axiom\Packet\ClientboundDataStorePacket;
@@ -59,6 +62,7 @@ use Nicholass003\Axiom\Packet\ClientboundDebugRendererPacket;
 use Nicholass003\Axiom\Packet\CommandOutputPacket;
 use Nicholass003\Axiom\Packet\CommandRequestPacket;
 use Nicholass003\Axiom\Packet\InteractPacket;
+use Nicholass003\Axiom\Packet\LegacyTelemetryEventPacket;
 use Nicholass003\Axiom\Packet\MobEffectPacket;
 use Nicholass003\Axiom\Packet\ResourcePackStackPacket;
 use Nicholass003\Axiom\Packet\ServerboundDataStorePacket;
@@ -87,6 +91,7 @@ class Protocol898 implements ProtocolInterface{
         $codec->override(DoubleDataStoreValue::class, new DoubleDataStoreValueSerializer());
         $codec->override(BoolDataStoreValue::class, new BoolDataStoreValueSerializer());
         $codec->override(StringDataStoreValue::class, new StringDataStoreValueSerializer());
+        $codec->register(LegacyTelemetryData::class, new LegacyTelemetryDataSerializer());
         return $codec;
     }
 
@@ -105,6 +110,7 @@ class Protocol898 implements ProtocolInterface{
             ->override(CommandRequestPacket::ID, new CommandRequestCodec())
             ->override(ClientboundDebugRendererPacket::ID, new ClientboundDebugRendererCodec())
             ->override(ClientboundDataStorePacket::ID, new ClientboundDataStoreCodec())
-            ->override(ClientMovementPredictionSyncPacket::ID, new ClientMovementPredictionSyncCodec());
+            ->override(ClientMovementPredictionSyncPacket::ID, new ClientMovementPredictionSyncCodec())
+            ->override(LegacyTelemetryEventPacket::ID, new LegacyTelemetryEventCodec());
     }
 }
