@@ -21,7 +21,7 @@ class InventoryTransactionCodec implements Codec{
         $pk = new InventoryTransactionPacket();
         $pk->requestId = VarInt::readSignedInt($in);
         $pk->requestChangedSlots = [];
-        if($pk->requestId !== 0){
+        if($pk->requestId < -1 && ($pk->requestId & 1) === 0){
             $pk->requestChangedSlots = CodecHelper::readList($in, fn($i) => $codec->read(InventoryTransactionChangedSlotsHack::class, $i));
         }
         $pk->trData = $codec->read(TransactionData::class, $in);
@@ -31,7 +31,7 @@ class InventoryTransactionCodec implements Codec{
     public function encode(ByteBufferWriter $out, Packet $pk, CodecType $codec) : void{
         assert($pk instanceof InventoryTransactionPacket);
         VarInt::writeSignedInt($out, $pk->requestId);
-        if($pk->requestId !== 0){
+        if($pk->requestId < -1 && ($pk->requestId & 1) === 0){
             CodecHelper::writeList($out, $pk->requestChangedSlots, fn($o, $v) => $codec->write(InventoryTransactionChangedSlotsHack::class, $o, $v));
         }
         $codec->write(TransactionData::class, $out, $pk->trData);

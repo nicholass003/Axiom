@@ -22,7 +22,7 @@ class ItemInteractionDataSerializer implements SerializerInterface{
 	public function read(ByteBufferReader $in, CodecType $codec) : ItemInteractionData{
 		$requestId = VarInt::readSignedInt($in);
 		$changedSlots = [];
-		if($requestId !== 0){
+		if($requestId < -1 && ($requestId & 1) === 0){
 			$changedSlots = CodecHelper::readList($in, function(ByteBufferReader $in) : InventoryTransactionChangedSlotsHack{
 				return new InventoryTransactionChangedSlotsHack(
 					Byte::readUnsigned($in),
@@ -38,7 +38,7 @@ class ItemInteractionDataSerializer implements SerializerInterface{
 		assert($data instanceof ItemInteractionData);
 
 		VarInt::writeSignedInt($out, $data->requestId);
-		if($data->requestId !== 0){
+		if($data->requestId < -1 && ($data->requestId & 1) === 0){
 			CodecHelper::writeList($out, $data->requestChangedSlots, function(ByteBufferWriter $out, InventoryTransactionChangedSlotsHack $changed) : void{
 				Byte::writeUnsigned($out, $changed->containerId);
 				CodecHelper::writeList($out, $changed->changedSlotIndexes, fn($out, $index) => Byte::writeUnsigned($out, $index));
