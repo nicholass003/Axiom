@@ -16,6 +16,7 @@ use Nicholass003\Axiom\Codec\v898\CommandRequestCodec;
 use Nicholass003\Axiom\Codec\v898\InteractCodec;
 use Nicholass003\Axiom\Codec\v898\LegacyTelemetryEventCodec;
 use Nicholass003\Axiom\Codec\v898\MobEffectCodec;
+use Nicholass003\Axiom\Codec\v898\PlayerVideoCaptureCodec;
 use Nicholass003\Axiom\Codec\v898\ResourcePackStackCodec;
 use Nicholass003\Axiom\Codec\v898\Serializer\Camera\CameraAimAssistCategorySerializer;
 use Nicholass003\Axiom\Codec\v898\Serializer\Camera\CameraAimAssistPresetExclusionDefinitionSerializer;
@@ -64,6 +65,7 @@ use Nicholass003\Axiom\Packet\CommandRequestPacket;
 use Nicholass003\Axiom\Packet\InteractPacket;
 use Nicholass003\Axiom\Packet\LegacyTelemetryEventPacket;
 use Nicholass003\Axiom\Packet\MobEffectPacket;
+use Nicholass003\Axiom\Packet\PlayerVideoCapturePacket;
 use Nicholass003\Axiom\Packet\ResourcePackStackPacket;
 use Nicholass003\Axiom\Packet\ServerboundDataStorePacket;
 use Nicholass003\Axiom\Packet\StartGamePacket;
@@ -111,6 +113,7 @@ class Protocol898 implements ProtocolInterface{
             ->override(ClientboundDebugRendererPacket::ID, new ClientboundDebugRendererCodec())
             ->override(ClientboundDataStorePacket::ID, new ClientboundDataStoreCodec())
             ->override(ClientMovementPredictionSyncPacket::ID, new ClientMovementPredictionSyncCodec())
-            ->override(LegacyTelemetryEventPacket::ID, new LegacyTelemetryEventCodec());
+            ->override(LegacyTelemetryEventPacket::ID, new LegacyTelemetryEventCodec())
+            ->override(PlayerVideoCapturePacket::ID, new PlayerVideoCaptureCodec());
     }
 }
