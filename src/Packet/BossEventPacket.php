@@ -19,6 +19,7 @@ class BossEventPacket implements Packet{
     public int $playerActorUniqueId = -1;
     public float $healthPercent = 0.0;
     public string $title = "";
+    /** @since v776 */
     public string $filteredTitle = "";
     /** @deprecated v1001 */
     public bool $darkenScreen = false;

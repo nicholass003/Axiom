@@ -15,6 +15,7 @@ class TransferPacket implements Packet{
 
     public string $address;
     public int $port;
+    /** @since v729 */
     public bool $reloadWorld = false;
     /** @since v2168 */
     public ?GatheringJoinInfo $gatheringsConfig = null;

@@ -13,6 +13,7 @@ class AbilitiesLayer{
         public readonly int $layerId,
         public readonly array $abilities,
         public readonly ?float $flySpeed,
+        /** @since v776 */
         public readonly ?float $verticalFlySpeed,
         public readonly ?float $walkSpeed
     ){}

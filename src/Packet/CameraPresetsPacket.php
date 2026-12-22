@@ -12,6 +12,11 @@ class CameraPresetsPacket implements Packet{
     public const ID = PacketIds::CAMERA_PRESETS;
     public const RECIPIENT = PacketRecipient::CLIENT;
 
-    /** @var list<CameraPreset> */
+    /**
+     * @since v618
+     * @var list<CameraPreset>
+     */
     public array $presets = [];
+    /** @deprecated v618 */
+    public string $nbt = "\x0a\x00\x00";
 }

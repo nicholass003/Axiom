@@ -16,7 +16,9 @@ class UpdateAttribute{
         public readonly float $min,
         public readonly float $max,
         public readonly float $current,
+        /** @since v729 */
         public readonly float $defaultMin,
+        /** @since v729 */
         public readonly float $defaultMax,
         public readonly float $default,
         public readonly array $modifiers

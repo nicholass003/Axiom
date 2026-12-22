@@ -18,7 +18,8 @@ class MobEffectPacket implements Packet{
     public int $amplifier;
     public bool $particles = true;
     public int $duration;
-    public int $tick;
+    /** @since v662 */
+    public int $tick = 0;
     /** @since v898 */
     public bool $ambient = true;
 }

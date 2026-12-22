@@ -12,8 +12,16 @@ class BiomeDefinitionListPacket implements Packet{
     public const ID = PacketIds::BIOME_DEFINITION_LIST;
     public const RECIPIENT = PacketRecipient::CLIENT;
 
-    /** @var list<BiomeDefinitionData> */
+    /**
+     * @since v800
+     * @var list<BiomeDefinitionData>
+     */
     public array $definitionData = [];
-    /** @var list<string> */
+    /**
+     * @since v800
+     * @var list<string>
+     */
     public array $strings = [];
+    /** @deprecated v800 */
+    public string $nbt = "\x0a\x00\x00";
 }

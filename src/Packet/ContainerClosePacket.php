@@ -12,6 +12,7 @@ class ContainerClosePacket implements Packet{
     public const RECIPIENT = PacketRecipient::BOTH;
 
     public int $windowId;
-    public int $windowType;
+    /** @since v685 */
+    public int $windowType = 0;
     public bool $server = false;
 }

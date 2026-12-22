@@ -16,6 +16,8 @@ class CameraAimAssistPreset{
         public readonly array $liquidTargetingList,
         public readonly array $itemSettings,
         public readonly ?string $defaultItemSettings,
-        public readonly ?string $defaultHandSettings
+        public readonly ?string $defaultHandSettings,
+        /** @deprecated v776 */
+        public readonly string $categories = ""
     ){}
 }

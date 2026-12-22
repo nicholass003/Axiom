@@ -18,7 +18,10 @@ final class CreativeContentPacket implements Packet{
     public const CATEGORY_EQUIPMENT = 3;
     public const CATEGORY_ITEMS = 4;
 
-    /** @var list<CreativeGroupEntry> */
+    /**
+     * @since v776
+     * @var list<CreativeGroupEntry>
+     */
     public array $groups = [];
     /** @var list<CreativeItemEntry> */
     public array $items = [];

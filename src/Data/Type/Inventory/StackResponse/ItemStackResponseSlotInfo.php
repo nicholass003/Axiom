@@ -12,6 +12,7 @@ class ItemStackResponseSlotInfo{
         public readonly int $count,
         public readonly ?int $itemStackId,
         public readonly string $customName,
+        /** @since v766 */
         public readonly ?string $filteredCustomName,
         public readonly int $durabilityCorrection
     ){}

@@ -25,16 +25,22 @@ class PlayerAuthInputData{
         public readonly InputMode $inputMode,
         public readonly PlayMode $playMode,
         public readonly int $interactionMode,
+        /** @since v748 */
         public readonly Vec2 $interactRotation,
         public readonly int $tick,
         public readonly Vec3 $delta,
         public readonly ?ItemInteractionData $itemInteractionData,
         public readonly ?ItemStackRequest $itemStackRequest,
         public readonly ?array $blockActions,
+        /** @since v649 */
         public readonly ?PlayerAuthInputVehicleInfo $vehicleInfo,
         public readonly float $analogMoveVecX,
         public readonly float $analogMoveVecZ,
+        /** @since v748 */
         public readonly Vec3 $cameraOrientation,
-        public readonly Vec2 $rawMove
+        /** @since v766 */
+        public readonly Vec2 $rawMove,
+        /** @deprecated v748 */
+        public readonly ?Vec3 $vrGazeDirection = null
     ){}
 }

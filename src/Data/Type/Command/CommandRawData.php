@@ -18,6 +18,7 @@ class CommandRawData{
         public readonly int $flags,
         public readonly CommandPermissions $permission,
         public readonly int $aliasEnumIndex,
+        /** @since v594 */
         public readonly array $chainedSubCommandDataIndexes,
         public readonly array $overloads,
     ){}

@@ -14,7 +14,8 @@ class EmotePacket implements Packet{
 
     public int $actorRuntimeId;
     public string $emoteId;
-    public int $emoteLengthTicks;
+    /** @since v729 */
+    public int $emoteLengthTicks = 0;
     public string $xboxUserId;
     public string $platformChatId;
     public EmoteFlags $flags;

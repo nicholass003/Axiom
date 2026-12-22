@@ -8,6 +8,7 @@ final class FullContainerName{
 
     public function __construct(
         public readonly int $containerId,
+        /** @since v712 */
         public readonly ?int $dynamicId = null
     ){}
 }

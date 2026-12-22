@@ -16,6 +16,18 @@ class InventoryContentPacket implements Packet{
     public int $windowId;
     /** @var list<ItemStackWrapper> */
     public array $items = [];
+    /** @since v729 */
     public FullContainerName $containerName;
+    /** @since v748 */
     public ItemStackWrapper $storage;
+    /**
+     * @since v729
+     * @deprecated v748
+     */
+    public int $dynamicContainerSize = 0;
+    /**
+     * @since v712
+     * @deprecated v729
+     */
+    public int $dynamicContainerId = 0;
 }

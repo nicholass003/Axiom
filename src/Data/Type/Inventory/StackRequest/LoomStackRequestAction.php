@@ -10,6 +10,7 @@ class LoomStackRequestAction extends ItemStackRequestAction{
 
     public function __construct(
         public readonly string $patternId,
+        /** @since v712 */
         public readonly int $repetitions = 1
     ){
         parent::__construct(ItemStackRequestActionType::CRAFTING_LOOM);

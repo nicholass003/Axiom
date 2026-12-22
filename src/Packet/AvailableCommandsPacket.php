@@ -18,13 +18,19 @@ class AvailableCommandsPacket implements Packet{
 
     /** @var list<string> */
     public array $enumValues = [];
-    /** @var list<string> */
+    /**
+     * @since v594
+     * @var list<string>
+     */
     public array $chainedSubCommandValues = [];
     /** @var list<string> */
     public array $postfixes = [];
     /** @var list<CommandEnumRawData> */
     public array $enums = [];
-    /** @var list<ChainedSubCommandRawData> */
+    /**
+     * @since v594
+     * @var list<ChainedSubCommandRawData>
+     */
     public array $chainedSubCommandData = [];
     /** @var list<CommandRawData> */
     public array $commandData = [];

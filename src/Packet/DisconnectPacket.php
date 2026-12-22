@@ -11,7 +11,9 @@ class DisconnectPacket implements Packet{
     public const ID = PacketIds::DISCONNECT;
     public const RECIPIENT = PacketRecipient::BOTH;
 
-    public int $reason;
+    /** @since v622 */
+    public int $reason = 0;
     public ?string $message = null;
+    /** @since v712 */
     public ?string $filteredMessage = null;
 }

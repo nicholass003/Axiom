@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Nicholass003\Axiom\Data\Type\ResourcePack;
+
+/** @deprecated v729 */
+class BehaviorPackInfoEntry{
+
+    public function __construct(
+        public readonly string $packId,
+        public readonly string $version,
+        public readonly int $sizeBytes,
+        public readonly string $encryptionKey,
+        public readonly string $subPackName,
+        public readonly string $contentId,
+        public readonly bool $hasScripts,
+        /** @since v712 */
+        public readonly bool $isAddonPack
+    ){}
+}

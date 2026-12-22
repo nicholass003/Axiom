@@ -14,8 +14,10 @@ class ResourcePackInfoEntry{
         public readonly string $subPackName,
         public readonly string $contentId,
         public readonly bool $hasScripts,
+        /** @since v712 */
         public readonly bool $isAddonPack,
         public readonly bool $isRtxCapable,
+        /** @since v748 */
         public readonly string $cdnUrl
     ){}
 }

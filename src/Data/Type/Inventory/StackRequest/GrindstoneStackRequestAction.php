@@ -11,6 +11,7 @@ class GrindstoneStackRequestAction extends ItemStackRequestAction{
     public function __construct(
         public readonly int $recipeId,
         public readonly int $repairCost,
+        /** @since v712 */
         public readonly int $repetitions
     ){
         parent::__construct(ItemStackRequestActionType::CRAFTING_GRINDSTONE);

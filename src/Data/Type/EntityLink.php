@@ -14,6 +14,7 @@ class EntityLink{
         public readonly EntityLinkType $type,
         public readonly bool $immediate,
         public readonly bool $causedByRider,
+        /** @since v712 */
         public readonly float $vehicleAngularVelocity
     ){}
 }

@@ -10,6 +10,7 @@ class CreativeCreateStackRequestAction extends ItemStackRequestAction{
 
     public function __construct(
         public readonly int $creativeItemId,
+        /** @since v712 */
         public readonly int $repetitions
     ){
         parent::__construct(ItemStackRequestActionType::CREATIVE_CREATE);

@@ -11,7 +11,8 @@ final class EditorNetworkPacket implements Packet{
     public const ID = PacketIds::EDITOR_NETWORK;
     public const RECIPIENT = PacketRecipient::BOTH;
 
-    public bool $isRouteToManager;
+    /** @since v712 */
+    public bool $isRouteToManager = false;
     /** @deprecated v944 */
     public string $nbtData; // binary NBT compound
     /** @since v944 */

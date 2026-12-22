@@ -14,10 +14,12 @@ class CameraAimAssistPacket implements Packet{
     public const ID = PacketIds::CAMERA_AIM_ASSIST;
     public const RECIPIENT = PacketRecipient::CLIENT;
 
-    public string $presetId;
+    /** @since v766 */
+    public string $presetId = "";
     public Vec2 $viewAngle;
     public float $distance;
     public CameraAimAssistTargetMode $targetMode;
     public CameraAimAssistActionType $actionType;
-    public bool $showDebugRender;
+    /** @since v827 */
+    public bool $showDebugRender = false;
 }

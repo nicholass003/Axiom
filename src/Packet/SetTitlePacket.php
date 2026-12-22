@@ -18,5 +18,6 @@ class SetTitlePacket implements Packet{
     public int $fadeOutTime;
     public string $xboxUserId = '';
     public string $platformOnlineId = '';
+    /** @since v712 */
     public string $filteredTitleText = '';
 }

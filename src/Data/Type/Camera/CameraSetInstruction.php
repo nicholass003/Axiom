@@ -15,9 +15,12 @@ class CameraSetInstruction{
         public readonly ?Vec3 $cameraPosition,
         public readonly ?CameraSetInstructionRotation $rotation,
         public readonly ?Vec3 $facingPosition,
+        /** @since v712 */
         public readonly ?Vec2 $viewOffset,
+        /** @since v748 */
         public readonly ?Vec3 $entityOffset,
         public readonly ?bool $default,
+        /** @since v818 */
         public readonly bool $ignoreStartingValuesComponent
     ){}
 }

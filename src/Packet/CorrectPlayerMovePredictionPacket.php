@@ -20,7 +20,10 @@ final class CorrectPlayerMovePredictionPacket implements Packet{
     public Vec3 $delta;
     public bool $onGround;
     public int $tick;
+    /** @since v649 */
     public int $predictionType;
+    /** @since v671 */
     public Vec2 $vehicleRotation;
-    public ?float $vehicleAngularVelocity;
+    /** @since v712 */
+    public ?float $vehicleAngularVelocity = null;
 }

@@ -13,5 +13,8 @@ class ShowStoreOfferPacket implements Packet{
     public const RECIPIENT = PacketRecipient::CLIENT;
 
     public string $offerId;
-    public ShowStoreOfferRedirectType $redirectType;
+    /** @since v630 */
+    public ShowStoreOfferRedirectType $redirectType = ShowStoreOfferRedirectType::MARKETPLACE;
+    /** @deprecated v630 */
+    public bool $showAll = false;
 }

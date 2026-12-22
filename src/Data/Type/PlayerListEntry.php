@@ -22,7 +22,9 @@ class PlayerListEntry{
         public readonly ?SkinData $skinData = null,
         public readonly ?bool $isTeacher = null,
         public readonly ?bool $isHost = null,
+        /** @since v649 */
         public readonly ?bool $isSubClient = null,
+        /** @since v800 */
         public readonly ?int $color = null,
         public readonly ?bool $skinVerified = null,
         PlayerListType $type = PlayerListType::REMOVE,

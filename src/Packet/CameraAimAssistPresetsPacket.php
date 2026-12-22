@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
+use Nicholass003\Axiom\Data\Type\Camera\CameraAimAssistCategories;
 use Nicholass003\Axiom\Data\Type\Camera\CameraAimAssistCategory;
 use Nicholass003\Axiom\Data\Type\Camera\CameraAimAssistPreset;
 
@@ -17,5 +18,11 @@ class CameraAimAssistPresetsPacket implements Packet{
     public array $categories = [];
     /** @var list<CameraAimAssistPreset> */
     public array $presets = [];
-    public int $operation;
+    /** @since v776 */
+    public int $operation = 0;
+    /**
+     * @deprecated v776
+     * @var list<CameraAimAssistCategories>
+     */
+    public array $categoryGroups = [];
 }

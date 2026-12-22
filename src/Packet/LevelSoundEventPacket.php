@@ -22,6 +22,7 @@ class LevelSoundEventPacket implements Packet{
     public ?string $rawEntityType = null;
     public bool $isBabyMob = false;
     public bool $disableRelativeVolume = false;
+    /** @since v786 */
     public int $actorUniqueId = -1;
     /** @since v975 */
     public ?Vec3 $firePosition = null;

@@ -13,5 +13,8 @@ final class CodeBuilderSourcePacket implements Packet{
 
     public int $operation;
     public int $category;
-    public int $codeStatus;
+    /** @since v685 */
+    public int $codeStatus = 0;
+    /** @deprecated v685 */
+    public string $value = "";
 }

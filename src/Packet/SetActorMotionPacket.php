@@ -14,5 +14,6 @@ class SetActorMotionPacket implements Packet{
 
     public int $actorRuntimeId;
     public Vec3 $motion;
-    public int $tick;
+    /** @since v662 */
+    public int $tick = 0;
 }

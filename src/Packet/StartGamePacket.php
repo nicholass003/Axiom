@@ -6,6 +6,7 @@ namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
 use Nicholass003\Axiom\Data\Type\BlockPaletteEntry;
+use Nicholass003\Axiom\Data\Type\ItemTableEntry;
 use Nicholass003\Axiom\Data\Type\LevelSettingsData;
 use Nicholass003\Axiom\Data\Type\NetworkPermissionsData;
 use Nicholass003\Axiom\Data\Type\PlayerMovementSettingsData;
@@ -42,7 +43,10 @@ class StartGamePacket implements Packet{
     public string $worldTemplateId;
     public bool $enableClientSideChunkGeneration;
     public bool $blockNetworkIdsAreHashes;
-    /** @deprecated v898 */
+    /**
+     * @since v827
+     * @deprecated v898
+     */
     public bool $enableTickDeathSystems = false;
     /** @since v1001 */
     public bool $isLoggingChat = false;
@@ -52,4 +56,9 @@ class StartGamePacket implements Packet{
     public ?ServerJoinInformation $serverJoinInformation = null;
     /** @since v924 */
     public ?ServerTelemetryData $serverTelemetryData = null;
+    /**
+     * @deprecated v776
+     * @var list<ItemTableEntry>
+     */
+    public array $itemTable = [];
 }

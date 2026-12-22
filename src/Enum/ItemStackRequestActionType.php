@@ -14,6 +14,10 @@ enum ItemStackRequestActionType : int{
     case DESTROY = 4;
     case CRAFTING_CONSUME_INPUT = 5;
     case CRAFTING_CREATE_SPECIFIC_RESULT = 6;
+    /** @deprecated v712 */
+    case PLACE_INTO_BUNDLE = 7;
+    /** @deprecated v712 */
+    case TAKE_FROM_BUNDLE = 8;
     case LAB_TABLE_COMBINE = 9;
     case BEACON_PAYMENT = 10;
     case MINE_BLOCK = 11;

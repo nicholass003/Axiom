@@ -10,6 +10,7 @@ class StructureEditorData{
 
     public function __construct(
         public string $structureName,
+        /** @since v776 */
         public ?string $filteredStructureName,
         public string $structureDataField,
         public bool $includePlayers,

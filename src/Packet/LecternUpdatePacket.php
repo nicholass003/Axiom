@@ -15,4 +15,6 @@ class LecternUpdatePacket implements Packet{
     public int $page;
     public int $totalPages;
     public BlockPosition $blockPosition;
+    /** @deprecated v662 */
+    public bool $dropBook = false;
 }

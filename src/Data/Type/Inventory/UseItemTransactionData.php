@@ -21,6 +21,7 @@ final class UseItemTransactionData implements TransactionData{
     public function __construct(
         public readonly array $actions,
         public readonly int $actionType,
+        /** @since v712 */
         public readonly TriggerType $triggerType,
         public readonly BlockPosition $blockPosition,
         public readonly int $face,
@@ -32,6 +33,7 @@ final class UseItemTransactionData implements TransactionData{
         public readonly Vec3 $playerPosition,
         public readonly Vec3 $clickPosition,
         public readonly int $blockRuntimeId,
+        /** @since v712 */
         public readonly PredictedResult $clientInteractPrediction,
         int $clientCooldownState = 0
     ){

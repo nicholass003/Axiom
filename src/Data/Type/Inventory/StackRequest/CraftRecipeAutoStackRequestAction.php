@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Data\Type\Inventory\StackRequest;
 
 use Nicholass003\Axiom\Data\Type\Recipe\RecipeIngredient;
-
 use Nicholass003\Axiom\Enum\ItemStackRequestActionType;
 
 class CraftRecipeAutoStackRequestAction extends ItemStackRequestAction{
@@ -16,6 +15,7 @@ class CraftRecipeAutoStackRequestAction extends ItemStackRequestAction{
     public function __construct(
         public readonly int $recipeId,
         public readonly int $repetitions,
+        /** @since v712 */
         public readonly int $repetitions2,
         public readonly array $ingredients
     ){

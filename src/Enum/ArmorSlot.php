@@ -12,6 +12,7 @@ enum ArmorSlot : int{
     case TORSO = 1;
     case LEGS = 2;
     case FEET = 3;
+    /** @since v712 */
     case BODY = 4;
 
     public static function safe(int $value) : self{

@@ -11,6 +11,7 @@ class SubChunkPacketEntryCommon{
         public readonly int $requestResult,
         public readonly ?string $terrainData,
         public readonly ?SubChunkPacketHeightMapInfo $heightMap,
+        /** @since v818 */
         public readonly ?SubChunkPacketHeightMapInfo $renderHeightMap,
         /** @since v2168 */
         public readonly ?int $heightMapType = null,

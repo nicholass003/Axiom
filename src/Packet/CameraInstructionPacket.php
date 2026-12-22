@@ -16,13 +16,21 @@ class CameraInstructionPacket implements Packet{
     public const ID = PacketIds::CAMERA_INSTRUCTION;
     public const RECIPIENT = PacketRecipient::CLIENT;
 
+    /** @since v618 */
     public ?CameraSetInstruction $set = null;
+    /** @since v618 */
     public ?bool $clear = null;
+    /** @since v618 */
     public ?CameraFadeInstruction $fade = null;
+    /** @since v712 */
     public ?CameraTargetInstruction $target = null;
+    /** @since v712 */
     public ?bool $removeTarget = null;
+    /** @since v827 */
     public ?CameraFovInstruction $fieldOfView = null;
     public ?CameraSplineInstruction $spline = null;
     public ?int $attachToEntity = null;
     public ?bool $detachFromEntity = null;
+    /** @deprecated v618 */
+    public string $nbt = "\x0a\x00\x00";
 }

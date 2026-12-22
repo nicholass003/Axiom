@@ -11,6 +11,7 @@ final class CreativeItemEntry{
     public function __construct(
         public readonly int $entryId,
         public readonly ItemStack $item,
+        /** @since v776 */
         public readonly int $groupId
     ){}
 }

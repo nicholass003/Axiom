@@ -21,7 +21,9 @@ final class ShapedRecipe extends RecipeWithTypeId{
         public readonly string $uuid,
         public readonly string $blockName,
         public readonly int $priority,
+        /** @since v671 */
         public readonly bool $symmetric,
+        /** @since v685 */
         public readonly ?RecipeUnlockingRequirement $unlockingRequirement,
         public readonly int $recipeNetId
     ){

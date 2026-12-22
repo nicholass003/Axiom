@@ -8,8 +8,11 @@ class ItemTypeEntry{
 
     public function __construct(
         public readonly string $stringId,
+        /** @since v776 */
         public readonly int $numericId,
+        /** @since v776 */
         public readonly bool $componentBased,
+        /** @since v776 */
         public readonly int $version,
         public readonly string $componentNbt
     ){}

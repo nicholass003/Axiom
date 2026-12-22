@@ -8,13 +8,25 @@ use Nicholass003\Axiom\Data\Type\Education\EducationUriResource;
 
 class LevelSettingsData{
 
-    /** @deprecated v924 */
+    /**
+     * @since v685
+     * @deprecated v924
+     */
     public readonly string $serverIdentifier;
-    /** @deprecated v924 */
+    /**
+     * @since v685
+     * @deprecated v924
+     */
     public readonly string $worldIdentifier;
-    /** @deprecated v924 */
+    /**
+     * @since v685
+     * @deprecated v924
+     */
     public readonly string $scenarioIdentifier;
-    /** @deprecated v924 */
+    /**
+     * @since v818
+     * @deprecated v924
+     */
     public readonly string $ownerIdentifier;
     /** @since v1001 */
     public readonly int $serverEditorConnectionPolicy;
@@ -31,6 +43,7 @@ class LevelSettingsData{
         public readonly SpawnSettings $spawnSettings,
         public readonly int $generator,
         public readonly int $worldGamemode,
+        /** @since v671 */
         public readonly bool $hardcore,
         public readonly int $difficulty,
         public readonly BlockPosition $spawnPosition,

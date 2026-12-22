@@ -27,8 +27,11 @@ class PacketIds{
     public const TAKE_ITEM_ACTOR = 17;
     public const MOVE_ACTOR_ABSOLUTE = 18;
     public const MOVE_PLAYER = 19;
+    public const PASSENGER_JUMP = 20;
     public const UPDATE_BLOCK = 21;
     public const ADD_PAINTING = 22;
+    public const TICK_SYNC = 23;
+    public const LEVEL_SOUND_EVENT_V1 = 24;
     public const LEVEL_EVENT = 25;
     public const BLOCK_EVENT = 26;
     public const ACTOR_EVENT = 27;
@@ -56,8 +59,10 @@ class PacketIds{
     public const INVENTORY_SLOT = 50;
     public const CONTAINER_SET_DATA = 51;
     public const CRAFTING_DATA = 52;
+    public const CRAFTING_EVENT = 53;
     public const GUI_DATA_PICK_ITEM = 54;
     public const BLOCK_ACTOR_DATA = 56;
+    public const PLAYER_INPUT = 57;
     public const LEVEL_CHUNK = 58;
     public const SET_COMMANDS_ENABLED = 59;
     public const SET_DIFFICULTY = 60;
@@ -71,6 +76,7 @@ class PacketIds{
     public const MAP_INFO_REQUEST = 68;
     public const REQUEST_CHUNK_RADIUS = 69;
     public const CHUNK_RADIUS_UPDATED = 70;
+    public const ITEM_FRAME_DROP_ITEM = 71;
     public const GAME_RULES_CHANGED = 72;
     public const CAMERA = 73;
     public const BOSS_EVENT = 74;
@@ -115,13 +121,17 @@ class PacketIds{
     public const SET_LOCAL_PLAYER_AS_INITIALIZED = 113;
     public const UPDATE_SOFT_ENUM = 114;
     public const NETWORK_STACK_LATENCY = 115;
+    public const SCRIPT_CUSTOM_EVENT = 117;
     public const SPAWN_PARTICLE_EFFECT = 118;
     public const AVAILABLE_ACTOR_IDENTIFIERS = 119;
+    public const LEVEL_SOUND_EVENT_V2 = 120;
     public const NETWORK_CHUNK_PUBLISHER_UPDATE = 121;
     public const BIOME_DEFINITION_LIST = 122;
     public const LEVEL_SOUND_EVENT = 123;
     public const LEVEL_EVENT_GENERIC = 124;
     public const LECTERN_UPDATE = 125;
+    public const ADD_ENTITY = 127;
+    public const REMOVE_ENTITY = 128;
     public const CLIENT_CACHE_STATUS = 129;
     public const ON_SCREEN_TEXTURE_ANIMATION = 130;
     public const MAP_CREATE_LOCKED_COPY = 131;
@@ -155,6 +165,7 @@ class PacketIds{
     public const PLAYER_FOG = 160;
     public const CORRECT_PLAYER_MOVE_PREDICTION = 161;
     public const ITEM_REGISTRY = 162;
+    public const FILTER_TEXT = 163;
     public const CLIENTBOUND_DEBUG_RENDERER = 164;
     public const SYNC_ACTOR_PROPERTY = 165;
     public const ADD_VOLUME_ENTITY = 166;
@@ -187,9 +198,11 @@ class PacketIds{
     public const GAME_TEST_REQUEST = 194;
     public const GAME_TEST_RESULTS = 195;
     public const UPDATE_CLIENT_INPUT_LOCKS = 196;
+    public const CLIENT_CHEAT_ABILITY = 197;
     public const CAMERA_PRESETS = 198;
     public const UNLOCKED_RECIPES = 199;
     public const CAMERA_INSTRUCTION = 300;
+    public const COMPRESSED_BIOME_DEFINITION_LIST = 301;
     public const TRIM_DATA = 302;
     public const OPEN_SIGN = 303;
     public const AGENT_ANIMATION = 304;
@@ -206,6 +219,7 @@ class PacketIds{
     public const CAMERA_AIM_ASSIST = 316;
     public const CONTAINER_REGISTRY_CLEANUP = 317;
     public const MOVEMENT_EFFECT = 318;
+    public const SET_MOVEMENT_AUTHORITY = 319;
     public const CAMERA_AIM_ASSIST_PRESETS = 320;
     public const CLIENT_CAMERA_AIM_ASSIST = 321;
     public const CLIENT_MOVEMENT_PREDICTION_SYNC = 322;

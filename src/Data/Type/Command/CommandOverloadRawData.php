@@ -8,6 +8,7 @@ class CommandOverloadRawData{
 
     /** @param list<CommandParameterRawData> $parameters */
     public function __construct(
+        /** @since v594 */
         public readonly bool $chaining,
         public readonly array $parameters,
     ){}

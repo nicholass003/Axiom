@@ -11,4 +11,6 @@ enum StructureTemplateRequestType : int{
     case EXPORT_FROM_SAVE_MODE = 1;
     case EXPORT_FROM_LOAD_MODE = 2;
     case QUERY_SAVED_STRUCTURE = 3;
+    /** @deprecated v712 */
+    case IMPORT = 4;
 }

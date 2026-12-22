@@ -15,5 +15,6 @@ class ChangeDimensionPacket implements Packet{
     public int $dimension;
     public Vec3 $position;
     public bool $respawn;
+    /** @since v712 */
     public ?int $loadingScreenId = null;
 }

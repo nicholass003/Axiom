@@ -22,5 +22,6 @@ class TextPacket implements Packet{
     public bool $queue = false;
     public string $xboxUserId = "";
     public string $platformChatId = "";
+    /** @since v685 */
     public ?string $filteredMessage = null;
 }

@@ -21,7 +21,8 @@ final class CommandBlockUpdatePacket implements Packet{
     public string $command;
     public string $lastOutput;
     public string $name;
-    public string $filteredName;
+    /** @since v776 */
+    public string $filteredName = "";
     public bool $shouldTrackOutput;
     public int $tickDelay;
     public bool $executeOnFirstTick;

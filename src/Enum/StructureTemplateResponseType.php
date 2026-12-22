@@ -10,4 +10,6 @@ enum StructureTemplateResponseType : int{
     case FAILURE = 0;
     case EXPORT = 1;
     case QUERY = 2;
+    /** @deprecated v712 */
+    case IMPORT = 3;
 }

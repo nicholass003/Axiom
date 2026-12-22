@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
+use Nicholass003\Axiom\Data\Type\ResourcePack\BehaviorPackInfoEntry;
+use Nicholass003\Axiom\Data\Type\ResourcePack\ResourcePackCdnUrl;
 use Nicholass003\Axiom\Data\Type\ResourcePack\ResourcePackInfoEntry;
 
 class ResourcePacksInfoPacket implements Packet{
@@ -16,10 +18,27 @@ class ResourcePacksInfoPacket implements Packet{
     public array $resourcePackEntries = [];
 
     public bool $mustAccept;
-    public bool $hasAddons;
+    /** @since v662 */
+    public bool $hasAddons = false;
     public bool $hasScripts;
-    public bool $forceDisableVibrantVisuals;
+    /** @since v818 */
+    public bool $forceDisableVibrantVisuals = false;
 
-    public string $worldTemplateId;
-    public string $worldTemplateVersion;
+    /** @since v766 */
+    public string $worldTemplateId = '00000000-0000-0000-0000-000000000000';
+    /** @since v766 */
+    public string $worldTemplateVersion = "";
+    /**
+     * @since v618
+     * @deprecated v748
+     * @var list<ResourcePackCdnUrl>
+     */
+    public array $cdnUrls = [];
+    /** @deprecated v729 */
+    public bool $forceServerPacks = false;
+    /**
+     * @deprecated v729
+     * @var list<BehaviorPackInfoEntry>
+     */
+    public array $behaviorPackEntries = [];
 }

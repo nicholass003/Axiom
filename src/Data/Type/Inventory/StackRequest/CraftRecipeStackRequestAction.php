@@ -10,6 +10,7 @@ class CraftRecipeStackRequestAction extends ItemStackRequestAction{
 
     public function __construct(
         public readonly int $recipeId,
+        /** @since v712 */
         public readonly int $repetitions
     ){
         parent::__construct(ItemStackRequestActionType::CRAFTING_RECIPE);

@@ -20,4 +20,14 @@ class InventorySlotPacket implements Packet{
     /** @since v975 (optional, nullable) - previously required */
     public ?ItemStackWrapper $storage = null;
     public ItemStackWrapper $item;
+    /**
+     * @since v729
+     * @deprecated v748
+     */
+    public int $dynamicContainerSize = 0;
+    /**
+     * @since v712
+     * @deprecated v729
+     */
+    public int $dynamicContainerId = 0;
 }

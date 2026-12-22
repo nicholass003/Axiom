@@ -14,5 +14,6 @@ class UpdatePlayerGameTypePacket implements Packet{
 
     public GameMode $gameMode;
     public int $playerActorUniqueId;
-    public int $tick;
+    /** @since v671 */
+    public int $tick = 0;
 }

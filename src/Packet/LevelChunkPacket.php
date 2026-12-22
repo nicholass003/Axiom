@@ -13,7 +13,8 @@ class LevelChunkPacket implements Packet{
     public const RECIPIENT = PacketRecipient::CLIENT;
 
     public ChunkPosition $position;
-    public int $dimensionId;
+    /** @since v649 */
+    public int $dimensionId = 0;
     public int $subChunkCount;
     public bool $clientSubChunkRequestsEnabled = false;
 

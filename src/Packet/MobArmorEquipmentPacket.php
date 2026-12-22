@@ -18,5 +18,6 @@ class MobArmorEquipmentPacket implements Packet{
     public ItemStackWrapper $chest;
     public ItemStackWrapper $legs;
     public ItemStackWrapper $feet;
+    /** @since v712 */
     public ItemStackWrapper $body;
 }

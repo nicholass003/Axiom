@@ -30,7 +30,10 @@ class BiomeDefinitionChunkGenData{
         public readonly ?BiomeSurfaceMaterialAdjustmentData $surfaceMaterialAdjustment,
         /** @deprecated v975 */
         public readonly ?BiomeSurfaceMaterialData $surfaceMaterial,
-        /** @deprecated v975 */
+        /**
+         * @since v844
+         * @deprecated v975
+         */
         public readonly bool $defaultOverworldSurface,
         /** @deprecated v975 */
         public readonly bool $swampSurface,

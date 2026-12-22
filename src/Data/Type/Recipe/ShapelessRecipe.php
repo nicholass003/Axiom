@@ -21,6 +21,7 @@ final class ShapelessRecipe extends RecipeWithTypeId{
         public readonly string $uuid,
         public readonly string $blockName,
         public readonly int $priority,
+        /** @since v685 */
         public readonly ?RecipeUnlockingRequirement $unlockingRequirement,
         public readonly int $recipeNetId
     ){

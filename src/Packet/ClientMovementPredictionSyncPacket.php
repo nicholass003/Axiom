@@ -30,5 +30,6 @@ final class ClientMovementPredictionSyncPacket implements Packet{
     public float $airDragModifier = 0.0;
 
     public int $actorUniqueId;
-    public bool $actorFlyingState;
+    /** @since v786 */
+    public bool $actorFlyingState = false;
 }
