@@ -44,7 +44,7 @@ class ShapedRecipeSerializer implements SerializerInterface{
 		$blockName = CodecHelper::readString($in);
 		$priority = VarInt::readSignedInt($in);
 		$symmetric = CodecHelper::readBool($in);
-		$unlockingRequirement = $codec->read(RecipeUnlockingRequirement::class, $in);
+		$unlockingRequirement = $typeId === RecipeType::SHAPED_CHEMISTRY ? null : $codec->read(RecipeUnlockingRequirement::class, $in);
 		$recipeNetId = CodecHelper::readRecipeNetId($in);
 
 		return new ShapedRecipe(
@@ -80,7 +80,9 @@ class ShapedRecipeSerializer implements SerializerInterface{
 		CodecHelper::writeString($out, $data->blockName);
 		VarInt::writeSignedInt($out, $data->priority);
 		CodecHelper::writeBool($out, $data->symmetric);
-		$codec->write(RecipeUnlockingRequirement::class, $out, $data->unlockingRequirement ?? new RecipeUnlockingRequirement(null));
+		if($data->typeId !== RecipeType::SHAPED_CHEMISTRY){
+			$codec->write(RecipeUnlockingRequirement::class, $out, $data->unlockingRequirement ?? new RecipeUnlockingRequirement(null));
+		}
 		CodecHelper::writeRecipeNetId($out, $data->recipeNetId);
 	}
 }
