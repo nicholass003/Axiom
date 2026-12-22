@@ -17,8 +17,11 @@ class ClientboundTextureShiftPacket implements Packet{
     public string $collectionName;
     public string $fromStep;
     public string $toStep;
-    /** @var list<string> */
-    public array $allSteps;
+    /**
+     * @deprecated v2272
+     * @var list<string>
+     */
+    public array $allSteps = [];
 	public int $currentLengthTicks;
 	public int $totalLengthTicks;
 	public bool $enabled;

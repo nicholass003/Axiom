@@ -8,6 +8,8 @@ namespace Nicholass003\Axiom\Data\Type;
 class ManagedChatJoinInfo{
 
     public function __construct(
-        public readonly bool $enabled
+        public readonly bool $enabled,
+        /** @since v2272 */
+        public readonly bool $globalChatEnabled = false
     ){}
 }

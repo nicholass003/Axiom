@@ -19,4 +19,6 @@ class ClientboundPlayAudioContentPacket implements Packet{
     public string $playbackContent;
     public AudioContentPlaybackType $playbackType;
     public PlaySoundPacket $playSound;
+    /** @since v2272 */
+    public float $fadeOutSeconds = 0.0;
 }

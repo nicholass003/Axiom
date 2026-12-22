@@ -18,6 +18,10 @@ enum AttributeValueType : int{
     case BOOL = 2;
     /** @since v2259 */
     case STRING = 3;
+    /** @since v2272 */
+    case LIGHTING = 4;
+    /** @since v2272 */
+    case ATMOSPHERE = 5;
 
     /**
      * Returns the protocol (wire) ID for this value type.
@@ -28,6 +32,8 @@ enum AttributeValueType : int{
             self::FLOAT => 1,
             self::COLOR => 2,
             self::STRING => 3,
+            self::LIGHTING => 4,
+            self::ATMOSPHERE => 5,
         };
     }
 
@@ -40,6 +46,8 @@ enum AttributeValueType : int{
             1 => self::FLOAT,
             2 => self::COLOR,
             3 => self::STRING,
+            4 => self::LIGHTING,
+            5 => self::ATMOSPHERE,
             default => null,
         };
     }
