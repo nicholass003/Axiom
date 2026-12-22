@@ -6,10 +6,10 @@ namespace Nicholass003\Axiom\Enum;
 
 enum SoundEventType : string{
 
-    case UNKNOWN = "Unknown";
-    case STOP = "Stop";
+    case UNKNOWN = "";
+    case STOP = "stop";
 
     public static function safe(string $value) : self{
-        return self::tryFrom(ucwords(strtolower($value))) ?? self::UNKNOWN;
+        return self::tryFrom(strtolower($value)) ?? self::UNKNOWN;
     }
 }
