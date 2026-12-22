@@ -19,6 +19,7 @@ class CameraAimAssistCategorySerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : CameraAimAssistCategory{
+		$name = CodecHelper::readString($in);
 		$entities = [];
 		$entityCount = VarInt::readUnsignedInt($in);
 		for($i = 0; $i < $entityCount; ++$i){
@@ -43,7 +44,6 @@ class CameraAimAssistCategorySerializer implements SerializerInterface{
 
 		$defaultEntity = CodecHelper::readOptional($in, fn($i) => LE::readSignedInt($i));
 		$defaultBlock = CodecHelper::readOptional($in, fn($i) => LE::readSignedInt($i));
-		$name = CodecHelper::readString($in);
 
 		return new CameraAimAssistCategory(
 			name: $name,
@@ -59,6 +59,7 @@ class CameraAimAssistCategorySerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof CameraAimAssistCategory);
 
+		CodecHelper::writeString($out, $data->name);
 		VarInt::writeUnsignedInt($out, count($data->entities));
 		foreach($data->entities as $e){
 			$codec->write(CameraAimAssistCategoryPriority::class, $out, $e);
@@ -81,6 +82,5 @@ class CameraAimAssistCategorySerializer implements SerializerInterface{
 
 		CodecHelper::writeOptional($out, $data->defaultEntityPriority, fn($o, $v) => LE::writeSignedInt($o, $v));
 		CodecHelper::writeOptional($out, $data->defaultBlockPriority, fn($o, $v) => LE::writeSignedInt($o, $v));
-		CodecHelper::writeString($out, $data->name);
 	}
 }
