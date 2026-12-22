@@ -17,10 +17,14 @@ class GrindstoneStackRequestActionSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : GrindstoneStackRequestAction{
+		$recipeId = VarInt::readUnsignedInt($in);
+		$repetitions = Byte::readUnsigned($in);
+		$repairCost = VarInt::readSignedInt($in);
+
 		return new GrindstoneStackRequestAction(
-			recipeId: VarInt::readUnsignedInt($in),
-			repairCost: VarInt::readSignedInt($in),
-			repetitions: Byte::readUnsigned($in)
+			recipeId: $recipeId,
+			repairCost: $repairCost,
+			repetitions: $repetitions
 		);
 	}
 
@@ -28,7 +32,7 @@ class GrindstoneStackRequestActionSerializer implements SerializerInterface{
 		assert($data instanceof GrindstoneStackRequestAction);
 
 		VarInt::writeUnsignedInt($out, $data->recipeId);
-		VarInt::writeSignedInt($out, $data->repairCost);
 		Byte::writeUnsigned($out, $data->repetitions);
+		VarInt::writeSignedInt($out, $data->repairCost);
 	}
 }
