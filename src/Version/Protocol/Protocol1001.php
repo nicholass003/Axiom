@@ -19,6 +19,7 @@ use Nicholass003\Axiom\Codec\v1001\SendPartyDestinationCookieCodec;
 use Nicholass003\Axiom\Codec\v1001\Serializer\Attribute\AttributeEnvironmentSerializer;
 use Nicholass003\Axiom\Codec\v1001\Serializer\Attribute\AttributeLayerSerializer;
 use Nicholass003\Axiom\Codec\v1001\Serializer\Biome\BiomeNoiseGradientSurfaceDataSerializer;
+use Nicholass003\Axiom\Codec\v1001\Serializer\Debug\PacketShapeDataSerializer;
 use Nicholass003\Axiom\Codec\v1001\Serializer\Inventory\InventoryTransactionDataSerializer;
 use Nicholass003\Axiom\Codec\v1001\Serializer\Inventory\NetworkInventoryActionSerializer;
 use Nicholass003\Axiom\Codec\v1001\Serializer\Inventory\ReleaseItemTransactionDataSerializer;
@@ -35,6 +36,7 @@ use Nicholass003\Axiom\Codec\v1001\SubChunkRequestCodec;
 use Nicholass003\Axiom\Data\Type\AttributeEnvironment;
 use Nicholass003\Axiom\Data\Type\AttributeLayer;
 use Nicholass003\Axiom\Data\Type\Biome\ChunkGen\BiomeNoiseGradientSurfaceData;
+use Nicholass003\Axiom\Data\Type\Debug\PacketShapeData;
 use Nicholass003\Axiom\Data\Type\Inventory\NetworkInventoryAction;
 use Nicholass003\Axiom\Data\Type\Inventory\ReleaseItemTransactionData;
 use Nicholass003\Axiom\Data\Type\Inventory\TransactionData;
@@ -77,6 +79,7 @@ class Protocol1001 implements ProtocolInterface{
         $codec->override(UseItemOnEntityTransactionData::class, new UseItemOnEntityTransactionDataSerializer());
         $codec->override(UseItemTransactionData::class, new UseItemTransactionDataSerializer());
         $codec->override(WhiskerScopeDataSummary::class, new WhiskerScopeDataSummarySerializer());
+        $codec->override(PacketShapeData::class, new PacketShapeDataSerializer());
         return $codec;
     }
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Nicholass003\Axiom\Data\Type\Debug;
 
+use Nicholass003\Axiom\Data\Type\Vec2;
 use Nicholass003\Axiom\Data\Type\Vec3;
 use Nicholass003\Axiom\Enum\ScriptDebugShapeType;
 
@@ -35,11 +36,24 @@ class PacketShapeData{
         public readonly ?float $arrowHeadLength,
         public readonly ?float $arrowHeadRadius,
         public readonly ?int $segments,
-        /** Optional since v924; required in earlier protocols. */
         public readonly ?int $dimensionId = null,
         /** @since v924 */
         public readonly ?int $attachedToEntityId = null,
         /** @since v2193 */
         public readonly ?float $lineGapHeight = null,
+        /** @since v1001 */
+        public readonly ?Vec2 $radiusX = null,
+        /** @since v1001 */
+        public readonly ?Vec2 $radiusZ = null,
+        /** @since v1001 */
+        public readonly ?float $height = null,
+        /** @since v1001 */
+        public readonly ?float $width = null,
+        /** @since v1001 */
+        public readonly ?float $depth = null,
+        /** @since v1001 */
+        public readonly ?Vec3 $ellipsoidRadii = null,
+        /** @since v1001 */
+        public readonly ?Vec2 $coneRadii = null,
     ){}
 }

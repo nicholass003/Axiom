@@ -51,6 +51,13 @@ class PacketShapeDataSerializer implements SerializerInterface{
 		$arrowHeadLength = null;
 		$arrowHeadRadius = null;
 		$segments = null;
+		$radiusX = null;
+		$radiusZ = null;
+		$height = null;
+		$width = null;
+		$depth = null;
+		$ellipsoidRadii = null;
+		$coneRadii = null;
 		$lineGapHeight = null;
 
 		switch($payloadType){
@@ -80,6 +87,26 @@ class PacketShapeDataSerializer implements SerializerInterface{
 			case ScriptDebugShapeType::PAYLOAD_TYPE_CIRCLE_OR_SPHERE:
 				$segments = Byte::readUnsigned($in);
 				break;
+			case ScriptDebugShapeType::PAYLOAD_TYPE_CYLINDER:
+				$radiusX = CodecHelper::readVec2($in);
+				$radiusZ = CodecHelper::readVec2($in);
+				$height = LE::readFloat($in);
+				$segments = Byte::readUnsigned($in);
+				break;
+			case ScriptDebugShapeType::PAYLOAD_TYPE_PYRAMID:
+				$width = LE::readFloat($in);
+				$depth = CodecHelper::readOptional($in, LE::readFloat(...));
+				$height = LE::readFloat($in);
+				break;
+			case ScriptDebugShapeType::PAYLOAD_TYPE_ELLIPSOID:
+				$ellipsoidRadii = CodecHelper::readVec3($in);
+				$segments = Byte::readUnsigned($in);
+				break;
+			case ScriptDebugShapeType::PAYLOAD_TYPE_CONE:
+				$coneRadii = CodecHelper::readVec2($in);
+				$height = LE::readFloat($in);
+				$segments = Byte::readUnsigned($in);
+				break;
 			default:
 				throw new \InvalidArgumentException("Unexpected shape payload type $payloadType");
 		}
@@ -106,7 +133,14 @@ class PacketShapeDataSerializer implements SerializerInterface{
 			segments: $segments,
 			dimensionId: $dimensionId,
 			attachedToEntityId: $attachedToEntityId,
-			lineGapHeight: $lineGapHeight
+			lineGapHeight: $lineGapHeight,
+			radiusX: $radiusX,
+			radiusZ: $radiusZ,
+			height: $height,
+			width: $width,
+			depth: $depth,
+			ellipsoidRadii: $ellipsoidRadii,
+			coneRadii: $coneRadii
 		);
 	}
 
@@ -170,6 +204,46 @@ class PacketShapeDataSerializer implements SerializerInterface{
 				case ScriptDebugShapeType::SPHERE:
 					if($data->segments !== null){
 						VarInt::writeUnsignedInt($out, $data->type->getPayloadType());
+						Byte::writeUnsigned($out, $data->segments);
+					} else {
+						VarInt::writeUnsignedInt($out, ScriptDebugShapeType::PAYLOAD_TYPE_NONE);
+					}
+					break;
+				case ScriptDebugShapeType::CYLINDER:
+					if($data->radiusX !== null && $data->radiusZ !== null && $data->height !== null && $data->segments !== null){
+						VarInt::writeUnsignedInt($out, $data->type->getPayloadType());
+						CodecHelper::writeVec2($out, $data->radiusX);
+						CodecHelper::writeVec2($out, $data->radiusZ);
+						LE::writeFloat($out, $data->height);
+						Byte::writeUnsigned($out, $data->segments);
+					} else {
+						VarInt::writeUnsignedInt($out, ScriptDebugShapeType::PAYLOAD_TYPE_NONE);
+					}
+					break;
+				case ScriptDebugShapeType::PYRAMID:
+					if($data->width !== null && $data->height !== null){
+						VarInt::writeUnsignedInt($out, $data->type->getPayloadType());
+						LE::writeFloat($out, $data->width);
+						CodecHelper::writeOptional($out, $data->depth, fn($o, $v) => LE::writeFloat($o, $v));
+						LE::writeFloat($out, $data->height);
+					} else {
+						VarInt::writeUnsignedInt($out, ScriptDebugShapeType::PAYLOAD_TYPE_NONE);
+					}
+					break;
+				case ScriptDebugShapeType::ELLIPSOID:
+					if($data->ellipsoidRadii !== null && $data->segments !== null){
+						VarInt::writeUnsignedInt($out, $data->type->getPayloadType());
+						CodecHelper::writeVec3($out, $data->ellipsoidRadii);
+						Byte::writeUnsigned($out, $data->segments);
+					} else {
+						VarInt::writeUnsignedInt($out, ScriptDebugShapeType::PAYLOAD_TYPE_NONE);
+					}
+					break;
+				case ScriptDebugShapeType::CONE:
+					if($data->coneRadii !== null && $data->height !== null && $data->segments !== null){
+						VarInt::writeUnsignedInt($out, $data->type->getPayloadType());
+						CodecHelper::writeVec2($out, $data->coneRadii);
+						LE::writeFloat($out, $data->height);
 						Byte::writeUnsigned($out, $data->segments);
 					} else {
 						VarInt::writeUnsignedInt($out, ScriptDebugShapeType::PAYLOAD_TYPE_NONE);
