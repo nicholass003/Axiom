@@ -6,10 +6,10 @@ namespace Nicholass003\Axiom\Data\Type\Telemetry;
 
 use Nicholass003\Axiom\Enum\LegacyTelemetryDataType;
 
-/** @since v898 */
 final class LegacyTelemetryInteraction extends LegacyTelemetryData{
 
     public function __construct(
+        /** @since v671 */
         public readonly int $interactedActorId,
         public readonly int $interactionType,
         public readonly int $actorType,
