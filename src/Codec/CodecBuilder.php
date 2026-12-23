@@ -50,7 +50,7 @@ class CodecBuilder{
     }
 
     public function remove(int $packetId) : self{
-        unset($this->codecs[$packetId]);
+        unset($this->codecs[$packetId], $this->wireIds[$packetId]);
         return $this;
     }
 
@@ -63,9 +63,13 @@ class CodecBuilder{
         return $this->wireIds[$packetId] ?? $packetId;
     }
 
-    public function fromWireId(int $wireId) : int{
+    public function fromWireId(int $wireId) : ?int{
         $packetId = array_search($wireId, $this->wireIds, true);
-        return $packetId === false ? $wireId : $packetId;
+        if($packetId !== false){
+            return $packetId;
+        }
+        //the packet with this id moved to another one
+        return isset($this->wireIds[$wireId]) ? null : $wireId;
     }
 
     public function fork(ProtocolVersion $protocolVersion, string $minecraftVersion) : self{
