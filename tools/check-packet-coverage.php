@@ -13,7 +13,7 @@ $invalidCodecs = [];
 
 foreach(ProtocolVersion::cases() as $protocol){
     //v41 to v113 have their own packet ids
-    if($protocol->value < ProtocolVersion::v291->value){
+    if($protocol->value <= ProtocolVersion::v113->value){
         continue;
     }
 
