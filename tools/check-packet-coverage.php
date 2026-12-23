@@ -12,6 +12,11 @@ $registered = [];
 $invalidCodecs = [];
 
 foreach(ProtocolVersion::cases() as $protocol){
+    //v41 to v113 have their own packet ids
+    if($protocol->value < ProtocolVersion::v291->value){
+        continue;
+    }
+
     $protocolClass = "Nicholass003\\Axiom\\Version\\Protocol\\Protocol{$protocol->value}";
 
     if(!class_exists($protocolClass)){
