@@ -35,13 +35,14 @@ final class LegacyFraming{
         if($buffer === ""){
             throw new DataDecodeException("Missing packet ID");
         }
-        $packetId = ord($buffer[0]);
-        $codec = $builder->get($packetId) ?? throw new DataDecodeException(sprintf("No codec for packet 0x%02x", $packetId));
+        $wireId = ord($buffer[0]);
+        $packetId = $builder->fromWireId($wireId);
+        $codec = ($packetId === null ? null : $builder->get($packetId)) ?? throw new DataDecodeException(sprintf("No codec for packet 0x%02x", $wireId));
 
         $in = new ByteBufferReader(substr($buffer, 1));
         $packet = $codec->decode($in, $codecType);
         if($in->getUnreadLength() > 0){
-            throw new DataDecodeException(sprintf("Packet 0x%02x has %d unread bytes", $packetId, $in->getUnreadLength()));
+            throw new DataDecodeException(sprintf("Packet 0x%02x has %d unread bytes", $wireId, $in->getUnreadLength()));
         }
         return $packet;
     }
@@ -51,6 +52,6 @@ final class LegacyFraming{
 
         $out = new ByteBufferWriter();
         $codec->encode($out, $packet, $codecType);
-        return chr($packet::ID) . $out->getData();
+        return chr($builder->toWireId($packet::ID)) . $out->getData();
     }
 }
