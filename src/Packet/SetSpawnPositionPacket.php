@@ -14,6 +14,10 @@ class SetSpawnPositionPacket implements Packet{
 
     public int $spawnType;
     public BlockPosition $spawnPosition;
-    public int $dimension;
+    /** @since v407 */
+    public int $dimension = 0;
+    /** @since v407 */
     public BlockPosition $causingBlockPosition;
+    /** @deprecated v407 */
+    public bool $spawnForced = false;
 }

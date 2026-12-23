@@ -14,6 +14,7 @@ final class FurnaceRecipe extends RecipeWithTypeId{
         public readonly int $inputId,
         public readonly ?int $inputMeta,
         public readonly ItemStack $result,
+        /** @since v354 */
         public readonly string $blockName
     ){
         parent::__construct($typeId);

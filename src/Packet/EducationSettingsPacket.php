@@ -14,8 +14,10 @@ final class EducationSettingsPacket implements Packet{
     public const RECIPIENT = PacketRecipient::CLIENT;
 
     public string $codeBuilderDefaultUri;
-    public string $codeBuilderTitle;
-    public bool $canResizeCodeBuilder;
+    /** @since v407 */
+    public string $codeBuilderTitle = "";
+    /** @since v407 */
+    public bool $canResizeCodeBuilder = false;
     /** @since v465 */
     public bool $disableLegacyTitleBar = false;
     /** @since v465 */
@@ -24,7 +26,8 @@ final class EducationSettingsPacket implements Packet{
     public string $screenshotBorderResourcePath = "";
     /** @since v465 */
     public ?EducationSettingsAgentCapabilities $agentCapabilities = null;
-    public ?string $codeBuilderOverrideUri;
+    /** @since v407 */
+    public ?string $codeBuilderOverrideUri = null;
     public bool $hasQuiz;
     /** @since v465 */
     public ?EducationSettingsExternalLinkSettings $linkSettings = null;

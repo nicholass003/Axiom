@@ -7,6 +7,7 @@ namespace Nicholass003\Axiom\Packet;
 use Nicholass003\Axiom\Data\PacketRecipient;
 use Nicholass003\Axiom\Data\Type\BlockPaletteEntry;
 use Nicholass003\Axiom\Data\Type\ItemTableEntry;
+use Nicholass003\Axiom\Data\Type\LegacyBlockPaletteEntry;
 use Nicholass003\Axiom\Data\Type\LevelSettingsData;
 use Nicholass003\Axiom\Data\Type\NetworkPermissionsData;
 use Nicholass003\Axiom\Data\Type\PlayerMovementSettingsData;
@@ -39,7 +40,8 @@ class StartGamePacket implements Packet{
      */
     public array $blockPalette;
     public string $multiplayerCorrelationId;
-    public bool $enableNewInventorySystem;
+    /** @since v407 */
+    public bool $enableNewInventorySystem = false;
     /** @since v440 */
     public string $serverSoftwareVersion = "";
     /** @since v527 */
@@ -67,10 +69,19 @@ class StartGamePacket implements Packet{
     /** @since v924 */
     public ?ServerTelemetryData $serverTelemetryData = null;
     /**
+     * @since v361
      * @deprecated v776
      * @var list<ItemTableEntry>
      */
     public array $itemTable = [];
-    /** @deprecated v419 */
+    /**
+     * @since v388
+     * @deprecated v419
+     */
     public string $blockPaletteNbt = "\x09\x00\x00\x00";
+    /**
+     * @deprecated v388
+     * @var list<LegacyBlockPaletteEntry>
+     */
+    public array $legacyBlockPalette = [];
 }

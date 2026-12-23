@@ -13,7 +13,8 @@ class LecternUpdatePacket implements Packet{
     public const RECIPIENT = PacketRecipient::SERVER;
 
     public int $page;
-    public int $totalPages;
+    /** @since v354 */
+    public int $totalPages = 0;
     public BlockPosition $blockPosition;
     /** @deprecated v662 */
     public bool $dropBook = false;

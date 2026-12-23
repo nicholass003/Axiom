@@ -11,6 +11,7 @@ final class LegacyTelemetryMobKilled extends LegacyTelemetryData{
     public function __construct(
         public readonly int $instigatorActorId,
         public readonly int $targetActorId,
+        /** @since v388 */
         public readonly int $instigatorChildActorType,
         public readonly int $damageSource,
         public readonly int $tradeTier,

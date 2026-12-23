@@ -17,6 +17,8 @@ class ResourcePackDataInfoPacket implements Packet{
     public int $chunkCount;
     public int $compressedPackSize;
     public string $sha256;
+    /** @since v361 */
     public bool $isPremium = false;
+    /** @since v361 */
     public ResourcePackType $packType = ResourcePackType::RESOURCES;
 }

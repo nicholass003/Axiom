@@ -14,5 +14,6 @@ class StructureTemplateDataResponsePacket implements Packet{
 
     public string $structureTemplateName;
     public ?string $nbt = null; // Raw NBT binary, nullable
+    /** @since v388 */
     public StructureTemplateResponseType $responseType;
 }

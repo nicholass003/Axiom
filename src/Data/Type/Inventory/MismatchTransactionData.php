@@ -10,7 +10,10 @@ final class MismatchTransactionData implements TransactionData{
     public readonly array $actions;
 
     public function __construct(
-        /** @deprecated v431 */
+        /**
+         * @since v407
+         * @deprecated v431
+         */
         public readonly bool $hasItemStackIds = false
     ){
         $this->actions = [];

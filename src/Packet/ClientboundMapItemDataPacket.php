@@ -19,7 +19,8 @@ class ClientboundMapItemDataPacket implements Packet{
     public int $mapId;
     public MapDataFlags $type;
     public int $dimensionId;
-    public bool $isLocked;
+    /** @since v354 */
+    public bool $isLocked = false;
     /** @since v544 */
     public BlockPosition $origin;
     /** @var list<int> */

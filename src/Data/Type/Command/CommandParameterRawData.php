@@ -10,6 +10,7 @@ class CommandParameterRawData{
         public readonly string $name,
         public readonly int $typeInfo,
         public readonly bool $optional,
+        /** @since v340 */
         public readonly int $flags,
     ){}
 }

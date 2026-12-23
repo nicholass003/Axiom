@@ -19,20 +19,30 @@ class SkinData{
         public readonly string $playFabId,
         public readonly string $resourcePatch,
         public readonly SkinImage $skinImage,
+        /** @since v388 */
         public readonly array $animations,
         public readonly SkinImage $capeImage,
         public readonly string $geometryData,
         /** @since v465 */
         public readonly string $geometryDataEngineVersion,
+        /** @since v388 */
         public readonly string $animationData,
+        /** @since v388 */
         public readonly string $capeId,
+        /** @since v388 */
         public readonly string $fullSkinId,
+        /** @since v390 */
         public readonly string $armSize,
+        /** @since v390 */
         public readonly ?Color $skinColor,
+        /** @since v390 */
         public readonly array $personaPieces,
+        /** @since v390 */
         public readonly array $pieceTintColors,
         public readonly bool $isPremium,
+        /** @since v388 */
         public readonly bool $isPersona,
+        /** @since v388 */
         public readonly bool $isPersonaCapeOnClassic,
         /** @since v465 */
         public readonly bool $isPrimaryUser,

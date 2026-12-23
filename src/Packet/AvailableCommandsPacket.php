@@ -36,6 +36,9 @@ class AvailableCommandsPacket implements Packet{
     public array $commandData = [];
     /** @var list<CommandSoftEnum> */
     public array $softEnums = [];
-    /** @var list<CommandEnumConstraintRawData> */
+    /**
+     * @since v388
+     * @var list<CommandEnumConstraintRawData>
+     */
     public array $enumConstraints = [];
 }

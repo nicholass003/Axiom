@@ -57,9 +57,11 @@ class LevelSettingsData{
         public readonly int $time,
         public readonly int $eduEditionOffer,
         public readonly bool $hasEduFeaturesEnabled,
+        /** @since v407 */
         public readonly string $eduProductUUID,
         public readonly float $rainLevel,
         public readonly float $lightningLevel,
+        /** @since v332 */
         public readonly bool $hasConfirmedPlatformLockedContent,
         public readonly bool $isMultiplayerGame,
         public readonly bool $hasLANBroadcast,
@@ -78,21 +80,29 @@ class LevelSettingsData{
         public readonly bool $hasLockedResourcePack,
         public readonly bool $isFromLockedWorldTemplate,
         public readonly bool $useMsaGamertagsOnly,
+        /** @since v313 */
         public readonly bool $isFromWorldTemplate,
+        /** @since v313 */
         public readonly bool $isWorldTemplateOptionLocked,
-        public readonly bool $onlySpawnV1Villagers,
+        /** @since v354 */
+        public bool $onlySpawnV1Villagers,
         /** @since v544 */
         public readonly bool $disablePersona,
         /** @since v544 */
         public readonly bool $disableCustomSkins,
         /** @since v567 */
         public readonly bool $muteEmoteAnnouncements,
+        /** @since v388 */
         public readonly string $vanillaVersion,
+        /** @since v407 */
         public readonly int $limitedWorldWidth,
+        /** @since v407 */
         public readonly int $limitedWorldLength,
+        /** @since v407 */
         public readonly bool $isNewNether,
         /** @since v465 */
         public readonly ?EducationUriResource $eduSharedUriResource,
+        /** @since v407 */
         public readonly ?bool $experimentalGameplayOverride,
         /** @since v544 */
         public readonly int $chatRestrictionLevel,
@@ -104,7 +114,15 @@ class LevelSettingsData{
         string $ownerIdentifier = '',
         int $serverEditorConnectionPolicy = 0,
         bool $allowAnonymousBlockDropsInEditorWorlds = false,
-        int $editorLevelMigrationVersion = 0
+        int $editorLevelMigrationVersion = 0,
+        /** @deprecated v332 */
+        public readonly bool $hasTrustPlayersEnabled = false,
+        /** @deprecated v332 */
+        public readonly ?bool $hasXboxLiveBroadcast = null,
+        /** @deprecated v332 */
+        public readonly ?bool $hasPlatformBroadcast = null,
+        /** @deprecated v332 */
+        public readonly ?bool $hasXboxLiveBroadcastIntent = null
     ){
         $this->editorLevelMigrationVersion = $editorLevelMigrationVersion;
         $this->serverIdentifier = $serverIdentifier;

@@ -13,6 +13,7 @@ class EntityLink{
         public readonly int $toActorUniqueId,
         public readonly EntityLinkType $type,
         public readonly bool $immediate,
+        /** @since v407 */
         public readonly bool $causedByRider,
         /** @since v712 */
         public readonly float $vehicleAngularVelocity

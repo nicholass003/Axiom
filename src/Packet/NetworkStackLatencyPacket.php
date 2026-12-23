@@ -12,5 +12,6 @@ class NetworkStackLatencyPacket implements Packet{
     public const RECIPIENT = PacketRecipient::BOTH;
 
     public int $timestamp;
-    public bool $needResponse;
+    /** @since v332 */
+    public bool $needResponse = true;
 }

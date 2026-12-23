@@ -12,7 +12,8 @@ class HurtArmorPacket implements Packet{
     public const ID = PacketIds::HURT_ARMOR;
     public const RECIPIENT = PacketRecipient::CLIENT;
 
-    public int $cause;
+    /** @since v407 */
+    public int $cause = 0;
     public int $health;
     /** @since v465 */
     public ArmorSlot $armorSlotFlags = ArmorSlot::UNKNOWN;

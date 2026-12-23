@@ -10,6 +10,7 @@ use Nicholass003\Axiom\Data\Type\Vec3;
 class StructureSettings{
 
     public function __construct(
+        /** @since v361 */
         public string $paletteName,
         public bool $ignoreEntities,
         public bool $ignoreBlocks,
@@ -17,6 +18,7 @@ class StructureSettings{
         public bool $allowNonTickingChunks,
         public BlockPosition $dimensions,
         public BlockPosition $offset,
+        /** @since v361 */
         public int $lastTouchedByPlayerID,
         public int $rotation,
         public int $mirror,
@@ -26,6 +28,7 @@ class StructureSettings{
         public float $animationSeconds,
         public float $integrityValue,
         public int $integritySeed,
+        /** @since v388 */
         public Vec3 $pivot
     ){}
 }

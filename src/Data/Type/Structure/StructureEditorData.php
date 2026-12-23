@@ -17,6 +17,7 @@ class StructureEditorData{
         public bool $showBoundingBox,
         public StructureBlockType $structureBlockType,
         public StructureSettings $structureSettings,
+        /** @since v388 */
         public int $structureRedstoneSaveMode
     ){}
 }

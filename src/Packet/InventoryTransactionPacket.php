@@ -13,8 +13,12 @@ class InventoryTransactionPacket implements Packet{
     public const ID = PacketIds::INVENTORY_TRANSACTION;
     public const RECIPIENT = PacketRecipient::BOTH;
 
-    public int $requestId;
-    /** @var list<InventoryTransactionChangedSlotsHack> */
+    /** @since v407 */
+    public int $requestId = 0;
+    /**
+     * @since v407
+     * @var list<InventoryTransactionChangedSlotsHack>
+     */
     public array $requestChangedSlots = [];
     /** @since v1001 */
     public bool $hasLegacySetSlots = false;

@@ -14,6 +14,7 @@ final class LegacyTelemetryPetDied extends LegacyTelemetryData{
         public readonly int $killerActorId,
         public readonly int $petActorId,
         public readonly int $damageSource,
+        /** @since v340 */
         public readonly int $petType
     ){
         parent::__construct(LegacyTelemetryDataType::EMPTY);

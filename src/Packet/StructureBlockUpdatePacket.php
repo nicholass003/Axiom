@@ -20,4 +20,12 @@ class StructureBlockUpdatePacket implements Packet{
     public bool $waterlogged = false;
     /** @since v2259 */
     public bool $keepStructureVoid = false;
+    /** @deprecated v361 */
+    public bool $showAir = false;
+    /** @deprecated v361 */
+    public bool $ignoreStructureBlocks = true;
+    /** @deprecated v361 */
+    public ?BlockPosition $boundingBoxMin = null;
+    /** @deprecated v361 */
+    public ?BlockPosition $boundingBoxMax = null;
 }

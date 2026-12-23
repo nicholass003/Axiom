@@ -16,5 +16,6 @@ class PlayerSkinPacket implements Packet{
     public SkinData $skin;
     public string $newSkinName = "";
     public string $oldSkinName = "";
+    /** @since v390 */
     public bool $isVerified = true;
 }

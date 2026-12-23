@@ -40,7 +40,8 @@ class AddPlayerPacket implements Packet{
     /** @since v2225 */
     public ?PassengerOfBlockData $passengerBlockData = null;
     public string $deviceId = "";
-    public int $buildPlatform;
+    /** @since v388 */
+    public int $buildPlatform = -1;
     /** @deprecated v534 */
     public ?int $actorUniqueId = null;
     /** @deprecated v534 */

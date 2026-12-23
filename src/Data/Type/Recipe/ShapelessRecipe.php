@@ -15,14 +15,18 @@ final class ShapelessRecipe extends RecipeWithTypeId{
      */
     public function __construct(
         RecipeType $typeId,
+        /** @since v361 */
         public readonly string $recipeId,
         public readonly array $inputs,
         public readonly array $outputs,
         public readonly string $uuid,
+        /** @since v354 */
         public readonly string $blockName,
+        /** @since v361 */
         public readonly int $priority,
         /** @since v685 */
         public readonly ?RecipeUnlockingRequirement $unlockingRequirement,
+        /** @since v407 */
         public readonly int $recipeNetId
     ){
         parent::__construct($typeId);

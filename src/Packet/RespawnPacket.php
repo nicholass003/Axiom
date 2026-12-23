@@ -13,6 +13,8 @@ class RespawnPacket implements Packet{
     public const RECIPIENT = PacketRecipient::BOTH;
 
     public Vec3 $position;
-    public int $respawnState;
-    public int $actorRuntimeId;
+    /** @since v388 */
+    public int $respawnState = 1;
+    /** @since v388 */
+    public int $actorRuntimeId = 0;
 }

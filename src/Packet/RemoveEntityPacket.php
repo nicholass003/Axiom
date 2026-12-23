@@ -6,7 +6,10 @@ namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
 
-/** @deprecated v649 */
+/**
+ * @since v361
+ * @deprecated v649
+ */
 class RemoveEntityPacket implements Packet{
 
     public const ID = PacketIds::REMOVE_ENTITY;

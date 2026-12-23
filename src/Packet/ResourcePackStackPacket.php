@@ -23,7 +23,8 @@ class ResourcePackStackPacket implements Packet{
     public array $behaviorPackStack = [];
 
     public bool $mustAccept;
-    public string $baseGameVersion;
+    /** @since v388 */
+    public string $baseGameVersion = "*";
 
     /** @since v419 */
     public Experiments $experiments;
@@ -35,6 +36,9 @@ class ResourcePackStackPacket implements Packet{
     public bool $useVanillaEditorPacks = false;
     /** @since v2259 */
     public int $editorPackTypes = 0;
-    /** @deprecated v419 */
+    /**
+     * @since v313
+     * @deprecated v419
+     */
     public bool $experimental = false;
 }

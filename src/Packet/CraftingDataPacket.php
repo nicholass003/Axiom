@@ -28,9 +28,15 @@ final class CraftingDataPacket implements Packet{
 
     /** @var list<RecipeWithTypeId> */
     public array $recipesWithTypeIds = [];
-    /** @var list<PotionTypeRecipe> */
+    /**
+     * @since v388
+     * @var list<PotionTypeRecipe>
+     */
     public array $potionTypeRecipes = [];
-    /** @var list<PotionContainerChangeRecipe> */
+    /**
+     * @since v388
+     * @var list<PotionContainerChangeRecipe>
+     */
     public array $potionContainerRecipes = [];
     /**
      * @since v465

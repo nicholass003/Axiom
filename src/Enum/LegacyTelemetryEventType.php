@@ -20,17 +20,29 @@ enum LegacyTelemetryEventType : int{
     case PATTERN_REMOVED = 10;
     case COMMAND_EXECUTED = 11;
     case FISH_BUCKETED = 12;
+    /** @since v332 */
     case MOB_BORN = 13;
+    /** @since v332 */
     case PET_DIED = 14;
+    /** @since v354 */
     case CAULDRON_BLOCK_USED = 15;
+    /** @since v354 */
     case COMPOSTER_BLOCK_USED = 16;
+    /** @since v354 */
     case BELL_BLOCK_USED = 17;
+    /** @since v388 */
     case ACTOR_DEFINITION = 18;
+    /** @since v388 */
     case RAID_UPDATE = 19;
+    /** @since v388 */
     case PLAYER_MOVEMENT_ANOMALY = 20;
+    /** @since v388 */
     case PLAYER_MOVEMENT_CORRECTED = 21;
+    /** @since v389 */
     case HONEY_HARVESTED = 22;
+    /** @since v407 */
     case TARGET_BLOCK_HIT = 23;
+    /** @since v407 */
     case PIGLIN_BARTER = 24;
     /** @since v440 */
     case COPPER_WAXED_OR_UNWAXED = 25;

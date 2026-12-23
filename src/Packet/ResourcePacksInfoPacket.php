@@ -20,7 +20,8 @@ class ResourcePacksInfoPacket implements Packet{
     public bool $mustAccept;
     /** @since v662 */
     public bool $hasAddons = false;
-    public bool $hasScripts;
+    /** @since v332 */
+    public bool $hasScripts = false;
     /** @since v818 */
     public bool $forceDisableVibrantVisuals = false;
 

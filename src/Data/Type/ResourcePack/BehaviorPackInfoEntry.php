@@ -14,6 +14,7 @@ class BehaviorPackInfoEntry{
         public readonly string $encryptionKey,
         public readonly string $subPackName,
         public readonly string $contentId,
+        /** @since v332 */
         public readonly bool $hasScripts,
         /** @since v712 */
         public readonly bool $isAddonPack

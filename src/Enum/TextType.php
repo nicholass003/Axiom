@@ -16,7 +16,9 @@ enum TextType : int{
     case SYSTEM = 6;
     case WHISPER = 7;
     case ANNOUNCEMENT = 8;
+    /** @since v407 */
     case JSON_WHISPER = 9;
+    /** @since v332 */
     case JSON = 10;
     case JSON_ANNOUNCEMENT = 11;
 }

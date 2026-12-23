@@ -8,7 +8,10 @@ use Nicholass003\Axiom\Data\PacketRecipient;
 use Nicholass003\Axiom\Data\Type\Vec3;
 use Nicholass003\Axiom\Enum\LevelSoundType;
 
-/** @deprecated v786 */
+/**
+ * @since v313
+ * @deprecated v786
+ */
 class LevelSoundEventV2Packet implements Packet{
 
     public const ID = PacketIds::LEVEL_SOUND_EVENT_V2;

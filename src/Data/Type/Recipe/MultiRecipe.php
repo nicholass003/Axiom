@@ -11,6 +11,7 @@ final class MultiRecipe extends RecipeWithTypeId{
     public function __construct(
         RecipeType $typeId,
         public readonly string $recipeId,
+        /** @since v407 */
         public readonly int $recipeNetId
     ){
         parent::__construct($typeId);

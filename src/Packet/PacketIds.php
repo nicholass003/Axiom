@@ -23,6 +23,7 @@ class PacketIds{
     public const ADD_ACTOR = 13;
     public const REMOVE_ACTOR = 14;
     public const ADD_ITEM_ACTOR = 15;
+    public const ADD_HANGING_ENTITY = 16;
     public const SERVER_PLAYER_POST_MOVE_POSITION = 16;
     public const TAKE_ITEM_ACTOR = 17;
     public const MOVE_ACTOR_ABSOLUTE = 18;
@@ -30,6 +31,7 @@ class PacketIds{
     public const PASSENGER_JUMP = 20;
     public const UPDATE_BLOCK = 21;
     public const ADD_PAINTING = 22;
+    public const EXPLODE = 23;
     public const TICK_SYNC = 23;
     public const LEVEL_SOUND_EVENT_V1 = 24;
     public const LEVEL_EVENT = 25;
@@ -132,6 +134,7 @@ class PacketIds{
     public const LEVEL_SOUND_EVENT = 123;
     public const LEVEL_EVENT_GENERIC = 124;
     public const LECTERN_UPDATE = 125;
+    public const VIDEO_STREAM_CONNECT = 126;
     public const ADD_ENTITY = 127;
     public const REMOVE_ENTITY = 128;
     public const CLIENT_CACHE_STATUS = 129;

@@ -18,14 +18,18 @@ class PlayerListEntry{
         public readonly ?string $username = null,
         public readonly ?string $xboxUserId = null,
         public readonly ?string $platformChatId = null,
+        /** @since v388 */
         public readonly ?int $buildPlatform = null,
         public readonly ?SkinData $skinData = null,
+        /** @since v388 */
         public readonly ?bool $isTeacher = null,
+        /** @since v388 */
         public readonly ?bool $isHost = null,
         /** @since v649 */
         public readonly ?bool $isSubClient = null,
         /** @since v800 */
         public readonly ?int $color = null,
+        /** @since v390 */
         public readonly ?bool $skinVerified = null,
         PlayerListType $type = PlayerListType::REMOVE,
         /** @since v2225 */

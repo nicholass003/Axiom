@@ -6,7 +6,10 @@ namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
 
-/** @deprecated v419 */
+/**
+ * @since v361
+ * @deprecated v419
+ */
 class UpdateBlockPropertiesPacket implements Packet{
 
     public const ID = PacketIds::UPDATE_BLOCK_PROPERTIES;

@@ -11,7 +11,10 @@ final class NormalTransactionData implements TransactionData{
      */
     public function __construct(
         public readonly array $actions,
-        /** @deprecated v431 */
+        /**
+         * @since v407
+         * @deprecated v431
+         */
         public readonly bool $hasItemStackIds = false
     ){}
 }

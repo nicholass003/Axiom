@@ -11,5 +11,10 @@ enum InventoryActionSourceType : int{
     case GLOBAL = 1;
     case WORLD = 2;
     case CREATIVE = 3;
+    /**
+     * @since v313
+     * @deprecated v388
+     */
+    case CRAFTING_GRID = 100;
     case TODO = 99999;
 }
