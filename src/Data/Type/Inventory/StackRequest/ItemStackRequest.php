@@ -13,7 +13,9 @@ class ItemStackRequest{
     public function __construct(
         public readonly int $requestId,
         public readonly array $actions,
+        /** @since v422 */
         public readonly array $filterStrings,
+        /** @since v554 */
         public readonly int $filterStringCause
     ){}
 }

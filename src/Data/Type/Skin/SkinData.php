@@ -15,12 +15,14 @@ class SkinData{
      */
     public function __construct(
         public readonly string $skinId,
+        /** @since v428 */
         public readonly string $playFabId,
         public readonly string $resourcePatch,
         public readonly SkinImage $skinImage,
         public readonly array $animations,
         public readonly SkinImage $capeImage,
         public readonly string $geometryData,
+        /** @since v465 */
         public readonly string $geometryDataEngineVersion,
         public readonly string $animationData,
         public readonly string $capeId,
@@ -32,7 +34,9 @@ class SkinData{
         public readonly bool $isPremium,
         public readonly bool $isPersona,
         public readonly bool $isPersonaCapeOnClassic,
+        /** @since v465 */
         public readonly bool $isPrimaryUser,
+        /** @since v568 */
         public readonly bool $isOverride,
         public readonly bool $isVerified,
             /** @since v2168 */

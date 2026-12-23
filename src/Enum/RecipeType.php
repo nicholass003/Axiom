@@ -15,6 +15,8 @@ enum RecipeType : int{
     case USER_DATA_SHAPELESS = 5;
     case SHAPELESS_CHEMISTRY = 6;
     case SHAPED_CHEMISTRY = 7;
+    /** @since v567 */
     case SMITHING_TRANSFORM = 8;
+    /** @since v582 */
     case SMITHING_TRIM = 9;
 }

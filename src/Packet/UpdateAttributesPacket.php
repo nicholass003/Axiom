@@ -17,5 +17,6 @@ class UpdateAttributesPacket implements Packet{
     /** @var UpdateAttribute[] */
     public array $entries = [];
 
-    public int $tick;
+    /** @since v419 */
+    public int $tick = 0;
 }

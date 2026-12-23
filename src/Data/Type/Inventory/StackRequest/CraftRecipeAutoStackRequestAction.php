@@ -14,9 +14,11 @@ class CraftRecipeAutoStackRequestAction extends ItemStackRequestAction{
      */
     public function __construct(
         public readonly int $recipeId,
+        /** @since v448 */
         public readonly int $repetitions,
         /** @since v712 */
         public readonly int $repetitions2,
+        /** @since v557 */
         public readonly array $ingredients
     ){
         parent::__construct(ItemStackRequestActionType::CRAFTING_RECIPE_AUTO);

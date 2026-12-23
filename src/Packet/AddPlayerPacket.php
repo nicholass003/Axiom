@@ -27,10 +27,13 @@ class AddPlayerPacket implements Packet{
     public float $yaw = 0.0;
     public float $headYaw = 0.0;
     public ItemStackWrapper $item;
-    public int $gameMode;
+    /** @since v503 */
+    public int $gameMode = 0;
     /** @var array<int, MetadataEntry> */
     public array $metadata = [];
+    /** @since v557 */
     public PropertySyncData $syncedProperties;
+    /** @since v534 */
     public UpdateAbilitiesPacket $abilitiesPacket;
     /** @var EntityLink[] */
     public array $links = [];
@@ -38,4 +41,8 @@ class AddPlayerPacket implements Packet{
     public ?PassengerOfBlockData $passengerBlockData = null;
     public string $deviceId = "";
     public int $buildPlatform;
+    /** @deprecated v534 */
+    public ?int $actorUniqueId = null;
+    /** @deprecated v534 */
+    public ?AdventureSettingsPacket $adventureSettingsPacket = null;
 }

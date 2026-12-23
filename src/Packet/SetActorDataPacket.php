@@ -18,7 +18,9 @@ class SetActorDataPacket implements Packet{
     /** @var MetadataEntry[] */
     public array $metadata = [];
 
+    /** @since v557 */
     public PropertySyncData $syncedProperties;
 
-    public int $tick;
+    /** @since v419 */
+    public int $tick = 0;
 }

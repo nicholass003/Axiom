@@ -14,5 +14,6 @@ class ContainerClosePacket implements Packet{
     public int $windowId;
     /** @since v685 */
     public int $windowType = 0;
+    /** @since v419 */
     public bool $server = false;
 }

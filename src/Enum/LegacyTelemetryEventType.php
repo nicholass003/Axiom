@@ -32,11 +32,17 @@ enum LegacyTelemetryEventType : int{
     case HONEY_HARVESTED = 22;
     case TARGET_BLOCK_HIT = 23;
     case PIGLIN_BARTER = 24;
+    /** @since v440 */
     case COPPER_WAXED_OR_UNWAXED = 25;
+    /** @since v465 */
     case CODE_BUILDER_RUNTIME_ACTION = 26;
+    /** @since v471 */
     case CODE_BUILDER_SCOREBOARD = 27;
+    /** @since v471 */
     case STRIDER_RIDDEN_IN_LAVA_IN_OVERWORLD = 28;
+    /** @since v471 */
     case SNEAK_CLOSE_TO_SCULK_SENSOR = 29;
+    /** @since v589 */
     case CAREFUL_RESTORATION = 30;
     case ITEM_USED = 31;
 }

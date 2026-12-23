@@ -14,10 +14,16 @@ class AddVolumeEntityPacket implements Packet{
 
     public int $entityNetId;
     public string $nbtData; // binary NBT compound
-    public string $jsonIdentifier;
-    public string $instanceName;
+    /** @since v486 */
+    public string $jsonIdentifier = "";
+    /** @since v486 */
+    public string $instanceName = "";
+    /** @since v503 */
     public BlockPosition $minBound;
+    /** @since v503 */
     public BlockPosition $maxBound;
-    public int $dimension;
-    public string $engineVersion;
+    /** @since v503 */
+    public int $dimension = 0;
+    /** @since v465 */
+    public string $engineVersion = "";
 }

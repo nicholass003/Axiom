@@ -15,6 +15,7 @@ class PlayerActionPacket implements Packet{
     public int $actorRuntimeId;
     public int $action;
     public BlockPosition $blockPosition;
+    /** @since v527 */
     public BlockPosition $resultPosition;
     public int $face;
 }

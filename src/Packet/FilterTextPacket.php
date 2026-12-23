@@ -6,7 +6,10 @@ namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
 
-/** @deprecated v671 */
+/**
+ * @since v422
+ * @deprecated v671
+ */
 class FilterTextPacket implements Packet{
 
     public const ID = PacketIds::FILTER_TEXT;

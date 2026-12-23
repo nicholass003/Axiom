@@ -12,5 +12,6 @@ class RemoveVolumeEntityPacket implements Packet{
     public const RECIPIENT = PacketRecipient::CLIENT;
 
     public int $entityNetId;
-    public int $dimension;
+    /** @since v503 */
+    public int $dimension = 0;
 }

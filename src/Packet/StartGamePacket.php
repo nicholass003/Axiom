@@ -33,16 +33,25 @@ class StartGamePacket implements Packet{
     public PlayerMovementSettingsData $movement;
     public int $currentTick;
     public int $enchantmentSeed;
-    /** @var BlockPaletteEntry[] */
+    /**
+     * @since v419
+     * @var BlockPaletteEntry[]
+     */
     public array $blockPalette;
     public string $multiplayerCorrelationId;
     public bool $enableNewInventorySystem;
-    public string $serverSoftwareVersion;
-    public string $playerActorProperties; // raw NBT
-    public int $blockPaletteChecksum;
-    public string $worldTemplateId;
-    public bool $enableClientSideChunkGeneration;
-    public bool $blockNetworkIdsAreHashes;
+    /** @since v440 */
+    public string $serverSoftwareVersion = "";
+    /** @since v527 */
+    public string $playerActorProperties = "\x0a\x00\x00"; // raw NBT
+    /** @since v475 */
+    public int $blockPaletteChecksum = 0;
+    /** @since v527 */
+    public string $worldTemplateId = "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00";
+    /** @since v544 */
+    public bool $enableClientSideChunkGeneration = false;
+    /** @since v582 */
+    public bool $blockNetworkIdsAreHashes = false;
     /**
      * @since v827
      * @deprecated v898
@@ -50,6 +59,7 @@ class StartGamePacket implements Packet{
     public bool $enableTickDeathSystems = false;
     /** @since v1001 */
     public bool $isLoggingChat = false;
+    /** @since v589 */
     public NetworkPermissionsData $networkPermissions;
 
     /** @since v924 */
@@ -61,4 +71,6 @@ class StartGamePacket implements Packet{
      * @var list<ItemTableEntry>
      */
     public array $itemTable = [];
+    /** @deprecated v419 */
+    public string $blockPaletteNbt = "\x09\x00\x00\x00";
 }

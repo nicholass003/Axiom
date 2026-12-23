@@ -10,6 +10,8 @@ final class NormalTransactionData implements TransactionData{
      * @param list<NetworkInventoryAction> $actions
      */
     public function __construct(
-        public readonly array $actions
+        public readonly array $actions,
+        /** @deprecated v431 */
+        public readonly bool $hasItemStackIds = false
     ){}
 }

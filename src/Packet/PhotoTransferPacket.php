@@ -14,8 +14,12 @@ class PhotoTransferPacket implements Packet{
     public string $photoName;
     public string $photoData;
     public string $bookId;
-    public int $type;
-    public int $sourceType;
-    public int $ownerActorUniqueId; // Signed long
-    public string $newPhotoName;
+    /** @since v465 */
+    public int $type = 0;
+    /** @since v465 */
+    public int $sourceType = 0;
+    /** @since v465 */
+    public int $ownerActorUniqueId = 0; // Signed long
+    /** @since v465 */
+    public string $newPhotoName = "";
 }

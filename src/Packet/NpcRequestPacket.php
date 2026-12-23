@@ -16,5 +16,6 @@ class NpcRequestPacket implements Packet{
     public NpcRequestType $requestType;
     public string $commandString;
     public int $actionIndex;
-    public string $sceneName;
+    /** @since v448 */
+    public string $sceneName = "";
 }

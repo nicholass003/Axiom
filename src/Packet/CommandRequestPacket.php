@@ -15,6 +15,9 @@ class CommandRequestPacket implements Packet{
     public string $command;
     public CommandOriginData $originData;
     public bool $isInternal;
-    /** @since v898 string $version */
+    /**
+     * @since v567
+     * @since v898 string $version
+     */
     public int|string $version;
 }

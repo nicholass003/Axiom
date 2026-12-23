@@ -36,5 +36,6 @@ class MovePlayerPacket implements Packet{
     /** @since v2168 */
     public ?MovePlayerTeleportData $telemetryData = null;
 
+    /** @since v419 */
     public int $tick = 0;
 }

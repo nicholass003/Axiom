@@ -14,8 +14,11 @@ class MoveActorDeltaPacket implements Packet{
     public int $actorRuntimeId;
     public int $flags = 0;
 
+    /** @since v419 */
     public ?float $xPos = null;
+    /** @since v419 */
     public ?float $yPos = null;
+    /** @since v419 */
     public ?float $zPos = null;
     public ?float $pitch = null;
     public ?float $yaw = null;
@@ -31,4 +34,10 @@ class MoveActorDeltaPacket implements Packet{
     public bool $forceCompletion = false;
     /** @since v2193 */
     public int $ticks = 0;
+    /** @deprecated v419 */
+    public ?int $xDelta = null;
+    /** @deprecated v419 */
+    public ?int $yDelta = null;
+    /** @deprecated v419 */
+    public ?int $zDelta = null;
 }

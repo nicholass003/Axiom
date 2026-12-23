@@ -48,8 +48,11 @@ class LevelSettingsData{
         public readonly int $difficulty,
         public readonly BlockPosition $spawnPosition,
         public readonly bool $hasAchievementsDisabled,
+        /** @since v534 */
         public readonly int $editorWorldType,
+        /** @since v582 */
         public readonly bool $createdInEditorMode,
+        /** @since v582 */
         public readonly bool $exportedFromEditorMode,
         public readonly int $time,
         public readonly int $eduEditionOffer,
@@ -65,6 +68,7 @@ class LevelSettingsData{
         public readonly bool $commandsEnabled,
         public readonly bool $isTexturePacksRequired,
         public readonly array $gameRules,
+        /** @since v419 */
         public readonly Experiments $experiments,
         public readonly bool $hasBonusChestEnabled,
         public readonly bool $hasStartWithMapEnabled,
@@ -77,16 +81,22 @@ class LevelSettingsData{
         public readonly bool $isFromWorldTemplate,
         public readonly bool $isWorldTemplateOptionLocked,
         public readonly bool $onlySpawnV1Villagers,
+        /** @since v544 */
         public readonly bool $disablePersona,
+        /** @since v544 */
         public readonly bool $disableCustomSkins,
+        /** @since v567 */
         public readonly bool $muteEmoteAnnouncements,
         public readonly string $vanillaVersion,
         public readonly int $limitedWorldWidth,
         public readonly int $limitedWorldLength,
         public readonly bool $isNewNether,
+        /** @since v465 */
         public readonly ?EducationUriResource $eduSharedUriResource,
         public readonly ?bool $experimentalGameplayOverride,
+        /** @since v544 */
         public readonly int $chatRestrictionLevel,
+        /** @since v544 */
         public readonly bool $disablePlayerInteractions,
         string $serverIdentifier = '',
         string $worldIdentifier = '',

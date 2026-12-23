@@ -10,6 +10,7 @@ class ItemTableEntry{
     public function __construct(
         public readonly string $stringId,
         public readonly int $numericId,
+        /** @since v419 */
         public readonly bool $componentBased
     ){}
 }

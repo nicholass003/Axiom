@@ -22,6 +22,8 @@ final class UseItemOnEntityTransactionData implements TransactionData{
         public readonly Vec3 $playerPosition,
         public readonly Vec3 $clickPosition,
         /** @since v2225 */
-        public readonly HandSlot $hand = HandSlot::MAINHAND
+        public readonly HandSlot $hand = HandSlot::MAINHAND,
+        /** @deprecated v431 */
+        public readonly bool $hasItemStackIds = false
     ){}
 }

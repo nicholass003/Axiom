@@ -25,6 +25,7 @@ class AddActorPacket implements Packet{
     public float $pitch = 0.0;
     public float $yaw = 0.0;
     public float $headYaw = 0.0;
+    /** @since v534 */
     public float $bodyYaw = 0.0;
 
     /** @var Attribute[] */
@@ -33,6 +34,7 @@ class AddActorPacket implements Packet{
     /** @var array<int, MetadataEntry> */
     public array $metadata = [];
 
+    /** @since v557 */
     public PropertySyncData $syncedProperties;
 
     /** @var EntityLink[] */

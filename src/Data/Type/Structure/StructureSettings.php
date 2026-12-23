@@ -13,13 +13,16 @@ class StructureSettings{
         public string $paletteName,
         public bool $ignoreEntities,
         public bool $ignoreBlocks,
+        /** @since v503 */
         public bool $allowNonTickingChunks,
         public BlockPosition $dimensions,
         public BlockPosition $offset,
         public int $lastTouchedByPlayerID,
         public int $rotation,
         public int $mirror,
+        /** @since v440 */
         public int $animationMode,
+        /** @since v440 */
         public float $animationSeconds,
         public float $integrityValue,
         public int $integritySeed,

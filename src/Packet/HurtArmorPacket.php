@@ -14,6 +14,8 @@ class HurtArmorPacket implements Packet{
 
     public int $cause;
     public int $health;
-    public ArmorSlot $armorSlotFlags;
+    /** @since v465 */
+    public ArmorSlot $armorSlotFlags = ArmorSlot::UNKNOWN;
+    /** @since v465 */
     public ?int $rawArmorSlotFlags = null;
 }

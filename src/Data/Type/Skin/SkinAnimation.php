@@ -10,6 +10,7 @@ class SkinAnimation{
         public readonly SkinImage $image,
         public readonly int $type,
         public readonly float $frames,
+        /** @since v419 */
         public readonly int $expressionType
     ){}
 }

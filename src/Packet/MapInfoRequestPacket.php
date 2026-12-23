@@ -13,6 +13,9 @@ class MapInfoRequestPacket implements Packet{
     public const RECIPIENT = PacketRecipient::SERVER;
 
     public int $mapId;
-    /** @var list<MapInfoRequestPacketClientPixel> */
+    /**
+     * @since v544
+     * @var list<MapInfoRequestPacketClientPixel>
+     */
     public array $clientPixels = [];
 }

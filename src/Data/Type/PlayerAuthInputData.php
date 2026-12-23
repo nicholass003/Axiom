@@ -24,17 +24,25 @@ class PlayerAuthInputData{
         public readonly BitSet $inputFlags,
         public readonly InputMode $inputMode,
         public readonly PlayMode $playMode,
+        /** @since v527 */
         public readonly int $interactionMode,
         /** @since v748 */
         public readonly Vec2 $interactRotation,
+        /** @since v419 */
         public readonly int $tick,
+        /** @since v419 */
         public readonly Vec3 $delta,
+        /** @since v428 */
         public readonly ?ItemInteractionData $itemInteractionData,
+        /** @since v428 */
         public readonly ?ItemStackRequest $itemStackRequest,
+        /** @since v428 */
         public readonly ?array $blockActions,
         /** @since v649 */
         public readonly ?PlayerAuthInputVehicleInfo $vehicleInfo,
+        /** @since v575 */
         public readonly float $analogMoveVecX,
+        /** @since v575 */
         public readonly float $analogMoveVecZ,
         /** @since v748 */
         public readonly Vec3 $cameraOrientation,

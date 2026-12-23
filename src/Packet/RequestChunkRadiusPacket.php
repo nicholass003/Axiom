@@ -12,5 +12,6 @@ class RequestChunkRadiusPacket implements Packet{
     public const RECIPIENT = PacketRecipient::SERVER;
 
     public int $radius;
-    public int $maxRadius;
+    /** @since v582 */
+    public int $maxRadius = 0;
 }

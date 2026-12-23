@@ -20,6 +20,7 @@ class ClientboundMapItemDataPacket implements Packet{
     public MapDataFlags $type;
     public int $dimensionId;
     public bool $isLocked;
+    /** @since v544 */
     public BlockPosition $origin;
     /** @var list<int> */
     public ?array $parentMapIds = null;

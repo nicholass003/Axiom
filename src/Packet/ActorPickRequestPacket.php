@@ -13,5 +13,6 @@ class ActorPickRequestPacket implements Packet{
 
     public int $actorUniqueId;
     public int $hotbarSlot;
-    public bool $addUserData;
+    /** @since v465 */
+    public bool $addUserData = false;
 }

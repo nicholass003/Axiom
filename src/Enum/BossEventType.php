@@ -15,5 +15,6 @@ enum BossEventType : int{
     case TITLE = 5;
     case PROPERTIES = 6;
     case TEXTURE = 7;
+    /** @since v486 */
     case QUERY = 8;
 }

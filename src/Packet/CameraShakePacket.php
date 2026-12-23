@@ -16,5 +16,6 @@ class CameraShakePacket implements Packet{
     public float $intensity;
     public float $duration;
     public CameraShakeType $shakeType;
-    public CameraShakeAction $shakeAction;
+    /** @since v428 */
+    public CameraShakeAction $shakeAction = CameraShakeAction::ADD;
 }

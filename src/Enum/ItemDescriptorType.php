@@ -12,6 +12,7 @@ enum ItemDescriptorType : string{
     case MOLANG = "molang";
     case TAG = "item_tag";
     case INT_ID_META = "int"; /** @internal v844 */
+    /** @since v575 */
     case COMPLEX_ALIAS = "complex_alias"; /** @internal v844 */
 
     public static function fromLegacy(int|string $value) : self{

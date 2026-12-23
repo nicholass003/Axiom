@@ -13,5 +13,6 @@ class ModalFormResponsePacket implements Packet{
 
     public int $formId;
     public ?string $formData = null;
+    /** @since v544 */
     public ?int $cancelReason = null;
 }

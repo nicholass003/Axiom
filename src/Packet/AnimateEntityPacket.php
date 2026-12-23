@@ -14,7 +14,8 @@ class AnimateEntityPacket implements Packet{
     public string $animation;
     public string $nextState;
     public string $stopExpression;
-    public int $stopExpressionVersion;
+    /** @since v465 */
+    public int $stopExpressionVersion = 0;
     public string $controller;
     public float $blendOutTime;
     /** @var list<int> */

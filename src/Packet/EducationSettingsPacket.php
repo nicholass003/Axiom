@@ -16,11 +16,16 @@ final class EducationSettingsPacket implements Packet{
     public string $codeBuilderDefaultUri;
     public string $codeBuilderTitle;
     public bool $canResizeCodeBuilder;
-    public bool $disableLegacyTitleBar;
-    public string $postProcessFilter;
-    public string $screenshotBorderResourcePath;
-    public ?EducationSettingsAgentCapabilities $agentCapabilities;
+    /** @since v465 */
+    public bool $disableLegacyTitleBar = false;
+    /** @since v465 */
+    public string $postProcessFilter = "";
+    /** @since v465 */
+    public string $screenshotBorderResourcePath = "";
+    /** @since v465 */
+    public ?EducationSettingsAgentCapabilities $agentCapabilities = null;
     public ?string $codeBuilderOverrideUri;
     public bool $hasQuiz;
-    public ?EducationSettingsExternalLinkSettings $linkSettings;
+    /** @since v465 */
+    public ?EducationSettingsExternalLinkSettings $linkSettings = null;
 }

@@ -34,7 +34,10 @@ class ResourcePacksInfoPacket implements Packet{
      * @var list<ResourcePackCdnUrl>
      */
     public array $cdnUrls = [];
-    /** @deprecated v729 */
+    /**
+     * @since v448
+     * @deprecated v729
+     */
     public bool $forceServerPacks = false;
     /**
      * @deprecated v729

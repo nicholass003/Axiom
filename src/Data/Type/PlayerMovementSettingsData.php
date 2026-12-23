@@ -9,7 +9,9 @@ use Nicholass003\Axiom\Enum\ServerAuthMovementMode;
 class PlayerMovementSettingsData{
 
     public function __construct(
+        /** @since v428 */
         public readonly int $rewindHistorySize,
+        /** @since v428 */
         public readonly bool $serverAuthoritativeBlockBreaking,
         /** @deprecated v818 */
         public readonly ServerAuthMovementMode $movementMode = ServerAuthMovementMode::SERVER_AUTHORITATIVE_V3

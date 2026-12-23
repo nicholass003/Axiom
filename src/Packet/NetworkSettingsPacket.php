@@ -12,10 +12,14 @@ class NetworkSettingsPacket implements Packet{
     public const RECIPIENT = PacketRecipient::CLIENT;
 
     public int $compressionThreshold;
-    public int $compressionAlgorithm;
-    public bool $enableClientThrottling;
-    public int $clientThrottleThreshold;
-    public float $clientThrottleScalar;
+    /** @since v554 */
+    public int $compressionAlgorithm = 0;
+    /** @since v554 */
+    public bool $enableClientThrottling = false;
+    /** @since v554 */
+    public int $clientThrottleThreshold = 0;
+    /** @since v554 */
+    public float $clientThrottleScalar = 0.0;
     /** @since v2259 */
     public int $recoveryProfile = 0;
 }

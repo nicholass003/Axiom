@@ -16,7 +16,8 @@ class StructureBlockUpdatePacket implements Packet{
     public BlockPosition $blockPosition;
     public StructureEditorData $structureEditorData;
     public bool $isPowered;
-    public bool $waterlogged;
+    /** @since v554 */
+    public bool $waterlogged = false;
     /** @since v2259 */
     public bool $keepStructureVoid = false;
 }

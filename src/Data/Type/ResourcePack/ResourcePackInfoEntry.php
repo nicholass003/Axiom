@@ -16,6 +16,7 @@ class ResourcePackInfoEntry{
         public readonly bool $hasScripts,
         /** @since v712 */
         public readonly bool $isAddonPack,
+        /** @since v422 */
         public readonly bool $isRtxCapable,
         /** @since v748 */
         public readonly string $cdnUrl

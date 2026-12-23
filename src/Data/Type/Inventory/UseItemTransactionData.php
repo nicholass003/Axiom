@@ -35,7 +35,9 @@ final class UseItemTransactionData implements TransactionData{
         public readonly int $blockRuntimeId,
         /** @since v712 */
         public readonly PredictedResult $clientInteractPrediction,
-        int $clientCooldownState = 0
+        int $clientCooldownState = 0,
+        /** @deprecated v431 */
+        public readonly bool $hasItemStackIds = false
     ){
         $this->clientCooldownState = $clientCooldownState;
     }

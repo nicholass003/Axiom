@@ -12,6 +12,7 @@ final class SmithingTransformRecipe extends RecipeWithTypeId{
     public function __construct(
         RecipeType $typeId,
         public readonly string $recipeId,
+        /** @since v582 */
         public readonly RecipeIngredient $template,
         public readonly RecipeIngredient $input,
         public readonly RecipeIngredient $addition,

@@ -44,6 +44,7 @@ class PacketIds{
     public const BLOCK_PICK_REQUEST = 34;
     public const ACTOR_PICK_REQUEST = 35;
     public const PLAYER_ACTION = 36;
+    public const ACTOR_FALL = 37;
     public const HURT_ARMOR = 38;
     public const SET_ACTOR_DATA = 39;
     public const SET_ACTOR_MOTION = 40;
@@ -61,6 +62,7 @@ class PacketIds{
     public const CRAFTING_DATA = 52;
     public const CRAFTING_EVENT = 53;
     public const GUI_DATA_PICK_ITEM = 54;
+    public const ADVENTURE_SETTINGS = 55;
     public const BLOCK_ACTOR_DATA = 56;
     public const PLAYER_INPUT = 57;
     public const LEVEL_CHUNK = 58;
@@ -137,6 +139,7 @@ class PacketIds{
     public const MAP_CREATE_LOCKED_COPY = 131;
     public const STRUCTURE_TEMPLATE_DATA_REQUEST = 132;
     public const STRUCTURE_TEMPLATE_DATA_RESPONSE = 133;
+    public const UPDATE_BLOCK_PROPERTIES = 134;
     public const CLIENT_CACHE_BLOB_STATUS = 135;
     public const CLIENT_CACHE_MISS_RESPONSE = 136;
     public const EDUCATION_SETTINGS = 137;

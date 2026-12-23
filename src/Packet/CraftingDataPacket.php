@@ -32,7 +32,10 @@ final class CraftingDataPacket implements Packet{
     public array $potionTypeRecipes = [];
     /** @var list<PotionContainerChangeRecipe> */
     public array $potionContainerRecipes = [];
-    /** @var list<MaterialReducerRecipe> */
+    /**
+     * @since v465
+     * @var list<MaterialReducerRecipe>
+     */
     public array $materialReducerRecipes = [];
     public bool $cleanRecipes = false;
 }

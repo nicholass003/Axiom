@@ -18,5 +18,6 @@ class SubChunkPacket implements Packet{
     public SubChunkPosition $baseSubChunkPosition;
     /** @var list<SubChunkPacketEntryWithCache|SubChunkPacketEntryWithoutCache> */
     public array $entries = [];
+    /** @since v486 */
     public bool $cacheEnabled = false;
 }

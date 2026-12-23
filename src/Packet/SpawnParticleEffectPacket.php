@@ -18,5 +18,6 @@ class SpawnParticleEffectPacket implements Packet{
     public int $actorUniqueId;
     public Vec3 $position;
     public string $particleName;
+    /** @since v503 */
     public ?string $molangVariablesJson = null;
 }

@@ -15,7 +15,10 @@ class NetworkChunkPublisherUpdatePacket implements Packet{
 
     public BlockPosition $blockPosition;
     public int $radius;
-    /** @var ChunkPosition[] */
+    /**
+     * @since v544
+     * @var ChunkPosition[]
+     */
     public array $savedChunks = [];
 
     public const MAX_SAVED_CHUNKS = 9216;

@@ -21,6 +21,7 @@ class UpdateAttribute{
         /** @since v729 */
         public readonly float $defaultMax,
         public readonly float $default,
+        /** @since v544 */
         public readonly array $modifiers
     ){}
 }

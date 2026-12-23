@@ -20,6 +20,8 @@ final class ReleaseItemTransactionData implements TransactionData{
         public readonly ItemStackWrapper $itemInHand,
         public readonly Vec3 $headPosition,
         /** @since v2225 */
-        public readonly HandSlot $hand = HandSlot::MAINHAND
+        public readonly HandSlot $hand = HandSlot::MAINHAND,
+        /** @deprecated v431 */
+        public readonly bool $hasItemStackIds = false
     ){}
 }
