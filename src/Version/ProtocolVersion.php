@@ -7,6 +7,7 @@ namespace Nicholass003\Axiom\Version;
 enum ProtocolVersion : int{
     case v41 = 41;
     case v45 = 45;
+    case v84 = 84;
     case v91 = 91;
     case v92 = 92;
     case v100 = 100;
