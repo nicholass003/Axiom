@@ -14,6 +14,7 @@ use Nicholass003\Axiom\Version\Protocol\Protocol105;
 use Nicholass003\Axiom\Version\Protocol\Protocol106;
 use Nicholass003\Axiom\Version\Protocol\Protocol107;
 use Nicholass003\Axiom\Version\Protocol\Protocol113;
+use Nicholass003\Axiom\Version\Protocol\Protocol141;
 use Nicholass003\Axiom\Version\Protocol\Protocol150;
 use Nicholass003\Axiom\Version\Protocol\Protocol160;
 use Nicholass003\Axiom\Version\Protocol\Protocol201;
@@ -127,6 +128,7 @@ class Axiom{
             ProtocolVersion::v106 => Protocol106::build($mc),
             ProtocolVersion::v107 => Protocol107::build($mc),
             ProtocolVersion::v113 => Protocol113::build($mc),
+            ProtocolVersion::v141 => Protocol141::build($mc),
             ProtocolVersion::v150 => Protocol150::build($mc),
             ProtocolVersion::v160 => Protocol160::build($mc),
             ProtocolVersion::v201 => Protocol201::build($mc),
