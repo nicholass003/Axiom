@@ -39,6 +39,7 @@ class SkinData{
         public readonly array $personaPieces,
         /** @since v390 */
         public readonly array $pieceTintColors,
+        /** @since v274 */
         public readonly bool $isPremium,
         /** @since v388 */
         public readonly bool $isPersona,

@@ -13,6 +13,7 @@ class BehaviorPackInfoEntry{
         public readonly int $sizeBytes,
         public readonly string $encryptionKey,
         public readonly string $subPackName,
+        /** @since v282 */
         public readonly string $contentId,
         /** @since v332 */
         public readonly bool $hasScripts,

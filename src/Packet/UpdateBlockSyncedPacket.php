@@ -7,6 +7,7 @@ namespace Nicholass003\Axiom\Packet;
 use Nicholass003\Axiom\Data\PacketRecipient;
 use Nicholass003\Axiom\Enum\UpdateBlockSyncedType;
 
+/** @since v261 */
 class UpdateBlockSyncedPacket extends UpdateBlockPacket{
 
     public const ID = PacketIds::UPDATE_BLOCK_SYNCED;

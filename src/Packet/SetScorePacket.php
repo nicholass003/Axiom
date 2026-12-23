@@ -8,6 +8,7 @@ use Nicholass003\Axiom\Data\PacketRecipient;
 use Nicholass003\Axiom\Data\Type\Score\ScorePacketEntry;
 use Nicholass003\Axiom\Enum\SetScorePacketType;
 
+/** @since v261 */
 class SetScorePacket implements Packet{
 
     public const ID = PacketIds::SET_SCORE;

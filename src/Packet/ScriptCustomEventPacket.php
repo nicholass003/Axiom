@@ -6,7 +6,10 @@ namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
 
-/** @deprecated v594 */
+/**
+ * @since v291
+ * @deprecated v594
+ */
 class ScriptCustomEventPacket implements Packet{
 
     public const ID = PacketIds::SCRIPT_CUSTOM_EVENT;

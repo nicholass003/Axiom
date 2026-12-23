@@ -8,6 +8,7 @@ use Nicholass003\Axiom\Data\PacketRecipient;
 use Nicholass003\Axiom\Data\Type\BlockPosition;
 use Nicholass003\Axiom\Enum\LabTableActionType;
 
+/** @since v261 */
 class LabTablePacket implements Packet{
 
     public const ID = PacketIds::LAB_TABLE;

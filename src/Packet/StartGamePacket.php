@@ -39,7 +39,8 @@ class StartGamePacket implements Packet{
      * @var BlockPaletteEntry[]
      */
     public array $blockPalette;
-    public string $multiplayerCorrelationId;
+    /** @since v282 */
+    public string $multiplayerCorrelationId = "";
     /** @since v407 */
     public bool $enableNewInventorySystem = false;
     /** @since v440 */
@@ -80,6 +81,7 @@ class StartGamePacket implements Packet{
      */
     public string $blockPaletteNbt = "\x09\x00\x00\x00";
     /**
+     * @since v282
      * @deprecated v388
      * @var list<LegacyBlockPaletteEntry>
      */

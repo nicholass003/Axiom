@@ -24,6 +24,7 @@ class AddActorPacket implements Packet{
     public ?Vec3 $motion = null;
     public float $pitch = 0.0;
     public float $yaw = 0.0;
+    /** @since v274 */
     public float $headYaw = 0.0;
     /** @since v534 */
     public float $bodyYaw = 0.0;

@@ -6,6 +6,7 @@ namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
 
+/** @since v274 */
 class MoveActorDeltaPacket implements Packet{
 
     public const ID = PacketIds::MOVE_ACTOR_DELTA;

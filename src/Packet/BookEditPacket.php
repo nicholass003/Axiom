@@ -20,5 +20,6 @@ class BookEditPacket implements Packet{
     public string $photoName;
     public string $title;
     public string $author;
-    public string $xuid;
+    /** @since v223 */
+    public string $xuid = "";
 }

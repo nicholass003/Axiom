@@ -9,12 +9,18 @@ use Nicholass003\Axiom\Enum\ScorePacketEntryType;
 class ScorePacketEntry{
 
     public function __construct(
+        /** @since v291 */
         public readonly int $scoreboardId,
         public readonly ?string $objectiveName,
         public readonly int $score,
+        /** @since v291 */
         public readonly ?ScorePacketEntryType $type = null,
+        /** @since v291 */
         public readonly ?int $actorUniqueId = null,
-        public readonly ?string $customName = null
+        /** @since v291 */
+        public readonly ?string $customName = null,
+        /** @deprecated v291 */
+        public readonly ?string $uuid = null
     ){
         if($type !== null){
             if($type === ScorePacketEntryType::CHANGE_PLAYER || $type === ScorePacketEntryType::CHANGE_ENTITY){

@@ -8,6 +8,9 @@ class ScoreboardIdentityPacketEntry{
 
     public function __construct(
         public readonly int $scoreboardId,
-        public readonly ?int $actorUniqueId = null
+        /** @since v291 */
+        public readonly ?int $actorUniqueId = null,
+        /** @deprecated v291 */
+        public readonly ?string $uuid = null
     ){}
 }

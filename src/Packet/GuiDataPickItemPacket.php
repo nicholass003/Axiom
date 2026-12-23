@@ -11,7 +11,9 @@ class GuiDataPickItemPacket implements Packet{
     public const ID = PacketIds::GUI_DATA_PICK_ITEM;
     public const RECIPIENT = PacketRecipient::CLIENT;
 
-    public string $itemDescription;
-    public string $itemEffects;
+    /** @since v261 */
+    public string $itemDescription = "";
+    /** @since v261 */
+    public string $itemEffects = "";
     public int $hotbarSlot;
 }

@@ -6,6 +6,7 @@ namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
 
+/** @since v261 */
 class RemoveObjectivePacket implements Packet{
 
     public const ID = PacketIds::REMOVE_OBJECTIVE;

@@ -8,6 +8,7 @@ use Nicholass003\Axiom\Data\PacketRecipient;
 use Nicholass003\Axiom\Data\Type\Score\ScoreboardIdentityPacketEntry;
 use Nicholass003\Axiom\Enum\SetScoreboardIdentityType;
 
+/** @since v282 */
 class SetScoreboardIdentityPacket implements Packet{
 
     public const ID = PacketIds::SET_SCOREBOARD_IDENTITY;

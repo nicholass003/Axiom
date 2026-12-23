@@ -13,7 +13,13 @@ class UpdateBlockPacket implements Packet{
     public const RECIPIENT = PacketRecipient::CLIENT;
 
     public BlockPosition $blockPosition;
+    /** @since v223 */
     public int $blockRuntimeId;
     public int $flags;
-    public int $dataLayerId;
+    /** @since v261 */
+    public int $dataLayerId = 0;
+    /** @deprecated v223 */
+    public ?int $legacyBlockId = null;
+    /** @deprecated v223 */
+    public ?int $legacyBlockData = null;
 }

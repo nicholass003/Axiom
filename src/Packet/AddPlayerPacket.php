@@ -20,6 +20,7 @@ class AddPlayerPacket implements Packet{
     public string $uuid; // 16 byte binary
     public string $username;
     public int $actorRuntimeId;
+    /** @since v223 */
     public string $platformChatId = "";
     public Vec3 $position;
     public ?Vec3 $motion = null;
@@ -39,6 +40,7 @@ class AddPlayerPacket implements Packet{
     public array $links = [];
     /** @since v2225 */
     public ?PassengerOfBlockData $passengerBlockData = null;
+    /** @since v282 */
     public string $deviceId = "";
     /** @since v388 */
     public int $buildPlatform = -1;
@@ -46,4 +48,14 @@ class AddPlayerPacket implements Packet{
     public ?int $actorUniqueId = null;
     /** @deprecated v534 */
     public ?AdventureSettingsPacket $adventureSettingsPacket = null;
+    /**
+     * @since v223
+     * @deprecated v291
+     */
+    public string $thirdPartyName = "";
+    /**
+     * @since v223
+     * @deprecated v291
+     */
+    public int $platformId = 0;
 }

@@ -21,5 +21,6 @@ class AddItemActorPacket implements Packet{
     public ?Vec3 $motion = null;
     /** @var array<int, MetadataEntry> */
     public array $metadata = [];
+    /** @since v223 */
     public bool $isFromFishing = false;
 }

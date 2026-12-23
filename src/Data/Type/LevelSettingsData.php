@@ -56,6 +56,7 @@ class LevelSettingsData{
         public readonly bool $exportedFromEditorMode,
         public readonly int $time,
         public readonly int $eduEditionOffer,
+        /** @since v261 */
         public readonly bool $hasEduFeaturesEnabled,
         /** @since v407 */
         public readonly string $eduProductUUID,
@@ -66,6 +67,7 @@ class LevelSettingsData{
         public readonly bool $isMultiplayerGame,
         public readonly bool $hasLANBroadcast,
         public readonly int $xboxLiveBroadcastMode,
+        /** @since v223 */
         public readonly int $platformBroadcastMode,
         public readonly bool $commandsEnabled,
         public readonly bool $isTexturePacksRequired,
@@ -75,10 +77,15 @@ class LevelSettingsData{
         public readonly bool $hasBonusChestEnabled,
         public readonly bool $hasStartWithMapEnabled,
         public readonly int $defaultPlayerPermission,
+        /** @since v201 */
         public readonly int $serverChunkTickRadius,
+        /** @since v261 */
         public readonly bool $hasLockedBehaviorPack,
+        /** @since v261 */
         public readonly bool $hasLockedResourcePack,
+        /** @since v261 */
         public readonly bool $isFromLockedWorldTemplate,
+        /** @since v291 */
         public readonly bool $useMsaGamertagsOnly,
         /** @since v313 */
         public readonly bool $isFromWorldTemplate,
@@ -119,9 +126,15 @@ class LevelSettingsData{
         public readonly bool $hasTrustPlayersEnabled = false,
         /** @deprecated v332 */
         public readonly ?bool $hasXboxLiveBroadcast = null,
-        /** @deprecated v332 */
+        /**
+         * @since v223
+         * @deprecated v332
+         */
         public readonly ?bool $hasPlatformBroadcast = null,
-        /** @deprecated v332 */
+        /**
+         * @since v223
+         * @deprecated v332
+         */
         public readonly ?bool $hasXboxLiveBroadcastIntent = null
     ){
         $this->editorLevelMigrationVersion = $editorLevelMigrationVersion;

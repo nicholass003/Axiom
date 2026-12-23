@@ -16,4 +16,9 @@ class PlayerHotbarPacket implements Packet{
     public ContainerIds $windowId = ContainerIds::INVENTORY;
     public ?int $rawWindowId = null;
     public bool $selectHotbarSlot = true;
+    /**
+     * @deprecated v223
+     * @var list<int>
+     */
+    public array $slots = [];
 }

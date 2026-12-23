@@ -7,6 +7,7 @@ namespace Nicholass003\Axiom\Packet;
 use Nicholass003\Axiom\Data\PacketRecipient;
 use Nicholass003\Axiom\Enum\UpdateSoftEnumType;
 
+/** @since v282 */
 class UpdateSoftEnumPacket implements Packet{
 
     public const ID = PacketIds::UPDATE_SOFT_ENUM;

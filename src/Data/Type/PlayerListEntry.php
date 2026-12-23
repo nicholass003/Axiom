@@ -17,6 +17,7 @@ class PlayerListEntry{
         public readonly ?int $actorUniqueId = null,
         public readonly ?string $username = null,
         public readonly ?string $xboxUserId = null,
+        /** @since v223 */
         public readonly ?string $platformChatId = null,
         /** @since v388 */
         public readonly ?int $buildPlatform = null,
@@ -33,7 +34,17 @@ class PlayerListEntry{
         public readonly ?bool $skinVerified = null,
         PlayerListType $type = PlayerListType::REMOVE,
         /** @since v2225 */
-        public readonly ?string $playFabId = null
+        public readonly ?string $playFabId = null,
+        /**
+         * @since v223
+         * @deprecated v291
+         */
+        public readonly ?string $thirdPartyName = null,
+        /**
+         * @since v223
+         * @deprecated v291
+         */
+        public readonly ?int $platformId = null
     ){
         $this->type = $type;
     }

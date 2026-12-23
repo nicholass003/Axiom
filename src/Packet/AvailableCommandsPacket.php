@@ -34,7 +34,10 @@ class AvailableCommandsPacket implements Packet{
     public array $chainedSubCommandData = [];
     /** @var list<CommandRawData> */
     public array $commandData = [];
-    /** @var list<CommandSoftEnum> */
+    /**
+     * @since v282
+     * @var list<CommandSoftEnum>
+     */
     public array $softEnums = [];
     /**
      * @since v388

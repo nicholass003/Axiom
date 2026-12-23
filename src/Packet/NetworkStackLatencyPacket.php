@@ -6,6 +6,7 @@ namespace Nicholass003\Axiom\Packet;
 
 use Nicholass003\Axiom\Data\PacketRecipient;
 
+/** @since v282 */
 class NetworkStackLatencyPacket implements Packet{
 
     public const ID = PacketIds::NETWORK_STACK_LATENCY;
