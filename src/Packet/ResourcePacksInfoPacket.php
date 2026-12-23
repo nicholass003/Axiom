@@ -25,7 +25,7 @@ class ResourcePacksInfoPacket implements Packet{
     public bool $forceDisableVibrantVisuals = false;
 
     /** @since v766 */
-    public string $worldTemplateId = '00000000-0000-0000-0000-000000000000';
+    public string $worldTemplateId = "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00";
     /** @since v766 */
     public string $worldTemplateVersion = "";
     /**
