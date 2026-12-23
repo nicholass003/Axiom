@@ -15,6 +15,7 @@ use Nicholass003\Axiom\Version\Protocol\Protocol2259;
 use Nicholass003\Axiom\Version\Protocol\Protocol2272;
 use Nicholass003\Axiom\Version\Protocol\Protocol41;
 use Nicholass003\Axiom\Version\Protocol\Protocol45;
+use Nicholass003\Axiom\Version\Protocol\Protocol544;
 use Nicholass003\Axiom\Version\Protocol\Protocol545;
 use Nicholass003\Axiom\Version\Protocol\Protocol554;
 use Nicholass003\Axiom\Version\Protocol\Protocol557;
@@ -69,6 +70,7 @@ class Axiom{
         $builder = match($version){
             ProtocolVersion::v41 => Protocol41::build($mc),
             ProtocolVersion::v45 => Protocol45::build($mc),
+            ProtocolVersion::v544 => Protocol544::build($mc),
             ProtocolVersion::v545 => Protocol545::build($mc),
             ProtocolVersion::v554 => Protocol554::build($mc),
             ProtocolVersion::v557 => Protocol557::build($mc),
