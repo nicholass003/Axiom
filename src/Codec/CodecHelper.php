@@ -61,13 +61,21 @@ class CodecHelper{
     }
 
     public static function readUuidAsText(ByteBufferReader $in) : string{
-        $hex = bin2hex(self::readUuid($in));
-        return substr($hex, 0, 8) . "-" . substr($hex, 8, 4) . "-" . substr($hex, 12, 4) . "-" . substr($hex, 16, 4) . "-" . substr($hex, 20);
+        return self::uuidToText(self::readUuid($in));
     }
 
     public static function writeUuidAsText(ByteBufferWriter $out, string $uuid) : void{
-        $hex = str_replace("-", "", $uuid);
-        self::writeUuid($out, preg_match('/^[0-9a-fA-F]{32}$/', $hex) === 1 ? (string) hex2bin($hex) : str_repeat("\0", 16));
+        self::writeUuid($out, self::textToUuid($uuid));
+    }
+
+    public static function uuidToText(string $uuid) : string{
+        $hex = bin2hex($uuid);
+        return substr($hex, 0, 8) . "-" . substr($hex, 8, 4) . "-" . substr($hex, 12, 4) . "-" . substr($hex, 16, 4) . "-" . substr($hex, 20);
+    }
+
+    public static function textToUuid(string $text) : string{
+        $hex = str_replace("-", "", $text);
+        return preg_match('/^[0-9a-fA-F]{32}$/', $hex) === 1 ? (string) hex2bin($hex) : str_repeat("\0", 16);
     }
 
     public static function readActorUniqueId(ByteBufferReader $in) : int{

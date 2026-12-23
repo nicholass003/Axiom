@@ -18,7 +18,7 @@ class ResourcePackInfoEntrySerializer implements SerializerInterface{
 
 	public function read(ByteBufferReader $in, CodecType $codec) : ResourcePackInfoEntry{
 		return new ResourcePackInfoEntry(
-			packId: CodecHelper::readString($in),
+			packId: CodecHelper::textToUuid(CodecHelper::readString($in)),
 			version: CodecHelper::readString($in),
 			sizeBytes: LE::readUnsignedLong($in),
 			encryptionKey: CodecHelper::readString($in),
@@ -34,7 +34,7 @@ class ResourcePackInfoEntrySerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof ResourcePackInfoEntry);
 
-		CodecHelper::writeString($out, $data->packId);
+		CodecHelper::writeString($out, CodecHelper::uuidToText($data->packId));
 		CodecHelper::writeString($out, $data->version);
 		LE::writeUnsignedLong($out, $data->sizeBytes);
 		CodecHelper::writeString($out, $data->encryptionKey);

@@ -47,7 +47,7 @@ class ResourcePacksInfoCodec implements Codec{
         if($urls === []){
             foreach($pk->resourcePackEntries as $entry){
                 if($entry->cdnUrl !== ""){
-                    $urls[] = new ResourcePackCdnUrl($entry->packId . "_" . $entry->version, $entry->cdnUrl);
+                    $urls[] = new ResourcePackCdnUrl(CodecHelper::uuidToText($entry->packId) . "_" . $entry->version, $entry->cdnUrl);
                 }
             }
         }
