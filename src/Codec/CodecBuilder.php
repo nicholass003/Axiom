@@ -11,6 +11,9 @@ class CodecBuilder{
     /** @var array<int, Codec> */
     private array $codecs = [];
 
+    /** @var array<int, int> */
+    private array $wireIds = [];
+
     private int $protocolVersion;
 
     private CodecType $codecType;
@@ -51,9 +54,24 @@ class CodecBuilder{
         return $this;
     }
 
+    public function remap(int $packetId, int $wireId) : self{
+        $this->wireIds[$packetId] = $wireId;
+        return $this;
+    }
+
+    public function toWireId(int $packetId) : int{
+        return $this->wireIds[$packetId] ?? $packetId;
+    }
+
+    public function fromWireId(int $wireId) : int{
+        $packetId = array_search($wireId, $this->wireIds, true);
+        return $packetId === false ? $wireId : $packetId;
+    }
+
     public function fork(ProtocolVersion $protocolVersion, string $minecraftVersion) : self{
         $new = new self($protocolVersion, $minecraftVersion, $this->codecType);
         $new->codecs = $this->codecs;
+        $new->wireIds = $this->wireIds;
         return $new;
     }
 
