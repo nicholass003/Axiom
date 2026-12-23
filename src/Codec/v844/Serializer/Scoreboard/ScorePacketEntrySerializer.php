@@ -56,6 +56,10 @@ class ScorePacketEntrySerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec, bool $isRemove = false) : void{
 		assert($data instanceof ScorePacketEntry);
 
+		if(!$isRemove && $data->type === null){
+			throw new \InvalidArgumentException("ScorePacketEntry must have type");
+		}
+
 		VarInt::writeSignedLong($out, $data->scoreboardId);
 		CodecHelper::writeString($out, $data->objectiveName);
 		LE::writeSignedInt($out, $data->score);
