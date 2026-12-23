@@ -7,6 +7,7 @@ namespace Nicholass003\Axiom;
 use Nicholass003\Axiom\Codec\CodecBuilder;
 use Nicholass003\Axiom\Version\MinecraftVersionNetwork;
 use Nicholass003\Axiom\Version\Protocol\Protocol1001;
+use Nicholass003\Axiom\Version\Protocol\Protocol107;
 use Nicholass003\Axiom\Version\Protocol\Protocol113;
 use Nicholass003\Axiom\Version\Protocol\Protocol2168;
 use Nicholass003\Axiom\Version\Protocol\Protocol2169;
@@ -95,6 +96,7 @@ class Axiom{
         $builder = match($version){
             ProtocolVersion::v41 => Protocol41::build($mc),
             ProtocolVersion::v45 => Protocol45::build($mc),
+            ProtocolVersion::v107 => Protocol107::build($mc),
             ProtocolVersion::v113 => Protocol113::build($mc),
             ProtocolVersion::v291 => Protocol291::build($mc),
             ProtocolVersion::v313 => Protocol313::build($mc),
