@@ -21,6 +21,10 @@ use function strlen;
 class ItemStackSerializer implements SerializerInterface{
 	use StatelessForkable;
 
+	public function __construct(
+		private int $shieldId = 355
+	){}
+
 	public function read(ByteBufferReader $in, CodecType $codec) : ItemStack{
 		$id = VarInt::readSignedInt($in);
 		if($id === 0 || $id === -1){
@@ -51,7 +55,7 @@ class ItemStackSerializer implements SerializerInterface{
 				$extra->writeByteArray($block);
 			}
 		}
-		if($id === 355){
+		if($id === $this->shieldId){
 			LE::writeSignedLong($extra, VarInt::readSignedLong($in));
 		}
 		return new ItemStack($id, $aux >> 8, $aux & 0xff, 0, $extra->getData());
@@ -84,7 +88,7 @@ class ItemStackSerializer implements SerializerInterface{
 				CodecHelper::writeString($out, $extra->readByteArray(LE::readUnsignedShort($extra)));
 			}
 		}
-		if($data->id === 355){
+		if($data->id === $this->shieldId){
 			VarInt::writeSignedLong($out, $extra->getUnreadLength() > 0 ? LE::readSignedLong($extra) : 0);
 		}
 	}
