@@ -18,7 +18,7 @@ use const ZLIB_ENCODING_DEFLATE;
 
 class BatchCodec implements Codec{
 
-    private const MAX_DECOMPRESSED_SIZE = 64 * 1024 * 1024;
+    private const MAX_DECOMPRESSED_SIZE = 2 * 1024 * 1024;
     private const COMPRESSION_LEVEL = 7;
 
     public function decode(ByteBufferReader $in, CodecType $codec) : BatchPacket{
