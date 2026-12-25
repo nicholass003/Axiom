@@ -14,8 +14,8 @@ class AttributeValueAtmosphere extends AttributeValue{
 
     public function __construct(
         public readonly string $operation,
-        public readonly ?ColorRgb $skyZenithColor = null,
-        public readonly ?ColorRgb $skyHorizonColor = null,
+        public readonly ?AttributeValueColorValue $skyZenithColor = null,
+        public readonly ?AttributeValueColorValue $skyHorizonColor = null,
         public readonly ?float $horizonBlendMin = null,
         public readonly ?float $horizonBlendStart = null,
         public readonly ?float $horizonBlendMieStart = null,

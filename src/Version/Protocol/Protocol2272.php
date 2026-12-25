@@ -11,6 +11,7 @@ use Nicholass003\Axiom\Codec\v2272\ClientboundPlayAudioContentCodec;
 use Nicholass003\Axiom\Codec\v2272\ClientboundShiftCollectionsCodec;
 use Nicholass003\Axiom\Codec\v2272\ClientboundTextureShiftCodec;
 use Nicholass003\Axiom\Codec\v2272\Serializer\Attribute\AttributeValueAtmosphereSerializer;
+use Nicholass003\Axiom\Codec\v2272\Serializer\Attribute\AttributeValueColorValueSerializer;
 use Nicholass003\Axiom\Codec\v2272\Serializer\Attribute\AttributeValueLightingSerializer;
 use Nicholass003\Axiom\Codec\v2272\Serializer\Attribute\AttributeValueSerializer;
 use Nicholass003\Axiom\Codec\v2272\Serializer\ColorRgbSerializer;
@@ -22,6 +23,7 @@ use Nicholass003\Axiom\Codec\v2272\Serializer\RemotePack\RemotePackSettingsPackS
 use Nicholass003\Axiom\Codec\v2272\Serializer\ShiftCollectionSerializer;
 use Nicholass003\Axiom\Data\Type\AttributeValue;
 use Nicholass003\Axiom\Data\Type\AttributeValueAtmosphere;
+use Nicholass003\Axiom\Data\Type\AttributeValueColorValue;
 use Nicholass003\Axiom\Data\Type\AttributeValueLighting;
 use Nicholass003\Axiom\Data\Type\ColorRgb;
 use Nicholass003\Axiom\Data\Type\ManagedChatJoinInfo;
@@ -52,6 +54,7 @@ class Protocol2272 implements ProtocolInterface{
         $codec->register(RemotePackSettingsPack::class, new RemotePackSettingsPackSerializer());
         $codec->override(AttributeValue::class, new AttributeValueSerializer());
         $codec->register(ColorRgb::class, new ColorRgbSerializer());
+        $codec->register(AttributeValueColorValue::class, new AttributeValueColorValueSerializer());
         return $codec;
     }
 

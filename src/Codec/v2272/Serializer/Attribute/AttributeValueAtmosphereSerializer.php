@@ -9,7 +9,7 @@ use Nicholass003\Axiom\Codec\CodecType;
 use Nicholass003\Axiom\Codec\SerializerInterface;
 use Nicholass003\Axiom\Codec\Support\StatelessForkable;
 use Nicholass003\Axiom\Data\Type\AttributeValueAtmosphere;
-use Nicholass003\Axiom\Data\Type\ColorRgb;
+use Nicholass003\Axiom\Data\Type\AttributeValueColorValue;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
@@ -18,8 +18,8 @@ class AttributeValueAtmosphereSerializer implements SerializerInterface{
 	use StatelessForkable;
 
 	public function read(ByteBufferReader $in, CodecType $codec) : AttributeValueAtmosphere{
-		$skyZenithColor = CodecHelper::readOptional($in, fn(ByteBufferReader $in) => $codec->read(ColorRgb::class, $in));
-		$skyHorizonColor = CodecHelper::readOptional($in, fn(ByteBufferReader $in) => $codec->read(ColorRgb::class, $in));
+		$skyZenithColor = CodecHelper::readOptional($in, fn(ByteBufferReader $in) => $codec->read(AttributeValueColorValue::class, $in));
+		$skyHorizonColor = CodecHelper::readOptional($in, fn(ByteBufferReader $in) => $codec->read(AttributeValueColorValue::class, $in));
 		$horizonBlendMin = CodecHelper::readOptional($in, LE::readFloat(...));
 		$horizonBlendStart = CodecHelper::readOptional($in, LE::readFloat(...));
 		$horizonBlendMieStart = CodecHelper::readOptional($in, LE::readFloat(...));
@@ -47,8 +47,8 @@ class AttributeValueAtmosphereSerializer implements SerializerInterface{
 	public function write(ByteBufferWriter $out, mixed $data, CodecType $codec) : void{
 		assert($data instanceof AttributeValueAtmosphere);
 
-		CodecHelper::writeOptional($out, $data->skyZenithColor, fn(ByteBufferWriter $out, ColorRgb $color) => $codec->write(ColorRgb::class, $out, $color));
-		CodecHelper::writeOptional($out, $data->skyHorizonColor, fn(ByteBufferWriter $out, ColorRgb $color) => $codec->write(ColorRgb::class, $out, $color));
+		CodecHelper::writeOptional($out, $data->skyZenithColor, fn(ByteBufferWriter $out, AttributeValueColorValue $color) => $codec->write(AttributeValueColorValue::class, $out, $color));
+		CodecHelper::writeOptional($out, $data->skyHorizonColor, fn(ByteBufferWriter $out, AttributeValueColorValue $color) => $codec->write(AttributeValueColorValue::class, $out, $color));
 		CodecHelper::writeOptional($out, $data->horizonBlendMin, LE::writeFloat(...));
 		CodecHelper::writeOptional($out, $data->horizonBlendStart, LE::writeFloat(...));
 		CodecHelper::writeOptional($out, $data->horizonBlendMieStart, LE::writeFloat(...));
